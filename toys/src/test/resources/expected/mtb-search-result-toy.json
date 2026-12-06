@@ -1,0 +1,211 @@
+[
+  {
+    "patientId": "MTB-P1",
+    "rank": 1,
+    "label": "SOME",
+    "S": 0.25,
+    "C": null,
+    "explanation": null,
+    "modalities": [
+      {
+        "modality": "genes",
+        "order": 0,
+        "s": 0.25,
+        "g": 0.25,
+        "assessable": true,
+        "step": null,
+        "w": null,
+        "contribution": null,
+        "explanation": {
+          "matches": [
+            {
+              "query": {
+                "id": "gene:KRAS",
+                "display": "KRAS",
+                "code": "KRAS",
+                "detail": null
+              },
+              "candidate": {
+                "id": "gene:KRAS",
+                "display": "KRAS",
+                "code": "KRAS",
+                "detail": null
+              },
+              "relation": {
+                "code": "SAME_GENE",
+                "text": "gleiches Gen",
+                "tone": "EXACT",
+                "level": null
+              },
+              "score": null,
+              "inRow": true,
+              "group": null
+            },
+            {
+              "query": {
+                "id": "gene:TP53",
+                "display": "TP53",
+                "code": "TP53",
+                "detail": null
+              },
+              "candidate": null,
+              "relation": null,
+              "score": null,
+              "inRow": false,
+              "group": null
+            },
+            {
+              "query": null,
+              "candidate": {
+                "id": "gene:ATM",
+                "display": "ATM",
+                "code": "ATM",
+                "detail": null
+              },
+              "relation": null,
+              "score": null,
+              "inRow": false,
+              "group": null
+            },
+            {
+              "query": null,
+              "candidate": {
+                "id": "gene:STK11",
+                "display": "STK11",
+                "code": "STK11",
+                "detail": null
+              },
+              "relation": null,
+              "score": null,
+              "inRow": false,
+              "group": null
+            }
+          ],
+          "facts": [],
+          "notes": [],
+          "extra": null
+        }
+      }
+    ],
+    "summary": {
+      "ageYears": 58,
+      "ageBand": null,
+      "sex": {
+        "code": "female",
+        "display": "Weiblich"
+      },
+      "vitalStatus": {
+        "code": "alive",
+        "display": "Lebend"
+      },
+      "managingSite": null,
+      "mainDiagnosis": {
+        "code": "C34.3",
+        "display": "Bösartige Neubildung: Unterlappen (-Bronchus)"
+      },
+      "diagnoses": null,
+      "verificationStatus": null,
+      "lastRecommendation": {
+        "issuedOn": "2025-03-10",
+        "medications": [
+          {
+            "code": "L01XX73",
+            "display": "Sotorasib"
+          }
+        ],
+        "levelOfEvidence": "m1A"
+      },
+      "bestResponse": {
+        "response": {
+          "code": "PR",
+          "display": "partielle Remission"
+        },
+        "date": "2025-07-02"
+      },
+      "genes": null
+    }
+  },
+  {
+    "patientId": "MTB-P8",
+    "rank": 2,
+    "label": "NONE",
+    "S": 0.0,
+    "C": null,
+    "explanation": null,
+    "modalities": [
+      {
+        "modality": "genes",
+        "order": 0,
+        "s": 0.0,
+        "g": 0.0,
+        "assessable": true,
+        "step": null,
+        "w": null,
+        "contribution": null,
+        "explanation": {
+          "matches": [
+            {
+              "query": {
+                "id": "gene:KRAS",
+                "display": "KRAS",
+                "code": "KRAS",
+                "detail": null
+              },
+              "candidate": null,
+              "relation": null,
+              "score": null,
+              "inRow": false,
+              "group": null
+            },
+            {
+              "query": {
+                "id": "gene:TP53",
+                "display": "TP53",
+                "code": "TP53",
+                "detail": null
+              },
+              "candidate": null,
+              "relation": null,
+              "score": null,
+              "inRow": false,
+              "group": null
+            }
+          ],
+          "facts": [],
+          "notes": [
+            {
+              "code": "NO_CANDIDATE_DATA",
+              "text": "Keine Gene beim Kandidaten.",
+              "tone": "INFO",
+              "inRow": false,
+              "group": null
+            }
+          ],
+          "extra": null
+        }
+      }
+    ],
+    "summary": {
+      "ageYears": 80,
+      "ageBand": null,
+      "sex": {
+        "code": "female",
+        "display": "Weiblich"
+      },
+      "vitalStatus": {
+        "code": "alive",
+        "display": "Lebend"
+      },
+      "managingSite": null,
+      "mainDiagnosis": {
+        "code": "C34.2",
+        "display": "Bösartige Neubildung: Mittellappen (-Bronchus) der Lunge"
+      },
+      "diagnoses": null,
+      "verificationStatus": null,
+      "lastRecommendation": null,
+      "bestResponse": null,
+      "genes": null
+    }
+  }
+]
