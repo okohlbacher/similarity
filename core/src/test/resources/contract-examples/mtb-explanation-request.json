@@ -1,0 +1,17 @@
+{
+  "contract": "v0.3",
+  "useCase": "MTB",
+  "indexPatientId": "MTB-Q1",
+  "metric": "dip-mtb-v0",
+  "preset": "GENE_PATHWAY",
+  "parameters": {
+    "molecular.maxRung": 3
+  },
+  "featureStates": {},
+  "minLabel": "LOW",
+  "limit": 50,
+  "rerank": {
+    "weight.clinical": 2
+  },
+  "patientId": "MTB-P1"
+}

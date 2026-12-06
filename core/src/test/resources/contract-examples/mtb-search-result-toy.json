@@ -1,0 +1,187 @@
+{
+  "contract": "v0.3",
+  "useCase": "MTB",
+  "indexPatientId": "MTB-Q1",
+  "metric": "toy-gene-jaccard",
+  "resources": {},
+  "request": {
+    "metric": "toy-gene-jaccard",
+    "preset": "STANDARD",
+    "parameters": {
+      "jaccard.exponent": 1.0
+    },
+    "featureStates": {},
+    "minLabel": "NONE",
+    "limit": 50
+  },
+  "queryFeatures": [
+    {
+      "id": "gene:KRAS",
+      "modality": "genes",
+      "display": "KRAS",
+      "group": null,
+      "state": "ON",
+      "active": true,
+      "settable": false,
+      "extra": null
+    },
+    {
+      "id": "gene:TP53",
+      "modality": "genes",
+      "display": "TP53",
+      "group": null,
+      "state": "ON",
+      "active": true,
+      "settable": false,
+      "extra": null
+    }
+  ],
+  "queryAssessable": {
+    "genes": true
+  },
+  "labelLegend": "J = gemeinsame Gene / alle Gene; Gesamtwert = J hoch Exponent. deutlich: ab 0,5; etwas: über 0; keine: 0.",
+  "counts": {
+    "checked": 2,
+    "eligible": 2,
+    "returned": 2,
+    "byLabel": {
+      "GOOD": 0,
+      "SOME": 1,
+      "NONE": 1
+    }
+  },
+  "overview": {
+    "hits": 0,
+    "withRecommendation": 0,
+    "therapyStarted": 0,
+    "evaluable": 0,
+    "responders": 0,
+    "bestResponse": {
+      "CR": 0,
+      "PR": 0,
+      "MR": 0,
+      "SD": 0,
+      "PD": 0
+    },
+    "byVerificationStatus": null,
+    "topDiagnoses": null,
+    "topGenes": null
+  },
+  "pool": null,
+  "results": [
+    {
+      "patientId": "MTB-P1",
+      "rank": 1,
+      "label": "SOME",
+      "S": 0.25,
+      "C": null,
+      "rowItems": null,
+      "modalities": [
+        {
+          "modality": "genes",
+          "s": 0.25,
+          "g": 0.25,
+          "assessable": true,
+          "step": null,
+          "w": null,
+          "contribution": null,
+          "rowItems": {
+            "matches": [
+              {
+                "display": "KRAS",
+                "relation": "gleiches Gen",
+                "tone": "EXACT"
+              }
+            ],
+            "facts": [],
+            "notes": []
+          }
+        }
+      ],
+      "summary": {
+        "ageYears": 58,
+        "ageBand": null,
+        "sex": {
+          "code": "female",
+          "display": "Weiblich"
+        },
+        "vitalStatus": {
+          "code": "alive",
+          "display": "Lebend"
+        },
+        "managingSite": null,
+        "mainDiagnosis": {
+          "code": "C34.3",
+          "display": "Bösartige Neubildung: Unterlappen (-Bronchus)"
+        },
+        "diagnoses": null,
+        "verificationStatus": null,
+        "lastRecommendation": {
+          "issuedOn": "2025-03-10",
+          "medications": [
+            {
+              "code": "L01XX73",
+              "display": "Sotorasib"
+            }
+          ],
+          "levelOfEvidence": "m1A"
+        },
+        "bestResponse": {
+          "response": {
+            "code": "PR",
+            "display": "partielle Remission"
+          },
+          "date": "2025-07-02"
+        },
+        "genes": null
+      }
+    },
+    {
+      "patientId": "MTB-P8",
+      "rank": 2,
+      "label": "NONE",
+      "S": 0.0,
+      "C": null,
+      "rowItems": null,
+      "modalities": [
+        {
+          "modality": "genes",
+          "s": 0.0,
+          "g": 0.0,
+          "assessable": true,
+          "step": null,
+          "w": null,
+          "contribution": null,
+          "rowItems": {
+            "matches": [],
+            "facts": [],
+            "notes": []
+          }
+        }
+      ],
+      "summary": {
+        "ageYears": 80,
+        "ageBand": null,
+        "sex": {
+          "code": "female",
+          "display": "Weiblich"
+        },
+        "vitalStatus": {
+          "code": "alive",
+          "display": "Lebend"
+        },
+        "managingSite": null,
+        "mainDiagnosis": {
+          "code": "C34.2",
+          "display": "Bösartige Neubildung: Mittellappen (-Bronchus) der Lunge"
+        },
+        "diagnoses": null,
+        "verificationStatus": null,
+        "lastRecommendation": null,
+        "bestResponse": null,
+        "genes": null
+      }
+    }
+  ],
+  "warnings": []
+}

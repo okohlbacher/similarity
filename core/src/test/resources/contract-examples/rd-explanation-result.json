@@ -1,0 +1,462 @@
+{
+  "contract": "v0.3",
+  "useCase": "RD",
+  "indexPatientId": "RD-Q1",
+  "metric": "dip-rd-v0",
+  "request": {
+    "metric": "dip-rd-v0",
+    "preset": "DIAGNOSE_ME",
+    "parameters": {
+      "weight.diagnosis": 0,
+      "weight.phenotype": 3,
+      "phenotype.mode": "SYMMETRIC",
+      "weight.genotype": 2,
+      "genotype.maxRung": 2,
+      "matchmaking": false,
+      "weight.clinical": 1,
+      "clinical.age": true,
+      "clinical.sex": true,
+      "allModalitiesMustMatch": false,
+      "pools.solved": true,
+      "pools.unsolved": false
+    },
+    "featureStates": {},
+    "minLabel": "LOW",
+    "limit": 50
+  },
+  "row": {
+    "patientId": "RD-P2",
+    "rank": 2,
+    "label": "LOW",
+    "S": 0.5491769547325103,
+    "C": 1.0,
+    "explanation": {
+      "matches": [],
+      "facts": [],
+      "notes": [
+        {
+          "code": "LABEL_REASON",
+          "text": "Gemeinsames Gen SCN1A (gleiches Gen); Phänotyp-Evidenz keine",
+          "tone": "INFO",
+          "inRow": true,
+          "group": null
+        }
+      ],
+      "extra": null
+    },
+    "modalities": [
+      {
+        "modality": "diagnosis",
+        "order": 0,
+        "s": null,
+        "g": null,
+        "assessable": false,
+        "step": 0,
+        "w": 0,
+        "contribution": 0,
+        "explanation": {
+          "matches": [
+            {
+              "query": null,
+              "candidate": {
+                "id": "dx:ORPHA:33069",
+                "display": "Dravet-Syndrom",
+                "code": "ORPHA:33069",
+                "detail": null
+              },
+              "relation": null,
+              "score": null,
+              "inRow": false,
+              "group": null
+            }
+          ],
+          "facts": [
+            {
+              "key": "verificationStatus",
+              "label": "Verifikationsstatus des Vergleichsfalls",
+              "query": null,
+              "candidate": {
+                "code": "confirmed",
+                "display": "Genetische Diagnose gesichert"
+              },
+              "score": null,
+              "used": false,
+              "inRow": false,
+              "group": null
+            }
+          ],
+          "notes": [
+            {
+              "code": "NO_QUERY_DATA",
+              "text": "Die Diagnose des Indexpatienten ist nicht gesichert und wird nicht verglichen.",
+              "tone": "INFO",
+              "inRow": false,
+              "group": null
+            }
+          ],
+          "extra": {
+            "type": "rd-diagnosis",
+            "queryCodes": [],
+            "candidateCodes": [
+              {
+                "code": "ORPHA:33069",
+                "display": "Dravet-Syndrom"
+              }
+            ],
+            "sharedCodes": [],
+            "candidateVerificationStatus": {
+              "code": "confirmed",
+              "display": "Genetische Diagnose gesichert"
+            }
+          }
+        }
+      },
+      {
+        "modality": "phenotype",
+        "order": 1,
+        "s": 0.5185185185185185,
+        "g": 0.5185185185185185,
+        "assessable": true,
+        "step": 3,
+        "w": 5,
+        "contribution": 0.2880658436213992,
+        "explanation": {
+          "matches": [
+            {
+              "query": {
+                "id": "ph:T:S1.M1.L1",
+                "display": "Fixture term S1.M1.L1",
+                "code": "T:S1.M1.L1",
+                "detail": null
+              },
+              "candidate": {
+                "id": "ph:T:S1.M1.L2",
+                "display": "Fixture term S1.M1.L2",
+                "code": "T:S1.M1.L2",
+                "detail": null
+              },
+              "relation": {
+                "code": "COMMON_ANCESTOR",
+                "text": "gemeinsamer Oberbegriff: Fixture term S1.M1",
+                "tone": "PARTIAL",
+                "level": null
+              },
+              "score": 2.0,
+              "inRow": false,
+              "group": null
+            },
+            {
+              "query": {
+                "id": "ph:T:S1.M2.L1",
+                "display": "Fixture term S1.M2.L1",
+                "code": "T:S1.M2.L1",
+                "detail": null
+              },
+              "candidate": {
+                "id": "ph:T:S1.M2.L3",
+                "display": "Fixture term S1.M2.L3",
+                "code": "T:S1.M2.L3",
+                "detail": null
+              },
+              "relation": {
+                "code": "COMMON_ANCESTOR",
+                "text": "gemeinsamer Oberbegriff: Fixture term S1.M2",
+                "tone": "PARTIAL",
+                "level": null
+              },
+              "score": 2.0,
+              "inRow": false,
+              "group": null
+            },
+            {
+              "query": {
+                "id": "ph:T:S2.M1.L1",
+                "display": "Fixture term S2.M1.L1",
+                "code": "T:S2.M1.L1",
+                "detail": null
+              },
+              "candidate": null,
+              "relation": {
+                "code": "NO_COMMON_TERM",
+                "text": "kein gemeinsamer Oberbegriff",
+                "tone": "NONE",
+                "level": null
+              },
+              "score": 0.0,
+              "inRow": false,
+              "group": null
+            }
+          ],
+          "facts": [
+            {
+              "key": "level",
+              "label": "Phänotyp-Übereinstimmung gegenüber Zufall",
+              "query": null,
+              "candidate": {
+                "code": "NONE",
+                "display": "keine"
+              },
+              "score": 0.9790277939022921,
+              "used": true,
+              "inRow": false,
+              "group": null
+            }
+          ],
+          "notes": [],
+          "extra": {
+            "type": "rd-phenotype",
+            "mode": "SYMMETRIC",
+            "s": 0.5185185185185185,
+            "dirQP": 0.4444444444444444,
+            "dirPQ": 0.5925925925925926,
+            "negLog10p": 0.9790277939022921,
+            "level": "NONE",
+            "nullBucket": "1-2",
+            "perQueryTerm": [
+              {
+                "queryTerm": {
+                  "code": "T:S1.M1.L1",
+                  "display": "Fixture term S1.M1.L1"
+                },
+                "bestCandidateTerm": {
+                  "code": "T:S1.M1.L2",
+                  "display": "Fixture term S1.M1.L2"
+                },
+                "commonAncestor": {
+                  "code": "T:S1.M1",
+                  "display": "Fixture term S1.M1"
+                },
+                "ic": 2.0
+              },
+              {
+                "queryTerm": {
+                  "code": "T:S1.M2.L1",
+                  "display": "Fixture term S1.M2.L1"
+                },
+                "bestCandidateTerm": {
+                  "code": "T:S1.M2.L3",
+                  "display": "Fixture term S1.M2.L3"
+                },
+                "commonAncestor": {
+                  "code": "T:S1.M2",
+                  "display": "Fixture term S1.M2"
+                },
+                "ic": 2.0
+              },
+              {
+                "queryTerm": {
+                  "code": "T:S2.M1.L1",
+                  "display": "Fixture term S2.M1.L1"
+                },
+                "bestCandidateTerm": null,
+                "commonAncestor": null,
+                "ic": 0.0
+              }
+            ],
+            "candidateOnlyTerms": [],
+            "exclusionConflicts": []
+          }
+        }
+      },
+      {
+        "modality": "genotype",
+        "order": 2,
+        "s": 0.7,
+        "g": 0.7,
+        "assessable": true,
+        "step": 2,
+        "w": 3,
+        "contribution": 0.23333333333333328,
+        "explanation": {
+          "matches": [
+            {
+              "query": {
+                "id": null,
+                "display": "SCN1A",
+                "code": "SCN1A",
+                "detail": "c.1A>G"
+              },
+              "candidate": {
+                "id": null,
+                "display": "SCN1A",
+                "code": "SCN1A",
+                "detail": "c.2T>C"
+              },
+              "relation": {
+                "code": "SAME_GENE",
+                "text": "gleiches Gen",
+                "tone": "PARTIAL",
+                "level": 2
+              },
+              "score": 0.7,
+              "inRow": true,
+              "group": null
+            }
+          ],
+          "facts": [],
+          "notes": [],
+          "extra": {
+            "type": "rd-genotype",
+            "gene": "SCN1A",
+            "rung": 2,
+            "compatible": true,
+            "biallelicRequired": false,
+            "queryVariants": [
+              {
+                "id": "ge:SCN1A|c.1A>G",
+                "gene": "SCN1A",
+                "alleleKey": "c.1A>G",
+                "cDNAChange": "c.1A>G",
+                "proteinChange": null,
+                "zygosity": {
+                  "code": "heterozygous",
+                  "display": "Heterozygous"
+                },
+                "acmgClass": {
+                  "code": "3",
+                  "display": "Unclear"
+                },
+                "modeOfInheritance": null,
+                "mode": null
+              }
+            ],
+            "candidateVariants": [
+              {
+                "id": "ge:SCN1A|c.2T>C",
+                "gene": "SCN1A",
+                "alleleKey": "c.2T>C",
+                "cDNAChange": "c.2T>C",
+                "proteinChange": null,
+                "zygosity": {
+                  "code": "heterozygous",
+                  "display": "Heterozygous"
+                },
+                "acmgClass": {
+                  "code": "4",
+                  "display": "Likely pathogenic"
+                },
+                "modeOfInheritance": {
+                  "code": "dominant",
+                  "display": "Dominant"
+                },
+                "mode": "AD"
+              }
+            ],
+            "otherSharedGenes": [],
+            "queryOnlyGenes": [],
+            "candidateOnlyGenes": []
+          }
+        }
+      },
+      {
+        "modality": "clinical",
+        "order": 3,
+        "s": 0.25,
+        "g": 0.25,
+        "assessable": true,
+        "step": 1,
+        "w": 1,
+        "contribution": 0.027777777777777776,
+        "explanation": {
+          "matches": [],
+          "facts": [
+            {
+              "key": "age",
+              "label": "Altersgruppe bei Erstmanifestation",
+              "query": {
+                "code": "1-5",
+                "display": "1-5"
+              },
+              "candidate": {
+                "code": "6-12",
+                "display": "6-12"
+              },
+              "score": 0.5,
+              "used": true,
+              "inRow": false,
+              "group": null
+            },
+            {
+              "key": "sex",
+              "label": "Geschlecht",
+              "query": {
+                "code": "female",
+                "display": "Weiblich"
+              },
+              "candidate": {
+                "code": "male",
+                "display": "Männlich"
+              },
+              "score": 0.0,
+              "used": true,
+              "inRow": false,
+              "group": null
+            }
+          ],
+          "notes": [],
+          "extra": {
+            "type": "rd-clinical",
+            "parts": [
+              {
+                "key": "age",
+                "query": {
+                  "code": "1-5",
+                  "display": "1-5"
+                },
+                "candidate": {
+                  "code": "6-12",
+                  "display": "6-12"
+                },
+                "score": 0.5,
+                "used": true
+              },
+              {
+                "key": "sex",
+                "query": {
+                  "code": "female",
+                  "display": "Weiblich"
+                },
+                "candidate": {
+                  "code": "male",
+                  "display": "Männlich"
+                },
+                "score": 0.0,
+                "used": true
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "summary": {
+      "ageYears": null,
+      "ageBand": "6-12",
+      "sex": {
+        "code": "male",
+        "display": "Männlich"
+      },
+      "vitalStatus": {
+        "code": "alive",
+        "display": "Lebend"
+      },
+      "managingSite": null,
+      "mainDiagnosis": null,
+      "diagnoses": [
+        {
+          "system": "ORPHANET",
+          "code": "ORPHA:33069",
+          "display": "Dravet-Syndrom"
+        }
+      ],
+      "verificationStatus": {
+        "code": "confirmed",
+        "display": "Genetische Diagnose gesichert"
+      },
+      "lastRecommendation": null,
+      "bestResponse": null,
+      "genes": [
+        "SCN1A"
+      ]
+    }
+  }
+}

@@ -1,0 +1,149 @@
+{
+  "contract": "v0.3",
+  "useCase": "MTB",
+  "patientId": "MTB-Q1",
+  "metric": "dip-mtb-v0",
+  "resources": {
+    "roleTable": "0.1.0-initial",
+    "icd10Blocks": "v0-gm2025",
+    "hgnc": "record-display"
+  },
+  "defaultPreset": "GENE_PATHWAY",
+  "request": {
+    "metric": "dip-mtb-v0",
+    "preset": "GENE_PATHWAY",
+    "parameters": {
+      "weight.entity": 2,
+      "entity.granularity": "BLOCK",
+      "weight.molecular": 3,
+      "molecular.maxRung": 4,
+      "weight.biomarker": 2,
+      "biomarker.tmb": true,
+      "biomarker.msi": true,
+      "biomarker.hrd": true,
+      "weight.therapy": 0,
+      "therapy.granularity": "ATC4",
+      "weight.clinical": 1,
+      "clinical.age": true,
+      "clinical.sex": true,
+      "clinical.ecog": false,
+      "tumourAgnostic": false,
+      "allModalitiesMustMatch": false
+    },
+    "featureStates": {},
+    "minLabel": "LOW",
+    "limit": 50
+  },
+  "presetFeatureStates": {},
+  "queryFeatures": [
+    {
+      "id": "ent",
+      "modality": "entity",
+      "display": "Bösartige Neubildung: Oberlappen (-Bronchus)",
+      "group": null,
+      "state": "ON",
+      "active": true,
+      "settable": true,
+      "extra": null
+    },
+    {
+      "id": "mol:KRAS|SNV|G12C",
+      "modality": "molecular",
+      "display": "KRAS G12C",
+      "group": "KRAS",
+      "state": "ON",
+      "active": true,
+      "settable": true,
+      "extra": {
+        "kind": "SNV",
+        "allele": "G12C",
+        "alleleGroup": "KRAS_G12C"
+      }
+    },
+    {
+      "id": "mol:TP53|SNV|R273H",
+      "modality": "molecular",
+      "display": "TP53 R273H",
+      "group": "TP53",
+      "state": "ON",
+      "active": true,
+      "settable": true,
+      "extra": {
+        "kind": "SNV",
+        "allele": "R273H",
+        "alleleGroup": null
+      }
+    },
+    {
+      "id": "bio:msi",
+      "modality": "biomarker",
+      "display": "MSI Stabil",
+      "group": null,
+      "state": "ON",
+      "active": true,
+      "settable": true,
+      "extra": null
+    },
+    {
+      "id": "bio:tmb",
+      "modality": "biomarker",
+      "display": "TMB Hoch",
+      "group": null,
+      "state": "ON",
+      "active": true,
+      "settable": true,
+      "extra": null
+    },
+    {
+      "id": "clin:age",
+      "modality": "clinical",
+      "display": "62 Jahre",
+      "group": null,
+      "state": "ON",
+      "active": true,
+      "settable": true,
+      "extra": null
+    },
+    {
+      "id": "clin:sex",
+      "modality": "clinical",
+      "display": "Weiblich",
+      "group": null,
+      "state": "ON",
+      "active": true,
+      "settable": true,
+      "extra": null
+    }
+  ],
+  "queryAssessable": {
+    "entity": true,
+    "molecular": true,
+    "biomarker": true,
+    "therapy": false,
+    "clinical": true
+  },
+  "labelLegend": "●●● hoch: gleiche Variante oder Allelgruppe bei passender Entität. ●●○ mittel: gleiches Gen oder gemeinsamer definierender Biomarker. ●○○ gering: gleicher Signalweg, passende Entität, gemeinsame Therapie oder sehr ähnliche Klinik.",
+  "warnings": [],
+  "patient": {
+    "ageYears": 62,
+    "ageBand": null,
+    "sex": {
+      "code": "female",
+      "display": "Weiblich"
+    },
+    "vitalStatus": {
+      "code": "alive",
+      "display": "Lebend"
+    },
+    "managingSite": null,
+    "mainDiagnosis": {
+      "code": "C34.1",
+      "display": "Bösartige Neubildung: Oberlappen (-Bronchus)"
+    },
+    "diagnoses": null,
+    "verificationStatus": null,
+    "lastRecommendation": null,
+    "bestResponse": null,
+    "genes": null
+  }
+}

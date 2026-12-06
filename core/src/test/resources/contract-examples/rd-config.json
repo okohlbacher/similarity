@@ -1,0 +1,462 @@
+{
+  "contract": "v0.3",
+  "useCase": "RD",
+  "defaultMetric": "dip-rd-v0",
+  "metrics": [
+    {
+      "id": "dip-rd-v0",
+      "version": "0.2.0",
+      "label": "DIP-Standard SE",
+      "description": "Vergleicht Diagnose, Phänotyp, Genotyp und Klinik nach festen Regeln.",
+      "exhaustive": true,
+      "modalities": [
+        {
+          "id": "diagnosis",
+          "label": "Diagnose",
+          "icon": "diagnosis"
+        },
+        {
+          "id": "phenotype",
+          "label": "Phänotyp",
+          "icon": "phenotype"
+        },
+        {
+          "id": "genotype",
+          "label": "Genotyp",
+          "icon": "dna"
+        },
+        {
+          "id": "clinical",
+          "label": "Klinik",
+          "icon": "clinical"
+        }
+      ],
+      "modalityScale": {
+        "kind": "UNIT_INTERVAL",
+        "text": null
+      },
+      "parameters": [
+        {
+          "id": "weight.diagnosis",
+          "kind": "WEIGHT_STEP",
+          "modality": "diagnosis",
+          "label": "Diagnose",
+          "description": null,
+          "unit": null,
+          "options": [
+            {
+              "value": 0,
+              "label": "aus"
+            },
+            {
+              "value": 1,
+              "label": "schwach"
+            },
+            {
+              "value": 2,
+              "label": "mittel"
+            },
+            {
+              "value": 3,
+              "label": "stark"
+            }
+          ],
+          "ordered": true,
+          "min": null,
+          "max": null,
+          "step": null,
+          "default": 0,
+          "visibility": "USER",
+          "enabledWhen": null
+        },
+        {
+          "id": "weight.phenotype",
+          "kind": "WEIGHT_STEP",
+          "modality": "phenotype",
+          "label": "Phänotyp",
+          "description": null,
+          "unit": null,
+          "options": [
+            {
+              "value": 0,
+              "label": "aus"
+            },
+            {
+              "value": 1,
+              "label": "schwach"
+            },
+            {
+              "value": 2,
+              "label": "mittel"
+            },
+            {
+              "value": 3,
+              "label": "stark"
+            }
+          ],
+          "ordered": true,
+          "min": null,
+          "max": null,
+          "step": null,
+          "default": 3,
+          "visibility": "USER",
+          "enabledWhen": null
+        },
+        {
+          "id": "phenotype.mode",
+          "kind": "ENUM",
+          "modality": "phenotype",
+          "label": "Phänotyp-Abgleich",
+          "description": null,
+          "unit": null,
+          "options": [
+            {
+              "value": "SYMMETRIC",
+              "label": "Begriffe beider Patienten"
+            },
+            {
+              "value": "ONE_SIDED",
+              "label": "nur Begriffe des Indexpatienten"
+            }
+          ],
+          "ordered": false,
+          "min": null,
+          "max": null,
+          "step": null,
+          "default": "SYMMETRIC",
+          "visibility": "USER",
+          "enabledWhen": null
+        },
+        {
+          "id": "weight.genotype",
+          "kind": "WEIGHT_STEP",
+          "modality": "genotype",
+          "label": "Genotyp",
+          "description": null,
+          "unit": null,
+          "options": [
+            {
+              "value": 0,
+              "label": "aus"
+            },
+            {
+              "value": 1,
+              "label": "schwach"
+            },
+            {
+              "value": 2,
+              "label": "mittel"
+            },
+            {
+              "value": 3,
+              "label": "stark"
+            }
+          ],
+          "ordered": true,
+          "min": null,
+          "max": null,
+          "step": null,
+          "default": 2,
+          "visibility": "USER",
+          "enabledWhen": null
+        },
+        {
+          "id": "genotype.maxRung",
+          "kind": "ENUM",
+          "modality": "genotype",
+          "label": "Genotyp zählt bis einschließlich",
+          "description": null,
+          "unit": null,
+          "options": [
+            {
+              "value": 1,
+              "label": "gleiche Variante"
+            },
+            {
+              "value": 2,
+              "label": "gleiches Gen"
+            }
+          ],
+          "ordered": true,
+          "min": null,
+          "max": null,
+          "step": null,
+          "default": 2,
+          "visibility": "USER",
+          "enabledWhen": null
+        },
+        {
+          "id": "matchmaking",
+          "kind": "BOOLEAN",
+          "modality": "genotype",
+          "label": "Nur Fälle mit gemeinsamem Gen",
+          "description": "Nur Vergleichsfälle mit mindestens einem gemeinsamen Gen; die Einstufung richtet sich zuerst nach dem Genotyp.",
+          "unit": null,
+          "options": null,
+          "ordered": false,
+          "min": null,
+          "max": null,
+          "step": null,
+          "default": false,
+          "visibility": "USER",
+          "enabledWhen": null
+        },
+        {
+          "id": "weight.clinical",
+          "kind": "WEIGHT_STEP",
+          "modality": "clinical",
+          "label": "Klinik",
+          "description": null,
+          "unit": null,
+          "options": [
+            {
+              "value": 0,
+              "label": "aus"
+            },
+            {
+              "value": 1,
+              "label": "schwach"
+            },
+            {
+              "value": 2,
+              "label": "mittel"
+            },
+            {
+              "value": 3,
+              "label": "stark"
+            }
+          ],
+          "ordered": true,
+          "min": null,
+          "max": null,
+          "step": null,
+          "default": 1,
+          "visibility": "USER",
+          "enabledWhen": null
+        },
+        {
+          "id": "clinical.age",
+          "kind": "BOOLEAN",
+          "modality": "clinical",
+          "label": "Alter",
+          "description": null,
+          "unit": null,
+          "options": null,
+          "ordered": false,
+          "min": null,
+          "max": null,
+          "step": null,
+          "default": true,
+          "visibility": "USER",
+          "enabledWhen": null
+        },
+        {
+          "id": "clinical.sex",
+          "kind": "BOOLEAN",
+          "modality": "clinical",
+          "label": "Geschlecht",
+          "description": null,
+          "unit": null,
+          "options": null,
+          "ordered": false,
+          "min": null,
+          "max": null,
+          "step": null,
+          "default": true,
+          "visibility": "USER",
+          "enabledWhen": null
+        },
+        {
+          "id": "allModalitiesMustMatch",
+          "kind": "BOOLEAN",
+          "modality": null,
+          "label": "Nur Fälle, die in jedem gewichteten Bereich übereinstimmen",
+          "description": "Jeder Bereich mit Gewicht „mittel“ oder „stark“ muss mindestens teilweise übereinstimmen (Teilwert ab 0,3).",
+          "unit": null,
+          "options": null,
+          "ordered": false,
+          "min": null,
+          "max": null,
+          "step": null,
+          "default": false,
+          "visibility": "ADVANCED",
+          "enabledWhen": null
+        }
+      ],
+      "constraints": [],
+      "presets": [
+        {
+          "id": "DIAGNOSE_ME",
+          "label": "Diagnosefindung",
+          "sortMode": "LABEL",
+          "values": {
+            "weight.diagnosis": 0,
+            "weight.phenotype": 3,
+            "phenotype.mode": "SYMMETRIC",
+            "weight.genotype": 2,
+            "genotype.maxRung": 2,
+            "matchmaking": false,
+            "weight.clinical": 1,
+            "pools.solved": true,
+            "pools.unsolved": false
+          },
+          "hasDefaultFeatureStates": false
+        },
+        {
+          "id": "MATCHMAKING",
+          "label": "Matchmaking",
+          "sortMode": "LABEL",
+          "values": {
+            "weight.diagnosis": 0,
+            "weight.phenotype": 2,
+            "phenotype.mode": "ONE_SIDED",
+            "weight.genotype": 3,
+            "genotype.maxRung": 2,
+            "matchmaking": true,
+            "weight.clinical": 1,
+            "pools.solved": false,
+            "pools.unsolved": true
+          },
+          "hasDefaultFeatureStates": false
+        },
+        {
+          "id": "SAME_DIAGNOSIS",
+          "label": "Gleiche Diagnose",
+          "sortMode": "LABEL",
+          "values": {
+            "weight.diagnosis": 3,
+            "weight.phenotype": 2,
+            "phenotype.mode": "SYMMETRIC",
+            "weight.genotype": 1,
+            "genotype.maxRung": 2,
+            "matchmaking": false,
+            "weight.clinical": 1,
+            "pools.solved": true,
+            "pools.unsolved": false
+          },
+          "hasDefaultFeatureStates": true
+        },
+        {
+          "id": "BALANCED",
+          "label": "Ausgewogen",
+          "sortMode": "LABEL",
+          "values": {
+            "weight.diagnosis": 1,
+            "weight.phenotype": 2,
+            "phenotype.mode": "SYMMETRIC",
+            "weight.genotype": 2,
+            "genotype.maxRung": 2,
+            "matchmaking": false,
+            "weight.clinical": 1,
+            "pools.solved": true,
+            "pools.unsolved": true
+          },
+          "hasDefaultFeatureStates": false
+        }
+      ],
+      "labels": [
+        {
+          "id": "HIGH",
+          "rank": 3,
+          "text": "hoch",
+          "symbol": "●●●",
+          "tone": "HIGH"
+        },
+        {
+          "id": "MEDIUM",
+          "rank": 2,
+          "text": "mittel",
+          "symbol": "●●○",
+          "tone": "MEDIUM"
+        },
+        {
+          "id": "LOW",
+          "rank": 1,
+          "text": "gering",
+          "symbol": "●○○",
+          "tone": "LOW"
+        },
+        {
+          "id": "NONE",
+          "rank": 0,
+          "text": "keine",
+          "symbol": "○○○",
+          "tone": "NONE"
+        }
+      ],
+      "hitMinRank": 2,
+      "defaultMinLabel": "LOW",
+      "aggregation": {
+        "kind": "WEIGHTED_SUM",
+        "stepWeights": [
+          0,
+          1,
+          3,
+          5
+        ],
+        "poolListSize": 200,
+        "localRerankBlockedBy": [
+          "allModalitiesMustMatch"
+        ]
+      },
+      "featureStates": {
+        "states": [
+          "MUST",
+          "IGNORE"
+        ],
+        "maxMust": 3
+      },
+      "resources": {
+        "hpo": "2026-09-01"
+      }
+    }
+  ],
+  "filters": [
+    {
+      "id": "pools.solved",
+      "kind": "BOOLEAN",
+      "modality": null,
+      "label": "Fälle mit (Verdachts-)Diagnose",
+      "description": "Mindestens eine bestätigte, teilweise bestätigte oder vorläufige Diagnose.",
+      "unit": null,
+      "options": null,
+      "ordered": false,
+      "min": null,
+      "max": null,
+      "step": null,
+      "default": true,
+      "visibility": "USER",
+      "enabledWhen": null
+    },
+    {
+      "id": "pools.unsolved",
+      "kind": "BOOLEAN",
+      "modality": null,
+      "label": "Fälle mit offener Diagnose",
+      "description": "Mindestens eine nicht bestätigte, teilweise bestätigte oder vorläufige Diagnose. Teilweise bestätigte und vorläufige Fälle gehören zu beiden Gruppen.",
+      "unit": null,
+      "options": null,
+      "ordered": false,
+      "min": null,
+      "max": null,
+      "step": null,
+      "default": true,
+      "visibility": "USER",
+      "enabledWhen": null
+    }
+  ],
+  "filterConstraints": [
+    {
+      "kind": "AT_LEAST_ONE_TRUE",
+      "parameters": [
+        "pools.solved",
+        "pools.unsolved"
+      ],
+      "text": "Wählen Sie mindestens eine Fallgruppe."
+    }
+  ],
+  "limits": {
+    "maxLimit": 200,
+    "defaultLimit": 50
+  }
+}

@@ -1,0 +1,142 @@
+{
+  "contract": "v0.3",
+  "useCase": "RD",
+  "patientId": "RD-Q1",
+  "metric": "dip-rd-v0",
+  "resources": {
+    "hpo": "2026-09-01"
+  },
+  "defaultPreset": "MATCHMAKING",
+  "request": {
+    "metric": "dip-rd-v0",
+    "preset": "MATCHMAKING",
+    "parameters": {
+      "weight.diagnosis": 0,
+      "weight.phenotype": 2,
+      "phenotype.mode": "ONE_SIDED",
+      "weight.genotype": 3,
+      "genotype.maxRung": 2,
+      "matchmaking": true,
+      "weight.clinical": 1,
+      "clinical.age": true,
+      "clinical.sex": true,
+      "allModalitiesMustMatch": false,
+      "pools.solved": false,
+      "pools.unsolved": true
+    },
+    "featureStates": {},
+    "minLabel": "LOW",
+    "limit": 50
+  },
+  "presetFeatureStates": {
+    "SAME_DIAGNOSIS": {}
+  },
+  "queryFeatures": [
+    {
+      "id": "ph:T:S1.M1.L1",
+      "modality": "phenotype",
+      "display": "Fixture term S1.M1.L1",
+      "group": null,
+      "state": "ON",
+      "active": true,
+      "settable": true,
+      "extra": null
+    },
+    {
+      "id": "ph:T:S1.M2.L1",
+      "modality": "phenotype",
+      "display": "Fixture term S1.M2.L1",
+      "group": null,
+      "state": "ON",
+      "active": true,
+      "settable": true,
+      "extra": null
+    },
+    {
+      "id": "ph:T:S2.M1.L1",
+      "modality": "phenotype",
+      "display": "Fixture term S2.M1.L1",
+      "group": null,
+      "state": "ON",
+      "active": true,
+      "settable": true,
+      "extra": null
+    },
+    {
+      "id": "ge:SCN1A|c.1A>G",
+      "modality": "genotype",
+      "display": "SCN1A c.1A>G",
+      "group": "SCN1A",
+      "state": "ON",
+      "active": true,
+      "settable": true,
+      "extra": null
+    },
+    {
+      "id": "clin:age",
+      "modality": "clinical",
+      "display": "1-5",
+      "group": null,
+      "state": "ON",
+      "active": true,
+      "settable": true,
+      "extra": null
+    },
+    {
+      "id": "clin:sex",
+      "modality": "clinical",
+      "display": "Weiblich",
+      "group": null,
+      "state": "ON",
+      "active": true,
+      "settable": true,
+      "extra": null
+    }
+  ],
+  "queryAssessable": {
+    "diagnosis": false,
+    "phenotype": true,
+    "genotype": true,
+    "clinical": true
+  },
+  "labelLegend": "●●● hoch: kompatibles gemeinsames Gen und mindestens mittlere Phänotyp-Evidenz. ●●○ mittel: kompatibles gemeinsames Gen. ●○○ gering: gemeinsames Gen ohne kompatiblen Erbgang.",
+  "warnings": [
+    {
+      "code": "UNKNOWN_TERMS",
+      "text": "Unbekannte HPO-Begriffe wurden ignoriert.",
+      "items": [
+        "T:S9.M9.L9"
+      ]
+    }
+  ],
+  "patient": {
+    "ageYears": null,
+    "ageBand": "1-5",
+    "sex": {
+      "code": "female",
+      "display": "Weiblich"
+    },
+    "vitalStatus": {
+      "code": "alive",
+      "display": "Lebend"
+    },
+    "managingSite": null,
+    "mainDiagnosis": null,
+    "diagnoses": [
+      {
+        "system": "ICD10GM",
+        "code": "G40.9",
+        "display": "Epilepsie, nicht näher bezeichnet"
+      }
+    ],
+    "verificationStatus": {
+      "code": "unconfirmed",
+      "display": "Nicht bestätigt"
+    },
+    "lastRecommendation": null,
+    "bestResponse": null,
+    "genes": [
+      "SCN1A"
+    ]
+  }
+}

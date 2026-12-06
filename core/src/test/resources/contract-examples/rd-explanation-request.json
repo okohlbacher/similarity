@@ -1,0 +1,13 @@
+{
+  "contract": "v0.3",
+  "useCase": "RD",
+  "indexPatientId": "RD-Q1",
+  "metric": "dip-rd-v0",
+  "preset": "DIAGNOSE_ME",
+  "parameters": {},
+  "featureStates": {},
+  "minLabel": "LOW",
+  "limit": 50,
+  "rerank": {},
+  "patientId": "RD-P2"
+}

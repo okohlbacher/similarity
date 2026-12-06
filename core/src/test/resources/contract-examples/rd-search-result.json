@@ -1,0 +1,633 @@
+{
+  "contract": "v0.3",
+  "useCase": "RD",
+  "indexPatientId": "RD-Q1",
+  "metric": "dip-rd-v0",
+  "resources": {
+    "hpo": "2026-09-01"
+  },
+  "request": {
+    "metric": "dip-rd-v0",
+    "preset": "DIAGNOSE_ME",
+    "parameters": {
+      "weight.diagnosis": 0,
+      "weight.phenotype": 3,
+      "phenotype.mode": "SYMMETRIC",
+      "weight.genotype": 2,
+      "genotype.maxRung": 2,
+      "matchmaking": false,
+      "weight.clinical": 1,
+      "clinical.age": true,
+      "clinical.sex": true,
+      "allModalitiesMustMatch": false,
+      "pools.solved": true,
+      "pools.unsolved": false
+    },
+    "featureStates": {},
+    "minLabel": "LOW",
+    "limit": 50
+  },
+  "queryFeatures": [
+    {
+      "id": "ph:T:S1.M1.L1",
+      "modality": "phenotype",
+      "display": "Fixture term S1.M1.L1",
+      "group": null,
+      "state": "ON",
+      "active": true,
+      "settable": true,
+      "extra": null
+    },
+    {
+      "id": "ph:T:S1.M2.L1",
+      "modality": "phenotype",
+      "display": "Fixture term S1.M2.L1",
+      "group": null,
+      "state": "ON",
+      "active": true,
+      "settable": true,
+      "extra": null
+    },
+    {
+      "id": "ph:T:S2.M1.L1",
+      "modality": "phenotype",
+      "display": "Fixture term S2.M1.L1",
+      "group": null,
+      "state": "ON",
+      "active": true,
+      "settable": true,
+      "extra": null
+    },
+    {
+      "id": "ge:SCN1A|c.1A>G",
+      "modality": "genotype",
+      "display": "SCN1A c.1A>G",
+      "group": "SCN1A",
+      "state": "ON",
+      "active": true,
+      "settable": true,
+      "extra": null
+    },
+    {
+      "id": "clin:age",
+      "modality": "clinical",
+      "display": "1-5",
+      "group": null,
+      "state": "ON",
+      "active": true,
+      "settable": true,
+      "extra": null
+    },
+    {
+      "id": "clin:sex",
+      "modality": "clinical",
+      "display": "Weiblich",
+      "group": null,
+      "state": "ON",
+      "active": true,
+      "settable": true,
+      "extra": null
+    }
+  ],
+  "queryAssessable": {
+    "diagnosis": false,
+    "phenotype": true,
+    "genotype": true,
+    "clinical": true
+  },
+  "labelLegend": "●●● hoch: starke Phänotyp-Evidenz und kompatibles gemeinsames Gen. ●●○ mittel: mittlere Phänotyp-Evidenz mit gemeinsamem Gen oder starke Phänotyp-Evidenz. ●○○ gering: schwache Phänotyp-Evidenz oder gemeinsames Gen.",
+  "counts": {
+    "checked": 2,
+    "eligible": 2,
+    "returned": 2,
+    "byLabel": {
+      "HIGH": 0,
+      "MEDIUM": 1,
+      "LOW": 1,
+      "NONE": 0
+    }
+  },
+  "overview": {
+    "hits": 1,
+    "withRecommendation": null,
+    "therapyStarted": null,
+    "evaluable": null,
+    "responders": null,
+    "bestResponse": null,
+    "byVerificationStatus": {
+      "confirmed": 1,
+      "partial": 0,
+      "provisional": 0,
+      "unconfirmed": 0
+    },
+    "topDiagnoses": [
+      {
+        "code": {
+          "code": "ORPHA:33069",
+          "display": "Dravet-Syndrom"
+        },
+        "count": 1
+      }
+    ],
+    "topGenes": [
+      {
+        "gene": "SCN1A",
+        "count": 1
+      }
+    ]
+  },
+  "pool": {
+    "entries": [
+      {
+        "patientId": "RD-P1",
+        "rank": 1,
+        "label": "MEDIUM",
+        "S": 1.0,
+        "C": 1.0,
+        "rowItems": {
+          "matches": [],
+          "facts": [],
+          "notes": [
+            {
+              "text": "Gemeinsames Gen SCN1A (gleiche Variante); Phänotyp-Evidenz mittel",
+              "tone": "INFO"
+            }
+          ]
+        },
+        "modalities": [
+          {
+            "modality": "diagnosis",
+            "s": null,
+            "g": null,
+            "assessable": false,
+            "step": 0,
+            "w": 0,
+            "contribution": 0,
+            "rowItems": {
+              "matches": [],
+              "facts": [],
+              "notes": []
+            }
+          },
+          {
+            "modality": "phenotype",
+            "s": 1.0,
+            "g": 1.0,
+            "assessable": true,
+            "step": 3,
+            "w": 5,
+            "contribution": 0.5555555555555556,
+            "rowItems": {
+              "matches": [],
+              "facts": [],
+              "notes": []
+            }
+          },
+          {
+            "modality": "genotype",
+            "s": 1.0,
+            "g": 1.0,
+            "assessable": true,
+            "step": 2,
+            "w": 3,
+            "contribution": 0.3333333333333333,
+            "rowItems": {
+              "matches": [
+                {
+                  "display": "SCN1A",
+                  "relation": "gleiche Variante",
+                  "tone": "EXACT"
+                }
+              ],
+              "facts": [],
+              "notes": []
+            }
+          },
+          {
+            "modality": "clinical",
+            "s": 1.0,
+            "g": 1.0,
+            "assessable": true,
+            "step": 1,
+            "w": 1,
+            "contribution": 0.1111111111111111,
+            "rowItems": {
+              "matches": [],
+              "facts": [],
+              "notes": []
+            }
+          }
+        ],
+        "summary": {
+          "ageYears": null,
+          "ageBand": "1-5",
+          "sex": {
+            "code": "female",
+            "display": "Weiblich"
+          },
+          "vitalStatus": {
+            "code": "alive",
+            "display": "Lebend"
+          },
+          "managingSite": null,
+          "mainDiagnosis": null,
+          "diagnoses": [
+            {
+              "system": "ORPHANET",
+              "code": "ORPHA:33069",
+              "display": "Dravet-Syndrom"
+            }
+          ],
+          "verificationStatus": {
+            "code": "confirmed",
+            "display": "Genetische Diagnose gesichert"
+          },
+          "lastRecommendation": null,
+          "bestResponse": null,
+          "genes": [
+            "SCN1A"
+          ]
+        }
+      },
+      {
+        "patientId": "RD-P2",
+        "rank": 2,
+        "label": "LOW",
+        "S": 0.5491769547325103,
+        "C": 1.0,
+        "rowItems": {
+          "matches": [],
+          "facts": [],
+          "notes": [
+            {
+              "text": "Gemeinsames Gen SCN1A (gleiches Gen); Phänotyp-Evidenz keine",
+              "tone": "INFO"
+            }
+          ]
+        },
+        "modalities": [
+          {
+            "modality": "diagnosis",
+            "s": null,
+            "g": null,
+            "assessable": false,
+            "step": 0,
+            "w": 0,
+            "contribution": 0,
+            "rowItems": {
+              "matches": [],
+              "facts": [],
+              "notes": []
+            }
+          },
+          {
+            "modality": "phenotype",
+            "s": 0.5185185185185185,
+            "g": 0.5185185185185185,
+            "assessable": true,
+            "step": 3,
+            "w": 5,
+            "contribution": 0.2880658436213992,
+            "rowItems": {
+              "matches": [],
+              "facts": [],
+              "notes": []
+            }
+          },
+          {
+            "modality": "genotype",
+            "s": 0.7,
+            "g": 0.7,
+            "assessable": true,
+            "step": 2,
+            "w": 3,
+            "contribution": 0.23333333333333328,
+            "rowItems": {
+              "matches": [
+                {
+                  "display": "SCN1A",
+                  "relation": "gleiches Gen",
+                  "tone": "PARTIAL"
+                }
+              ],
+              "facts": [],
+              "notes": []
+            }
+          },
+          {
+            "modality": "clinical",
+            "s": 0.25,
+            "g": 0.25,
+            "assessable": true,
+            "step": 1,
+            "w": 1,
+            "contribution": 0.027777777777777776,
+            "rowItems": {
+              "matches": [],
+              "facts": [],
+              "notes": []
+            }
+          }
+        ],
+        "summary": {
+          "ageYears": null,
+          "ageBand": "6-12",
+          "sex": {
+            "code": "male",
+            "display": "Männlich"
+          },
+          "vitalStatus": {
+            "code": "alive",
+            "display": "Lebend"
+          },
+          "managingSite": null,
+          "mainDiagnosis": null,
+          "diagnoses": [
+            {
+              "system": "ORPHANET",
+              "code": "ORPHA:33069",
+              "display": "Dravet-Syndrom"
+            }
+          ],
+          "verificationStatus": {
+            "code": "confirmed",
+            "display": "Genetische Diagnose gesichert"
+          },
+          "lastRecommendation": null,
+          "bestResponse": null,
+          "genes": [
+            "SCN1A"
+          ]
+        }
+      }
+    ],
+    "outsideByLabel": {
+      "HIGH": 0,
+      "MEDIUM": 0,
+      "LOW": 0,
+      "NONE": 0
+    },
+    "aggregation": {
+      "scoreListSize": 2,
+      "lists": [
+        {
+          "modality": "diagnosis",
+          "size": null,
+          "tau": null,
+          "tieOverflow": null
+        },
+        {
+          "modality": "phenotype",
+          "size": 2,
+          "tau": 0.0,
+          "tieOverflow": 0
+        },
+        {
+          "modality": "genotype",
+          "size": 2,
+          "tau": 0.0,
+          "tieOverflow": 0
+        },
+        {
+          "modality": "clinical",
+          "size": 2,
+          "tau": 0.0,
+          "tieOverflow": 0
+        }
+      ]
+    }
+  },
+  "results": [
+    {
+      "patientId": "RD-P1",
+      "rank": 1,
+      "label": "MEDIUM",
+      "S": 1.0,
+      "C": 1.0,
+      "rowItems": {
+        "matches": [],
+        "facts": [],
+        "notes": [
+          {
+            "text": "Gemeinsames Gen SCN1A (gleiche Variante); Phänotyp-Evidenz mittel",
+            "tone": "INFO"
+          }
+        ]
+      },
+      "modalities": [
+        {
+          "modality": "diagnosis",
+          "s": null,
+          "g": null,
+          "assessable": false,
+          "step": 0,
+          "w": 0,
+          "contribution": 0,
+          "rowItems": {
+            "matches": [],
+            "facts": [],
+            "notes": []
+          }
+        },
+        {
+          "modality": "phenotype",
+          "s": 1.0,
+          "g": 1.0,
+          "assessable": true,
+          "step": 3,
+          "w": 5,
+          "contribution": 0.5555555555555556,
+          "rowItems": {
+            "matches": [],
+            "facts": [],
+            "notes": []
+          }
+        },
+        {
+          "modality": "genotype",
+          "s": 1.0,
+          "g": 1.0,
+          "assessable": true,
+          "step": 2,
+          "w": 3,
+          "contribution": 0.3333333333333333,
+          "rowItems": {
+            "matches": [
+              {
+                "display": "SCN1A",
+                "relation": "gleiche Variante",
+                "tone": "EXACT"
+              }
+            ],
+            "facts": [],
+            "notes": []
+          }
+        },
+        {
+          "modality": "clinical",
+          "s": 1.0,
+          "g": 1.0,
+          "assessable": true,
+          "step": 1,
+          "w": 1,
+          "contribution": 0.1111111111111111,
+          "rowItems": {
+            "matches": [],
+            "facts": [],
+            "notes": []
+          }
+        }
+      ],
+      "summary": {
+        "ageYears": null,
+        "ageBand": "1-5",
+        "sex": {
+          "code": "female",
+          "display": "Weiblich"
+        },
+        "vitalStatus": {
+          "code": "alive",
+          "display": "Lebend"
+        },
+        "managingSite": null,
+        "mainDiagnosis": null,
+        "diagnoses": [
+          {
+            "system": "ORPHANET",
+            "code": "ORPHA:33069",
+            "display": "Dravet-Syndrom"
+          }
+        ],
+        "verificationStatus": {
+          "code": "confirmed",
+          "display": "Genetische Diagnose gesichert"
+        },
+        "lastRecommendation": null,
+        "bestResponse": null,
+        "genes": [
+          "SCN1A"
+        ]
+      }
+    },
+    {
+      "patientId": "RD-P2",
+      "rank": 2,
+      "label": "LOW",
+      "S": 0.5491769547325103,
+      "C": 1.0,
+      "rowItems": {
+        "matches": [],
+        "facts": [],
+        "notes": [
+          {
+            "text": "Gemeinsames Gen SCN1A (gleiches Gen); Phänotyp-Evidenz keine",
+            "tone": "INFO"
+          }
+        ]
+      },
+      "modalities": [
+        {
+          "modality": "diagnosis",
+          "s": null,
+          "g": null,
+          "assessable": false,
+          "step": 0,
+          "w": 0,
+          "contribution": 0,
+          "rowItems": {
+            "matches": [],
+            "facts": [],
+            "notes": []
+          }
+        },
+        {
+          "modality": "phenotype",
+          "s": 0.5185185185185185,
+          "g": 0.5185185185185185,
+          "assessable": true,
+          "step": 3,
+          "w": 5,
+          "contribution": 0.2880658436213992,
+          "rowItems": {
+            "matches": [],
+            "facts": [],
+            "notes": []
+          }
+        },
+        {
+          "modality": "genotype",
+          "s": 0.7,
+          "g": 0.7,
+          "assessable": true,
+          "step": 2,
+          "w": 3,
+          "contribution": 0.23333333333333328,
+          "rowItems": {
+            "matches": [
+              {
+                "display": "SCN1A",
+                "relation": "gleiches Gen",
+                "tone": "PARTIAL"
+              }
+            ],
+            "facts": [],
+            "notes": []
+          }
+        },
+        {
+          "modality": "clinical",
+          "s": 0.25,
+          "g": 0.25,
+          "assessable": true,
+          "step": 1,
+          "w": 1,
+          "contribution": 0.027777777777777776,
+          "rowItems": {
+            "matches": [],
+            "facts": [],
+            "notes": []
+          }
+        }
+      ],
+      "summary": {
+        "ageYears": null,
+        "ageBand": "6-12",
+        "sex": {
+          "code": "male",
+          "display": "Männlich"
+        },
+        "vitalStatus": {
+          "code": "alive",
+          "display": "Lebend"
+        },
+        "managingSite": null,
+        "mainDiagnosis": null,
+        "diagnoses": [
+          {
+            "system": "ORPHANET",
+            "code": "ORPHA:33069",
+            "display": "Dravet-Syndrom"
+          }
+        ],
+        "verificationStatus": {
+          "code": "confirmed",
+          "display": "Genetische Diagnose gesichert"
+        },
+        "lastRecommendation": null,
+        "bestResponse": null,
+        "genes": [
+          "SCN1A"
+        ]
+      }
+    }
+  ],
+  "warnings": [
+    {
+      "code": "UNKNOWN_TERMS",
+      "text": "Unbekannte HPO-Begriffe wurden ignoriert.",
+      "items": [
+        "T:S9.M9.L9"
+      ]
+    }
+  ]
+}

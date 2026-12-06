@@ -1,0 +1,10 @@
+{
+  "contract": "v0.3",
+  "useCase": "RD",
+  "indexPatientId": "RD-Q1",
+  "metric": "dip-rd-v0",
+  "preset": "DIAGNOSE_ME",
+  "parameters": {},
+  "minLabel": "LOW",
+  "limit": 50
+}

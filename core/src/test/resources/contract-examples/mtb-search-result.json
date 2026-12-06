@@ -1,0 +1,686 @@
+{
+  "contract": "v0.3",
+  "useCase": "MTB",
+  "indexPatientId": "MTB-Q1",
+  "metric": "dip-mtb-v0",
+  "resources": {
+    "roleTable": "0.1.0-initial",
+    "icd10Blocks": "v0-gm2025",
+    "hgnc": "record-display"
+  },
+  "request": {
+    "metric": "dip-mtb-v0",
+    "preset": "GENE_PATHWAY",
+    "parameters": {
+      "weight.entity": 2,
+      "entity.granularity": "BLOCK",
+      "weight.molecular": 3,
+      "molecular.maxRung": 3,
+      "weight.biomarker": 2,
+      "biomarker.tmb": true,
+      "biomarker.msi": true,
+      "biomarker.hrd": true,
+      "weight.therapy": 0,
+      "therapy.granularity": "ATC4",
+      "weight.clinical": 1,
+      "clinical.age": true,
+      "clinical.sex": true,
+      "clinical.ecog": false,
+      "tumourAgnostic": false,
+      "allModalitiesMustMatch": false
+    },
+    "featureStates": {},
+    "minLabel": "LOW",
+    "limit": 50
+  },
+  "queryFeatures": [
+    {
+      "id": "ent",
+      "modality": "entity",
+      "display": "Bösartige Neubildung: Oberlappen (-Bronchus)",
+      "group": null,
+      "state": "ON",
+      "active": true,
+      "settable": true,
+      "extra": null
+    },
+    {
+      "id": "mol:KRAS|SNV|G12C",
+      "modality": "molecular",
+      "display": "KRAS G12C",
+      "group": "KRAS",
+      "state": "ON",
+      "active": true,
+      "settable": true,
+      "extra": {
+        "kind": "SNV",
+        "allele": "G12C",
+        "alleleGroup": "KRAS_G12C"
+      }
+    },
+    {
+      "id": "mol:TP53|SNV|R273H",
+      "modality": "molecular",
+      "display": "TP53 R273H",
+      "group": "TP53",
+      "state": "ON",
+      "active": true,
+      "settable": true,
+      "extra": {
+        "kind": "SNV",
+        "allele": "R273H",
+        "alleleGroup": null
+      }
+    },
+    {
+      "id": "bio:msi",
+      "modality": "biomarker",
+      "display": "MSI Stabil",
+      "group": null,
+      "state": "ON",
+      "active": true,
+      "settable": true,
+      "extra": null
+    },
+    {
+      "id": "bio:tmb",
+      "modality": "biomarker",
+      "display": "TMB Hoch",
+      "group": null,
+      "state": "ON",
+      "active": true,
+      "settable": true,
+      "extra": null
+    },
+    {
+      "id": "clin:age",
+      "modality": "clinical",
+      "display": "62 Jahre",
+      "group": null,
+      "state": "ON",
+      "active": true,
+      "settable": true,
+      "extra": null
+    },
+    {
+      "id": "clin:sex",
+      "modality": "clinical",
+      "display": "Weiblich",
+      "group": null,
+      "state": "ON",
+      "active": true,
+      "settable": true,
+      "extra": null
+    }
+  ],
+  "queryAssessable": {
+    "entity": true,
+    "molecular": true,
+    "biomarker": true,
+    "therapy": false,
+    "clinical": true
+  },
+  "labelLegend": "●●● hoch: gleiche Variante oder Allelgruppe bei passender Entität. ●●○ mittel: gleiches Gen oder gemeinsamer definierender Biomarker. ●○○ gering: gleicher Signalweg, passende Entität, gemeinsame Therapie oder sehr ähnliche Klinik.",
+  "counts": {
+    "checked": 2,
+    "eligible": 2,
+    "returned": 2,
+    "byLabel": {
+      "HIGH": 1,
+      "MEDIUM": 0,
+      "LOW": 1,
+      "NONE": 0
+    }
+  },
+  "overview": {
+    "hits": 1,
+    "withRecommendation": 1,
+    "therapyStarted": 1,
+    "evaluable": 1,
+    "responders": 1,
+    "bestResponse": {
+      "CR": 0,
+      "PR": 1,
+      "MR": 0,
+      "SD": 0,
+      "PD": 0
+    },
+    "byVerificationStatus": null,
+    "topDiagnoses": null,
+    "topGenes": null
+  },
+  "pool": {
+    "entries": [
+      {
+        "patientId": "MTB-P1",
+        "rank": 1,
+        "label": "HIGH",
+        "S": 0.6683333333333333,
+        "C": 1.0,
+        "rowItems": {
+          "matches": [],
+          "facts": [],
+          "notes": [
+            {
+              "text": "Gleiche Variante KRAS G12C; Entität gleicher Dreisteller (C34)",
+              "tone": "INFO"
+            }
+          ]
+        },
+        "modalities": [
+          {
+            "modality": "entity",
+            "s": 0.7,
+            "g": 0.7,
+            "assessable": true,
+            "step": 2,
+            "w": 3,
+            "contribution": 0.17499999999999996,
+            "rowItems": {
+              "matches": [],
+              "facts": [],
+              "notes": []
+            }
+          },
+          {
+            "modality": "molecular",
+            "s": 0.4,
+            "g": 0.4,
+            "assessable": true,
+            "step": 3,
+            "w": 5,
+            "contribution": 0.16666666666666666,
+            "rowItems": {
+              "matches": [
+                {
+                  "display": "KRAS G12C",
+                  "relation": "gleiche Variante",
+                  "tone": "EXACT"
+                }
+              ],
+              "facts": [],
+              "notes": []
+            }
+          },
+          {
+            "modality": "biomarker",
+            "s": 1.0,
+            "g": 1.0,
+            "assessable": true,
+            "step": 2,
+            "w": 3,
+            "contribution": 0.25,
+            "rowItems": {
+              "matches": [],
+              "facts": [],
+              "notes": []
+            }
+          },
+          {
+            "modality": "therapy",
+            "s": null,
+            "g": null,
+            "assessable": false,
+            "step": 0,
+            "w": 0,
+            "contribution": 0,
+            "rowItems": {
+              "matches": [],
+              "facts": [],
+              "notes": []
+            }
+          },
+          {
+            "modality": "clinical",
+            "s": 0.9199999999999999,
+            "g": 0.9199999999999999,
+            "assessable": true,
+            "step": 1,
+            "w": 1,
+            "contribution": 0.07666666666666666,
+            "rowItems": {
+              "matches": [],
+              "facts": [],
+              "notes": []
+            }
+          }
+        ],
+        "summary": {
+          "ageYears": 58,
+          "ageBand": null,
+          "sex": {
+            "code": "female",
+            "display": "Weiblich"
+          },
+          "vitalStatus": {
+            "code": "alive",
+            "display": "Lebend"
+          },
+          "managingSite": null,
+          "mainDiagnosis": {
+            "code": "C34.3",
+            "display": "Bösartige Neubildung: Unterlappen (-Bronchus)"
+          },
+          "diagnoses": null,
+          "verificationStatus": null,
+          "lastRecommendation": {
+            "issuedOn": "2025-03-10",
+            "medications": [
+              {
+                "code": "L01XX73",
+                "display": "Sotorasib"
+              }
+            ],
+            "levelOfEvidence": "m1A"
+          },
+          "bestResponse": {
+            "response": {
+              "code": "PR",
+              "display": "partielle Remission"
+            },
+            "date": "2025-07-02"
+          },
+          "genes": null
+        }
+      },
+      {
+        "patientId": "MTB-P8",
+        "rank": 2,
+        "label": "LOW",
+        "S": 0.2283333333333333,
+        "C": 0.3333333333333333,
+        "rowItems": {
+          "matches": [],
+          "facts": [],
+          "notes": [
+            {
+              "text": "Passende Entität: gleicher Dreisteller (C34)",
+              "tone": "INFO"
+            }
+          ]
+        },
+        "modalities": [
+          {
+            "modality": "entity",
+            "s": 0.7,
+            "g": 0.7,
+            "assessable": true,
+            "step": 2,
+            "w": 3,
+            "contribution": 0.17499999999999996,
+            "rowItems": {
+              "matches": [],
+              "facts": [],
+              "notes": []
+            }
+          },
+          {
+            "modality": "molecular",
+            "s": null,
+            "g": null,
+            "assessable": false,
+            "step": 3,
+            "w": 5,
+            "contribution": 0,
+            "rowItems": {
+              "matches": [],
+              "facts": [],
+              "notes": []
+            }
+          },
+          {
+            "modality": "biomarker",
+            "s": null,
+            "g": null,
+            "assessable": false,
+            "step": 2,
+            "w": 3,
+            "contribution": 0,
+            "rowItems": {
+              "matches": [],
+              "facts": [],
+              "notes": []
+            }
+          },
+          {
+            "modality": "therapy",
+            "s": null,
+            "g": null,
+            "assessable": false,
+            "step": 0,
+            "w": 0,
+            "contribution": 0,
+            "rowItems": {
+              "matches": [],
+              "facts": [],
+              "notes": []
+            }
+          },
+          {
+            "modality": "clinical",
+            "s": 0.64,
+            "g": 0.64,
+            "assessable": true,
+            "step": 1,
+            "w": 1,
+            "contribution": 0.05333333333333334,
+            "rowItems": {
+              "matches": [],
+              "facts": [],
+              "notes": []
+            }
+          }
+        ],
+        "summary": {
+          "ageYears": 80,
+          "ageBand": null,
+          "sex": {
+            "code": "female",
+            "display": "Weiblich"
+          },
+          "vitalStatus": {
+            "code": "alive",
+            "display": "Lebend"
+          },
+          "managingSite": null,
+          "mainDiagnosis": {
+            "code": "C34.2",
+            "display": "Bösartige Neubildung: Mittellappen (-Bronchus) der Lunge"
+          },
+          "diagnoses": null,
+          "verificationStatus": null,
+          "lastRecommendation": null,
+          "bestResponse": null,
+          "genes": null
+        }
+      }
+    ],
+    "outsideByLabel": {
+      "HIGH": 0,
+      "MEDIUM": 0,
+      "LOW": 0,
+      "NONE": 0
+    },
+    "aggregation": {
+      "scoreListSize": 2,
+      "lists": [
+        {
+          "modality": "entity",
+          "size": 2,
+          "tau": 0.0,
+          "tieOverflow": 0
+        },
+        {
+          "modality": "molecular",
+          "size": 1,
+          "tau": 0.0,
+          "tieOverflow": 0
+        },
+        {
+          "modality": "biomarker",
+          "size": 1,
+          "tau": 0.0,
+          "tieOverflow": 0
+        },
+        {
+          "modality": "therapy",
+          "size": null,
+          "tau": null,
+          "tieOverflow": null
+        },
+        {
+          "modality": "clinical",
+          "size": 2,
+          "tau": 0.0,
+          "tieOverflow": 0
+        }
+      ]
+    }
+  },
+  "results": [
+    {
+      "patientId": "MTB-P1",
+      "rank": 1,
+      "label": "HIGH",
+      "S": 0.6683333333333333,
+      "C": 1.0,
+      "rowItems": {
+        "matches": [],
+        "facts": [],
+        "notes": [
+          {
+            "text": "Gleiche Variante KRAS G12C; Entität gleicher Dreisteller (C34)",
+            "tone": "INFO"
+          }
+        ]
+      },
+      "modalities": [
+        {
+          "modality": "entity",
+          "s": 0.7,
+          "g": 0.7,
+          "assessable": true,
+          "step": 2,
+          "w": 3,
+          "contribution": 0.17499999999999996,
+          "rowItems": {
+            "matches": [],
+            "facts": [],
+            "notes": []
+          }
+        },
+        {
+          "modality": "molecular",
+          "s": 0.4,
+          "g": 0.4,
+          "assessable": true,
+          "step": 3,
+          "w": 5,
+          "contribution": 0.16666666666666666,
+          "rowItems": {
+            "matches": [
+              {
+                "display": "KRAS G12C",
+                "relation": "gleiche Variante",
+                "tone": "EXACT"
+              }
+            ],
+            "facts": [],
+            "notes": []
+          }
+        },
+        {
+          "modality": "biomarker",
+          "s": 1.0,
+          "g": 1.0,
+          "assessable": true,
+          "step": 2,
+          "w": 3,
+          "contribution": 0.25,
+          "rowItems": {
+            "matches": [],
+            "facts": [],
+            "notes": []
+          }
+        },
+        {
+          "modality": "therapy",
+          "s": null,
+          "g": null,
+          "assessable": false,
+          "step": 0,
+          "w": 0,
+          "contribution": 0,
+          "rowItems": {
+            "matches": [],
+            "facts": [],
+            "notes": []
+          }
+        },
+        {
+          "modality": "clinical",
+          "s": 0.9199999999999999,
+          "g": 0.9199999999999999,
+          "assessable": true,
+          "step": 1,
+          "w": 1,
+          "contribution": 0.07666666666666666,
+          "rowItems": {
+            "matches": [],
+            "facts": [],
+            "notes": []
+          }
+        }
+      ],
+      "summary": {
+        "ageYears": 58,
+        "ageBand": null,
+        "sex": {
+          "code": "female",
+          "display": "Weiblich"
+        },
+        "vitalStatus": {
+          "code": "alive",
+          "display": "Lebend"
+        },
+        "managingSite": null,
+        "mainDiagnosis": {
+          "code": "C34.3",
+          "display": "Bösartige Neubildung: Unterlappen (-Bronchus)"
+        },
+        "diagnoses": null,
+        "verificationStatus": null,
+        "lastRecommendation": {
+          "issuedOn": "2025-03-10",
+          "medications": [
+            {
+              "code": "L01XX73",
+              "display": "Sotorasib"
+            }
+          ],
+          "levelOfEvidence": "m1A"
+        },
+        "bestResponse": {
+          "response": {
+            "code": "PR",
+            "display": "partielle Remission"
+          },
+          "date": "2025-07-02"
+        },
+        "genes": null
+      }
+    },
+    {
+      "patientId": "MTB-P8",
+      "rank": 2,
+      "label": "LOW",
+      "S": 0.2283333333333333,
+      "C": 0.3333333333333333,
+      "rowItems": {
+        "matches": [],
+        "facts": [],
+        "notes": [
+          {
+            "text": "Passende Entität: gleicher Dreisteller (C34)",
+            "tone": "INFO"
+          }
+        ]
+      },
+      "modalities": [
+        {
+          "modality": "entity",
+          "s": 0.7,
+          "g": 0.7,
+          "assessable": true,
+          "step": 2,
+          "w": 3,
+          "contribution": 0.17499999999999996,
+          "rowItems": {
+            "matches": [],
+            "facts": [],
+            "notes": []
+          }
+        },
+        {
+          "modality": "molecular",
+          "s": null,
+          "g": null,
+          "assessable": false,
+          "step": 3,
+          "w": 5,
+          "contribution": 0,
+          "rowItems": {
+            "matches": [],
+            "facts": [],
+            "notes": []
+          }
+        },
+        {
+          "modality": "biomarker",
+          "s": null,
+          "g": null,
+          "assessable": false,
+          "step": 2,
+          "w": 3,
+          "contribution": 0,
+          "rowItems": {
+            "matches": [],
+            "facts": [],
+            "notes": []
+          }
+        },
+        {
+          "modality": "therapy",
+          "s": null,
+          "g": null,
+          "assessable": false,
+          "step": 0,
+          "w": 0,
+          "contribution": 0,
+          "rowItems": {
+            "matches": [],
+            "facts": [],
+            "notes": []
+          }
+        },
+        {
+          "modality": "clinical",
+          "s": 0.64,
+          "g": 0.64,
+          "assessable": true,
+          "step": 1,
+          "w": 1,
+          "contribution": 0.05333333333333334,
+          "rowItems": {
+            "matches": [],
+            "facts": [],
+            "notes": []
+          }
+        }
+      ],
+      "summary": {
+        "ageYears": 80,
+        "ageBand": null,
+        "sex": {
+          "code": "female",
+          "display": "Weiblich"
+        },
+        "vitalStatus": {
+          "code": "alive",
+          "display": "Lebend"
+        },
+        "managingSite": null,
+        "mainDiagnosis": {
+          "code": "C34.2",
+          "display": "Bösartige Neubildung: Mittellappen (-Bronchus) der Lunge"
+        },
+        "diagnoses": null,
+        "verificationStatus": null,
+        "lastRecommendation": null,
+        "bestResponse": null,
+        "genes": null
+      }
+    }
+  ],
+  "warnings": []
+}
