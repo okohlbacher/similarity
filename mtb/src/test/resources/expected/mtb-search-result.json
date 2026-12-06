@@ -1,0 +1,919 @@
+[
+  {
+    "patientId": "MTB-P1",
+    "rank": 1,
+    "label": "HIGH",
+    "S": 0.6683333333333333,
+    "C": 1.0,
+    "explanation": {
+      "matches": [],
+      "facts": [],
+      "notes": [
+        {
+          "code": "LABEL_REASON",
+          "text": "Gleiche Variante KRAS G12C; Entität gleicher Dreisteller (C34)",
+          "tone": "INFO",
+          "inRow": true,
+          "group": null
+        }
+      ],
+      "extra": null
+    },
+    "modalities": [
+      {
+        "modality": "entity",
+        "order": 0,
+        "s": 0.7,
+        "g": 0.7,
+        "assessable": true,
+        "step": 2,
+        "w": 3,
+        "contribution": 0.17499999999999996,
+        "explanation": {
+          "matches": [
+            {
+              "query": {
+                "id": "ent",
+                "display": "Bösartige Neubildung: Oberlappen (-Bronchus)",
+                "code": "C34.1",
+                "detail": null
+              },
+              "candidate": {
+                "id": "ent",
+                "display": "Bösartige Neubildung: Unterlappen (-Bronchus)",
+                "code": "C34.3",
+                "detail": null
+              },
+              "relation": {
+                "code": "SAME_CATEGORY",
+                "text": "gleicher Dreisteller",
+                "tone": "PARTIAL",
+                "level": 2
+              },
+              "score": 0.7,
+              "inRow": false,
+              "group": null
+            }
+          ],
+          "facts": [],
+          "notes": [
+            {
+              "code": "ENTITY_CONCORDANT",
+              "text": "Entität passt (gleicher ICD-10-Code oder gleicher Dreisteller).",
+              "tone": "INFO",
+              "inRow": false,
+              "group": null
+            }
+          ],
+          "extra": {
+            "type": "mtb-entity",
+            "queryCode": {
+              "code": "C34.1",
+              "display": "Bösartige Neubildung: Oberlappen (-Bronchus)"
+            },
+            "candidateCode": {
+              "code": "C34.3",
+              "display": "Bösartige Neubildung: Unterlappen (-Bronchus)"
+            },
+            "rung": 2,
+            "accepted": true,
+            "concordant": true
+          }
+        }
+      },
+      {
+        "modality": "molecular",
+        "order": 1,
+        "s": 0.4,
+        "g": 0.4,
+        "assessable": true,
+        "step": 3,
+        "w": 5,
+        "contribution": 0.16666666666666666,
+        "explanation": {
+          "matches": [
+            {
+              "query": {
+                "id": "mol:KRAS|SNV|G12C",
+                "display": "KRAS G12C",
+                "code": null,
+                "detail": "SNV"
+              },
+              "candidate": {
+                "id": "mol:KRAS|SNV|G12C",
+                "display": "KRAS G12C",
+                "code": null,
+                "detail": "SNV"
+              },
+              "relation": {
+                "code": "SAME_VARIANT",
+                "text": "gleiche Variante",
+                "tone": "EXACT",
+                "level": 1
+              },
+              "score": 1.0,
+              "inRow": true,
+              "group": null
+            },
+            {
+              "query": {
+                "id": "mol:TP53|SNV|R273H",
+                "display": "TP53 R273H",
+                "code": null,
+                "detail": "SNV"
+              },
+              "candidate": null,
+              "relation": null,
+              "score": null,
+              "inRow": false,
+              "group": null
+            },
+            {
+              "query": null,
+              "candidate": {
+                "id": "mol:STK11|SNV|Q37*",
+                "display": "STK11 Q37*",
+                "code": null,
+                "detail": "SNV"
+              },
+              "relation": null,
+              "score": null,
+              "inRow": false,
+              "group": null
+            },
+            {
+              "query": null,
+              "candidate": {
+                "id": null,
+                "display": "ATM V2424G",
+                "code": null,
+                "detail": "VUS"
+              },
+              "relation": {
+                "code": "UNSCORED",
+                "text": "nicht bewertet",
+                "tone": "NONE",
+                "level": null
+              },
+              "score": null,
+              "inRow": false,
+              "group": null
+            }
+          ],
+          "facts": [],
+          "notes": [],
+          "extra": {
+            "type": "mtb-molecular",
+            "matching": "greedy",
+            "O": 1.0,
+            "selfQ": 2,
+            "selfP": 2,
+            "bestRung": 1,
+            "matches": [
+              {
+                "queryFeature": {
+                  "id": "mol:KRAS|SNV|G12C",
+                  "gene": "KRAS",
+                  "kind": "SNV",
+                  "allele": "G12C",
+                  "alleleGroup": "KRAS_G12C"
+                },
+                "candidateFeature": {
+                  "id": "mol:KRAS|SNV|G12C",
+                  "gene": "KRAS",
+                  "kind": "SNV",
+                  "allele": "G12C",
+                  "alleleGroup": "KRAS_G12C"
+                },
+                "rung": 1,
+                "lambda": 1.0
+              }
+            ],
+            "unmatchedQuery": [
+              {
+                "id": "mol:TP53|SNV|R273H",
+                "gene": "TP53",
+                "kind": "SNV",
+                "allele": "R273H",
+                "alleleGroup": null
+              }
+            ],
+            "candidateOnly": [
+              {
+                "id": "mol:STK11|SNV|Q37*",
+                "gene": "STK11",
+                "kind": "SNV",
+                "allele": "Q37*",
+                "alleleGroup": "STK11_LOF"
+              }
+            ],
+            "unscored": [
+              {
+                "gene": "ATM",
+                "kind": "VUS",
+                "allele": "V2424G"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "modality": "biomarker",
+        "order": 2,
+        "s": 1.0,
+        "g": 1.0,
+        "assessable": true,
+        "step": 2,
+        "w": 3,
+        "contribution": 0.25,
+        "explanation": {
+          "matches": [],
+          "facts": [
+            {
+              "key": "tmb",
+              "label": "TMB",
+              "query": {
+                "code": "high",
+                "display": "Hoch"
+              },
+              "candidate": {
+                "code": "high",
+                "display": "Hoch"
+              },
+              "score": 1.0,
+              "used": true,
+              "inRow": false,
+              "group": null
+            },
+            {
+              "key": "msi",
+              "label": "MSI",
+              "query": {
+                "code": "stable",
+                "display": "Stabil"
+              },
+              "candidate": {
+                "code": "stable",
+                "display": "Stabil"
+              },
+              "score": 1.0,
+              "used": true,
+              "inRow": false,
+              "group": null
+            },
+            {
+              "key": "hrd",
+              "label": "HRD",
+              "query": null,
+              "candidate": null,
+              "score": null,
+              "used": false,
+              "inRow": false,
+              "group": null
+            }
+          ],
+          "notes": [
+            {
+              "code": "DEFINING_SHARED",
+              "text": "Gemeinsamer definierender Biomarker: TMB hoch.",
+              "tone": "INFO",
+              "inRow": false,
+              "group": null
+            }
+          ],
+          "extra": {
+            "type": "mtb-biomarker",
+            "parts": [
+              {
+                "key": "tmb",
+                "query": {
+                  "code": "high",
+                  "display": "Hoch"
+                },
+                "candidate": {
+                  "code": "high",
+                  "display": "Hoch"
+                },
+                "score": 1.0,
+                "used": true
+              },
+              {
+                "key": "msi",
+                "query": {
+                  "code": "stable",
+                  "display": "Stabil"
+                },
+                "candidate": {
+                  "code": "stable",
+                  "display": "Stabil"
+                },
+                "score": 1.0,
+                "used": true
+              },
+              {
+                "key": "hrd",
+                "query": null,
+                "candidate": null,
+                "score": null,
+                "used": false
+              }
+            ],
+            "definingShared": [
+              "tmb"
+            ]
+          }
+        }
+      },
+      {
+        "modality": "therapy",
+        "order": 3,
+        "s": null,
+        "g": null,
+        "assessable": false,
+        "step": 0,
+        "w": 0,
+        "contribution": 0,
+        "explanation": {
+          "matches": [
+            {
+              "query": null,
+              "candidate": {
+                "id": null,
+                "display": "L01XX",
+                "code": "L01XX",
+                "detail": "Sotorasib (L01XX73)"
+              },
+              "relation": null,
+              "score": null,
+              "inRow": false,
+              "group": null
+            }
+          ],
+          "facts": [],
+          "notes": [
+            {
+              "code": "NO_QUERY_DATA",
+              "text": "Keine Angaben beim Indexpatienten.",
+              "tone": "INFO",
+              "inRow": false,
+              "group": null
+            }
+          ],
+          "extra": {
+            "type": "mtb-therapy",
+            "granularity": "ATC4",
+            "shared": [],
+            "queryOnly": [],
+            "candidateOnly": [
+              {
+                "code": "L01XX",
+                "queryDrugs": [],
+                "candidateDrugs": [
+                  {
+                    "code": "L01XX73",
+                    "display": "Sotorasib"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "modality": "clinical",
+        "order": 4,
+        "s": 0.9199999999999999,
+        "g": 0.9199999999999999,
+        "assessable": true,
+        "step": 1,
+        "w": 1,
+        "contribution": 0.07666666666666666,
+        "explanation": {
+          "matches": [],
+          "facts": [
+            {
+              "key": "age",
+              "label": "Alter bei Diagnose",
+              "query": {
+                "code": "62",
+                "display": "62"
+              },
+              "candidate": {
+                "code": "58",
+                "display": "58"
+              },
+              "score": 0.84,
+              "used": true,
+              "inRow": false,
+              "group": null
+            },
+            {
+              "key": "sex",
+              "label": "Geschlecht",
+              "query": {
+                "code": "female",
+                "display": "Weiblich"
+              },
+              "candidate": {
+                "code": "female",
+                "display": "Weiblich"
+              },
+              "score": 1.0,
+              "used": true,
+              "inRow": false,
+              "group": null
+            },
+            {
+              "key": "ecog",
+              "label": "ECOG",
+              "query": null,
+              "candidate": null,
+              "score": null,
+              "used": false,
+              "inRow": false,
+              "group": null
+            }
+          ],
+          "notes": [],
+          "extra": {
+            "type": "mtb-clinical",
+            "parts": [
+              {
+                "key": "age",
+                "query": {
+                  "code": "62",
+                  "display": "62"
+                },
+                "candidate": {
+                  "code": "58",
+                  "display": "58"
+                },
+                "score": 0.84,
+                "used": true
+              },
+              {
+                "key": "sex",
+                "query": {
+                  "code": "female",
+                  "display": "Weiblich"
+                },
+                "candidate": {
+                  "code": "female",
+                  "display": "Weiblich"
+                },
+                "score": 1.0,
+                "used": true
+              },
+              {
+                "key": "ecog",
+                "query": null,
+                "candidate": null,
+                "score": null,
+                "used": false
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "summary": {
+      "ageYears": 58,
+      "ageBand": null,
+      "sex": {
+        "code": "female",
+        "display": "Weiblich"
+      },
+      "vitalStatus": {
+        "code": "alive",
+        "display": "Lebend"
+      },
+      "managingSite": null,
+      "mainDiagnosis": {
+        "code": "C34.3",
+        "display": "Bösartige Neubildung: Unterlappen (-Bronchus)"
+      },
+      "diagnoses": null,
+      "verificationStatus": null,
+      "lastRecommendation": {
+        "issuedOn": "2025-03-10",
+        "medications": [
+          {
+            "code": "L01XX73",
+            "display": "Sotorasib"
+          }
+        ],
+        "levelOfEvidence": "m1A"
+      },
+      "bestResponse": {
+        "response": {
+          "code": "PR",
+          "display": "partielle Remission"
+        },
+        "date": "2025-07-02"
+      },
+      "genes": null
+    }
+  },
+  {
+    "patientId": "MTB-P8",
+    "rank": 2,
+    "label": "LOW",
+    "S": 0.2283333333333333,
+    "C": 0.3333333333333333,
+    "explanation": {
+      "matches": [],
+      "facts": [],
+      "notes": [
+        {
+          "code": "LABEL_REASON",
+          "text": "Passende Entität: gleicher Dreisteller (C34)",
+          "tone": "INFO",
+          "inRow": true,
+          "group": null
+        }
+      ],
+      "extra": null
+    },
+    "modalities": [
+      {
+        "modality": "entity",
+        "order": 0,
+        "s": 0.7,
+        "g": 0.7,
+        "assessable": true,
+        "step": 2,
+        "w": 3,
+        "contribution": 0.17499999999999996,
+        "explanation": {
+          "matches": [
+            {
+              "query": {
+                "id": "ent",
+                "display": "Bösartige Neubildung: Oberlappen (-Bronchus)",
+                "code": "C34.1",
+                "detail": null
+              },
+              "candidate": {
+                "id": "ent",
+                "display": "Bösartige Neubildung: Mittellappen (-Bronchus) der Lunge",
+                "code": "C34.2",
+                "detail": null
+              },
+              "relation": {
+                "code": "SAME_CATEGORY",
+                "text": "gleicher Dreisteller",
+                "tone": "PARTIAL",
+                "level": 2
+              },
+              "score": 0.7,
+              "inRow": false,
+              "group": null
+            }
+          ],
+          "facts": [],
+          "notes": [
+            {
+              "code": "ENTITY_CONCORDANT",
+              "text": "Entität passt (gleicher ICD-10-Code oder gleicher Dreisteller).",
+              "tone": "INFO",
+              "inRow": false,
+              "group": null
+            }
+          ],
+          "extra": {
+            "type": "mtb-entity",
+            "queryCode": {
+              "code": "C34.1",
+              "display": "Bösartige Neubildung: Oberlappen (-Bronchus)"
+            },
+            "candidateCode": {
+              "code": "C34.2",
+              "display": "Bösartige Neubildung: Mittellappen (-Bronchus) der Lunge"
+            },
+            "rung": 2,
+            "accepted": true,
+            "concordant": true
+          }
+        }
+      },
+      {
+        "modality": "molecular",
+        "order": 1,
+        "s": null,
+        "g": null,
+        "assessable": false,
+        "step": 3,
+        "w": 5,
+        "contribution": 0,
+        "explanation": {
+          "matches": [
+            {
+              "query": {
+                "id": "mol:KRAS|SNV|G12C",
+                "display": "KRAS G12C",
+                "code": null,
+                "detail": "SNV"
+              },
+              "candidate": null,
+              "relation": null,
+              "score": null,
+              "inRow": false,
+              "group": null
+            },
+            {
+              "query": {
+                "id": "mol:TP53|SNV|R273H",
+                "display": "TP53 R273H",
+                "code": null,
+                "detail": "SNV"
+              },
+              "candidate": null,
+              "relation": null,
+              "score": null,
+              "inRow": false,
+              "group": null
+            }
+          ],
+          "facts": [],
+          "notes": [
+            {
+              "code": "NO_NGS_REPORT",
+              "text": "Kein NGS-Befund beim Kandidaten.",
+              "tone": "INFO",
+              "inRow": false,
+              "group": null
+            }
+          ],
+          "extra": {
+            "type": "mtb-molecular",
+            "matching": "greedy",
+            "O": 0.0,
+            "selfQ": 2,
+            "selfP": 0,
+            "bestRung": null,
+            "matches": [],
+            "unmatchedQuery": [
+              {
+                "id": "mol:KRAS|SNV|G12C",
+                "gene": "KRAS",
+                "kind": "SNV",
+                "allele": "G12C",
+                "alleleGroup": "KRAS_G12C"
+              },
+              {
+                "id": "mol:TP53|SNV|R273H",
+                "gene": "TP53",
+                "kind": "SNV",
+                "allele": "R273H",
+                "alleleGroup": null
+              }
+            ],
+            "candidateOnly": [],
+            "unscored": []
+          }
+        }
+      },
+      {
+        "modality": "biomarker",
+        "order": 2,
+        "s": null,
+        "g": null,
+        "assessable": false,
+        "step": 2,
+        "w": 3,
+        "contribution": 0,
+        "explanation": {
+          "matches": [],
+          "facts": [
+            {
+              "key": "tmb",
+              "label": "TMB",
+              "query": {
+                "code": "high",
+                "display": "Hoch"
+              },
+              "candidate": null,
+              "score": null,
+              "used": false,
+              "inRow": false,
+              "group": null
+            },
+            {
+              "key": "msi",
+              "label": "MSI",
+              "query": {
+                "code": "stable",
+                "display": "Stabil"
+              },
+              "candidate": null,
+              "score": null,
+              "used": false,
+              "inRow": false,
+              "group": null
+            },
+            {
+              "key": "hrd",
+              "label": "HRD",
+              "query": null,
+              "candidate": null,
+              "score": null,
+              "used": false,
+              "inRow": false,
+              "group": null
+            }
+          ],
+          "notes": [
+            {
+              "code": "NO_CANDIDATE_DATA",
+              "text": "Keine vergleichbaren Angaben beim Kandidaten.",
+              "tone": "INFO",
+              "inRow": false,
+              "group": null
+            }
+          ],
+          "extra": {
+            "type": "mtb-biomarker",
+            "parts": [
+              {
+                "key": "tmb",
+                "query": {
+                  "code": "high",
+                  "display": "Hoch"
+                },
+                "candidate": null,
+                "score": null,
+                "used": false
+              },
+              {
+                "key": "msi",
+                "query": {
+                  "code": "stable",
+                  "display": "Stabil"
+                },
+                "candidate": null,
+                "score": null,
+                "used": false
+              },
+              {
+                "key": "hrd",
+                "query": null,
+                "candidate": null,
+                "score": null,
+                "used": false
+              }
+            ],
+            "definingShared": []
+          }
+        }
+      },
+      {
+        "modality": "therapy",
+        "order": 3,
+        "s": null,
+        "g": null,
+        "assessable": false,
+        "step": 0,
+        "w": 0,
+        "contribution": 0,
+        "explanation": {
+          "matches": [],
+          "facts": [],
+          "notes": [
+            {
+              "code": "NO_QUERY_DATA",
+              "text": "Keine Angaben beim Indexpatienten.",
+              "tone": "INFO",
+              "inRow": false,
+              "group": null
+            }
+          ],
+          "extra": {
+            "type": "mtb-therapy",
+            "granularity": "ATC4",
+            "shared": [],
+            "queryOnly": [],
+            "candidateOnly": []
+          }
+        }
+      },
+      {
+        "modality": "clinical",
+        "order": 4,
+        "s": 0.64,
+        "g": 0.64,
+        "assessable": true,
+        "step": 1,
+        "w": 1,
+        "contribution": 0.05333333333333334,
+        "explanation": {
+          "matches": [],
+          "facts": [
+            {
+              "key": "age",
+              "label": "Alter bei Diagnose",
+              "query": {
+                "code": "62",
+                "display": "62"
+              },
+              "candidate": {
+                "code": "80",
+                "display": "80"
+              },
+              "score": 0.28,
+              "used": true,
+              "inRow": false,
+              "group": null
+            },
+            {
+              "key": "sex",
+              "label": "Geschlecht",
+              "query": {
+                "code": "female",
+                "display": "Weiblich"
+              },
+              "candidate": {
+                "code": "female",
+                "display": "Weiblich"
+              },
+              "score": 1.0,
+              "used": true,
+              "inRow": false,
+              "group": null
+            },
+            {
+              "key": "ecog",
+              "label": "ECOG",
+              "query": null,
+              "candidate": null,
+              "score": null,
+              "used": false,
+              "inRow": false,
+              "group": null
+            }
+          ],
+          "notes": [],
+          "extra": {
+            "type": "mtb-clinical",
+            "parts": [
+              {
+                "key": "age",
+                "query": {
+                  "code": "62",
+                  "display": "62"
+                },
+                "candidate": {
+                  "code": "80",
+                  "display": "80"
+                },
+                "score": 0.28,
+                "used": true
+              },
+              {
+                "key": "sex",
+                "query": {
+                  "code": "female",
+                  "display": "Weiblich"
+                },
+                "candidate": {
+                  "code": "female",
+                  "display": "Weiblich"
+                },
+                "score": 1.0,
+                "used": true
+              },
+              {
+                "key": "ecog",
+                "query": null,
+                "candidate": null,
+                "score": null,
+                "used": false
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "summary": {
+      "ageYears": 80,
+      "ageBand": null,
+      "sex": {
+        "code": "female",
+        "display": "Weiblich"
+      },
+      "vitalStatus": {
+        "code": "alive",
+        "display": "Lebend"
+      },
+      "managingSite": null,
+      "mainDiagnosis": {
+        "code": "C34.2",
+        "display": "Bösartige Neubildung: Mittellappen (-Bronchus) der Lunge"
+      },
+      "diagnoses": null,
+      "verificationStatus": null,
+      "lastRecommendation": null,
+      "bestResponse": null,
+      "genes": null
+    }
+  }
+]

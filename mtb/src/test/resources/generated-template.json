@@ -1,0 +1,3209 @@
+{
+  "patient": {
+    "id": "fixture-0000",
+    "gender": {
+      "code": "female",
+      "display": "Weiblich",
+      "system": "Gender"
+    },
+    "birthDate": "1984-04",
+    "dateOfDeath": "2010-04-02",
+    "healthInsurance": {
+      "type": {
+        "code": "GKV",
+        "display": "gesetzliche Krankenversicherung",
+        "system": "http://fhir.de/CodeSystem/versicherungsart-de-basis"
+      },
+      "reference": {
+        "id": "1234567890",
+        "system": "https://www.dguv.de/arge-ik",
+        "display": "AOK",
+        "type": "HealthInsurance"
+      }
+    },
+    "address": {
+      "municipalityCode": "12345"
+    },
+    "age": {
+      "value": 26,
+      "unit": "Years"
+    },
+    "vitalStatus": {
+      "code": "deceased",
+      "display": "Verstorben",
+      "system": "dnpm-dip/patient/vital-status"
+    }
+  },
+  "episodesOfCare": [
+    {
+      "id": "fixture-0001",
+      "patient": {
+        "id": "fixture-0000",
+        "type": "Patient"
+      },
+      "period": {
+        "start": "2026-06-04"
+      },
+      "diagnoses": [
+        {
+          "id": "fixture-0002",
+          "type": "MTBDiagnosis"
+        }
+      ]
+    }
+  ],
+  "diagnoses": [
+    {
+      "id": "fixture-0002",
+      "patient": {
+        "id": "fixture-0000",
+        "type": "Patient"
+      },
+      "recordedOn": "2007-01-02",
+      "type": {
+        "history": [
+          {
+            "value": {
+              "code": "main",
+              "display": "Hauptdiagnose",
+              "system": "dnpm-dip/mtb/diagnosis/type"
+            },
+            "date": "2007-01-02"
+          }
+        ]
+      },
+      "code": {
+        "code": "C67.9",
+        "display": "Bösartige Neubildung: Harnblase, nicht näher bezeichnet",
+        "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+        "version": "2026"
+      },
+      "topography": {
+        "code": "C67.9",
+        "display": "Blase o.n.A.",
+        "system": "urn:oid:2.16.840.1.113883.6.43.1",
+        "version": "Zweite Revision"
+      },
+      "grading": {
+        "history": [
+          {
+            "date": "2007-01-02",
+            "codes": [
+              {
+                "code": "0",
+                "display": "0 = primär erworbene Melanose ohne zelluläre Atypien (nur beim malignen Melanom der Konjunktiva)",
+                "system": "https://www.basisdatensatz.de/feld/161/grading"
+              },
+              {
+                "code": "2",
+                "display": "Diffuse astrocytoma",
+                "system": "dnpm-dip/mtb/who-grading-cns-tumors",
+                "version": "2021"
+              }
+            ]
+          }
+        ]
+      },
+      "staging": {
+        "history": [
+          {
+            "date": "2007-01-02",
+            "method": {
+              "code": "clinical",
+              "display": "Klinisch",
+              "system": "dnpm-dip/mtb/tumor-staging/method"
+            },
+            "tnmClassification": {
+              "tumor": {
+                "code": "TX",
+                "system": "UICC"
+              },
+              "nodes": {
+                "code": "N0",
+                "system": "UICC"
+              },
+              "metastasis": {
+                "code": "M1",
+                "system": "UICC"
+              }
+            },
+            "otherClassifications": [
+              {
+                "code": "local",
+                "display": "Lokal",
+                "system": "dnpm-dip/mtb/diagnosis/kds-tumor-spread"
+              }
+            ]
+          }
+        ]
+      },
+      "guidelineTreatmentStatus": {
+        "code": "exhausted",
+        "display": "Leitlinien ausgeschöpft",
+        "system": "dnpm-dip/mtb/diagnosis/guideline-treatment-status"
+      },
+      "histology": [
+        {
+          "id": "fixture-0003",
+          "type": "HistologyReport"
+        }
+      ],
+      "notes": [
+        "Notes on the tumor diagnosis..."
+      ]
+    }
+  ],
+  "familyMemberHistories": [
+    {
+      "id": "fixture-0004",
+      "patient": {
+        "id": "fixture-0000",
+        "type": "Patient"
+      },
+      "relationship": {
+        "code": "EXT",
+        "display": "Verwandter weiteren Grades",
+        "system": "dnpm-dip/mtb/family-meber-history/relationship-type"
+      }
+    }
+  ],
+  "guidelineTherapies": [
+    {
+      "id": "fixture-0005",
+      "patient": {
+        "id": "fixture-0000",
+        "type": "Patient"
+      },
+      "reason": {
+        "id": "fixture-0002",
+        "display": "Bösartige Neubildung: Harnblase, nicht näher bezeichnet",
+        "type": "MTBDiagnosis"
+      },
+      "therapyLine": 2,
+      "intent": {
+        "code": "P",
+        "display": "Palliativ",
+        "system": "dnpm-dip/therapy/intent"
+      },
+      "category": {
+        "code": "N",
+        "display": "Neoadjuvant",
+        "system": "dnpm-dip/therapy/category"
+      },
+      "recordedOn": "2026-12-04",
+      "status": {
+        "code": "stopped",
+        "display": "Abgebrochen",
+        "system": "dnpm-dip/therapy/status"
+      },
+      "statusReason": {
+        "code": "progression",
+        "display": "Progression",
+        "system": "dnpm-dip/therapy/status-reason"
+      },
+      "period": {
+        "start": "2025-04-04",
+        "end": "2025-08-08"
+      },
+      "medication": [
+        {
+          "code": "L01FX28",
+          "display": "Glofitamab",
+          "system": "http://fhir.de/CodeSystem/bfarm/atc",
+          "version": "2026"
+        }
+      ],
+      "notes": [
+        "Notes on the therapy..."
+      ]
+    },
+    {
+      "id": "fixture-0006",
+      "patient": {
+        "id": "fixture-0000",
+        "type": "Patient"
+      },
+      "reason": {
+        "id": "fixture-0002",
+        "display": "Bösartige Neubildung: Harnblase, nicht näher bezeichnet",
+        "type": "MTBDiagnosis"
+      },
+      "therapyLine": 2,
+      "intent": {
+        "code": "S",
+        "display": "Sonstiges",
+        "system": "dnpm-dip/therapy/intent"
+      },
+      "category": {
+        "code": "I",
+        "display": "Intraopterativ",
+        "system": "dnpm-dip/therapy/category"
+      },
+      "recordedOn": "2026-12-04",
+      "status": {
+        "code": "stopped",
+        "display": "Abgebrochen",
+        "system": "dnpm-dip/therapy/status"
+      },
+      "statusReason": {
+        "code": "progression",
+        "display": "Progression",
+        "system": "dnpm-dip/therapy/status-reason"
+      },
+      "period": {
+        "start": "2025-10-04",
+        "end": "2026-05-09"
+      },
+      "medication": [
+        {
+          "code": "L01EX11",
+          "display": "Quizartinib",
+          "system": "http://fhir.de/CodeSystem/bfarm/atc",
+          "version": "2026"
+        }
+      ],
+      "notes": [
+        "Notes on the therapy..."
+      ]
+    }
+  ],
+  "guidelineProcedures": [
+    {
+      "id": "fixture-0007",
+      "patient": {
+        "id": "fixture-0000",
+        "type": "Patient"
+      },
+      "reason": {
+        "id": "fixture-0002",
+        "display": "Bösartige Neubildung: Harnblase, nicht näher bezeichnet",
+        "type": "MTBDiagnosis"
+      },
+      "therapyLine": 1,
+      "intent": {
+        "code": "P",
+        "display": "Palliativ",
+        "system": "dnpm-dip/therapy/intent"
+      },
+      "code": {
+        "code": "radio-therapy",
+        "display": "Strahlen-Therapie",
+        "system": "dnpm-dip/mtb/procedure/type"
+      },
+      "status": {
+        "code": "stopped",
+        "display": "Abgebrochen",
+        "system": "dnpm-dip/therapy/status"
+      },
+      "statusReason": {
+        "code": "other",
+        "display": "Weitere Gründe",
+        "system": "dnpm-dip/therapy/status-reason"
+      },
+      "recordedOn": "2026-12-04",
+      "period": {
+        "start": "2026-06-04"
+      },
+      "notes": [
+        "Notes on the therapeutic procedure..."
+      ]
+    }
+  ],
+  "performanceStatus": [
+    {
+      "id": "fixture-0008",
+      "patient": {
+        "id": "fixture-0000",
+        "type": "Patient"
+      },
+      "effectiveDate": "2026-12-04",
+      "value": {
+        "code": "5",
+        "display": "ECOG 5",
+        "system": "ECOG-Performance-Status"
+      }
+    }
+  ],
+  "specimens": [
+    {
+      "id": "fixture-0009",
+      "patient": {
+        "id": "fixture-0000",
+        "type": "Patient"
+      },
+      "diagnosis": {
+        "id": "fixture-0002",
+        "type": "MTBDiagnosis"
+      },
+      "type": {
+        "code": "fresh-tissue",
+        "display": "Frischgewebe",
+        "system": "dnpm-dip/mtb/tumor-specimen/type"
+      },
+      "collection": {
+        "date": "2026-12-04",
+        "method": {
+          "code": "unknown",
+          "display": "Unbekannt",
+          "system": "dnpm-dip/mtb/tumor-specimen/collection/method"
+        },
+        "localization": {
+          "code": "metastasis",
+          "display": "Metastase",
+          "system": "dnpm-dip/mtb/tumor-specimen/collection/localization"
+        }
+      }
+    }
+  ],
+  "priorDiagnosticReports": [
+    {
+      "id": "fixture-0010",
+      "patient": {
+        "id": "fixture-0000",
+        "type": "Patient"
+      },
+      "performer": {
+        "id": "xyz",
+        "display": "Molekular-Pathologie UKx",
+        "type": "Institute"
+      },
+      "issuedOn": "2026-12-04",
+      "specimen": {
+        "id": "fixture-0009",
+        "type": "TumorSpecimen"
+      },
+      "type": {
+        "code": "fusion-panel",
+        "display": "Fusionspanel",
+        "system": "dnpm-dip/mtb/molecular-diagnostics/type"
+      },
+      "results": [
+        "Result of diagnostics..."
+      ]
+    }
+  ],
+  "histologyReports": [
+    {
+      "id": "fixture-0003",
+      "patient": {
+        "id": "fixture-0000",
+        "type": "Patient"
+      },
+      "specimen": {
+        "id": "fixture-0009",
+        "type": "TumorSpecimen"
+      },
+      "issuedOn": "2026-12-04",
+      "results": {
+        "tumorMorphology": {
+          "id": "fixture-0011",
+          "patient": {
+            "id": "fixture-0000",
+            "type": "Patient"
+          },
+          "specimen": {
+            "id": "fixture-0009",
+            "type": "TumorSpecimen"
+          },
+          "value": {
+            "code": "9732/3",
+            "display": "Plasmazellmyelom [C42.1]",
+            "system": "urn:oid:2.16.840.1.113883.6.43.1",
+            "version": "Zweite Revision"
+          },
+          "note": "Notes..."
+        },
+        "tumorCellContent": {
+          "id": "fixture-0012",
+          "patient": {
+            "id": "fixture-0000",
+            "type": "Patient"
+          },
+          "specimen": {
+            "id": "fixture-0009",
+            "type": "TumorSpecimen"
+          },
+          "method": {
+            "code": "histologic",
+            "display": "Histologisch",
+            "system": "dnpm-dip/mtb/tumor-cell-content/method"
+          },
+          "value": 0.35791991947712865
+        }
+      }
+    }
+  ],
+  "ihcReports": [
+    {
+      "id": "fixture-0013",
+      "patient": {
+        "id": "fixture-0000",
+        "type": "Patient"
+      },
+      "specimen": {
+        "id": "fixture-0009",
+        "type": "TumorSpecimen"
+      },
+      "issuedOn": "2026-12-04",
+      "results": {
+        "proteinExpression": [
+          {
+            "id": "fixture-0014",
+            "patient": {
+              "id": "fixture-0000",
+              "type": "Patient"
+            },
+            "protein": {
+              "code": "HGNC:21597",
+              "display": "ACAD10",
+              "system": "https://www.genenames.org/"
+            },
+            "value": {
+              "code": "2+",
+              "display": "2+",
+              "system": "dnpm-dip/mtb/ihc/protein-expression/result"
+            },
+            "tpsScore": 3,
+            "cpsScore": 97,
+            "icScore": {
+              "code": "3",
+              "display": ">= 10%",
+              "system": "dnpm-dip/mtb/ihc/protein-expression/ic-score"
+            },
+            "tcScore": {
+              "code": "4",
+              "display": ">= 25%",
+              "system": "dnpm-dip/mtb/ihc/protein-expression/tc-score"
+            }
+          },
+          {
+            "id": "fixture-0015",
+            "patient": {
+              "id": "fixture-0000",
+              "type": "Patient"
+            },
+            "protein": {
+              "code": "HGNC:1100",
+              "display": "BRCA1",
+              "system": "https://www.genenames.org/"
+            },
+            "value": {
+              "code": "1+",
+              "display": "1+",
+              "system": "dnpm-dip/mtb/ihc/protein-expression/result"
+            },
+            "tpsScore": 94,
+            "cpsScore": 98,
+            "icScore": {
+              "code": "0",
+              "display": "< 1%",
+              "system": "dnpm-dip/mtb/ihc/protein-expression/ic-score"
+            },
+            "tcScore": {
+              "code": "6",
+              "display": ">= 75%",
+              "system": "dnpm-dip/mtb/ihc/protein-expression/tc-score"
+            }
+          },
+          {
+            "id": "fixture-0016",
+            "patient": {
+              "id": "fixture-0000",
+              "type": "Patient"
+            },
+            "protein": {
+              "code": "HGNC:6407",
+              "display": "KRAS",
+              "system": "https://www.genenames.org/"
+            },
+            "value": {
+              "code": "3+",
+              "display": "3+",
+              "system": "dnpm-dip/mtb/ihc/protein-expression/result"
+            },
+            "tpsScore": 1,
+            "cpsScore": 53,
+            "icScore": {
+              "code": "1",
+              "display": ">= 1%",
+              "system": "dnpm-dip/mtb/ihc/protein-expression/ic-score"
+            },
+            "tcScore": {
+              "code": "1",
+              "display": ">= 1%",
+              "system": "dnpm-dip/mtb/ihc/protein-expression/tc-score"
+            }
+          }
+        ],
+        "msiMmr": []
+      }
+    }
+  ],
+  "msiFindings": [
+    {
+      "id": "fixture-0017",
+      "patient": {
+        "id": "fixture-0000",
+        "type": "Patient"
+      },
+      "specimen": {
+        "id": "fixture-0009",
+        "type": "TumorSpecimen"
+      },
+      "method": {
+        "code": "bioinformatic",
+        "display": "Sequenzierung",
+        "system": "dnpm-dip/mtb/msi/method"
+      },
+      "value": 0.12102601518640395,
+      "interpretation": {
+        "code": "mmr-deficient",
+        "display": "MMR Deficient",
+        "system": "dnpm-dip/mtb/msi/interpretation"
+      }
+    }
+  ],
+  "ngsReports": [
+    {
+      "id": "fixture-0018",
+      "patient": {
+        "id": "fixture-0000",
+        "type": "Patient"
+      },
+      "specimen": {
+        "id": "fixture-0009",
+        "type": "TumorSpecimen"
+      },
+      "issuedOn": "2026-12-04",
+      "type": {
+        "code": "genome-short-read",
+        "display": "Genome short-read",
+        "system": "dnpm-dip/ngs/type"
+      },
+      "metadata": [
+        {
+          "kitType": "Kit Type",
+          "kitManufacturer": "Manufacturer",
+          "sequencer": "Sequencer",
+          "referenceGenome": "GRCh37",
+          "pipeline": "https://github.com/pipeline-project"
+        }
+      ],
+      "results": {
+        "tumorCellContent": {
+          "id": "fixture-0019",
+          "patient": {
+            "id": "fixture-0000",
+            "type": "Patient"
+          },
+          "specimen": {
+            "id": "fixture-0009",
+            "type": "TumorSpecimen"
+          },
+          "method": {
+            "code": "bioinformatic",
+            "display": "Bioinformatisch",
+            "system": "dnpm-dip/mtb/tumor-cell-content/method"
+          },
+          "value": 0.4726884208758554
+        },
+        "tmb": {
+          "id": "fixture-0020",
+          "patient": {
+            "id": "fixture-0000",
+            "type": "Patient"
+          },
+          "specimen": {
+            "id": "fixture-0009",
+            "type": "TumorSpecimen"
+          },
+          "value": {
+            "value": 218200,
+            "unit": "Mutations per megabase"
+          },
+          "interpretation": {
+            "code": "intermediate",
+            "display": "Mittel",
+            "system": "dnpm-dip/mtb/ngs/tmb/interpretation"
+          }
+        },
+        "brcaness": {
+          "id": "fixture-0021",
+          "patient": {
+            "id": "fixture-0000",
+            "type": "Patient"
+          },
+          "specimen": {
+            "id": "fixture-0009",
+            "type": "TumorSpecimen"
+          },
+          "value": 0.5,
+          "confidenceRange": {
+            "min": 0.4,
+            "max": 0.6
+          }
+        },
+        "hrdScore": {
+          "id": "fixture-0022",
+          "patient": {
+            "id": "fixture-0000",
+            "type": "Patient"
+          },
+          "specimen": {
+            "id": "fixture-0009",
+            "type": "TumorSpecimen"
+          },
+          "value": 1.812220213987919,
+          "components": {
+            "lst": 0.8273224240149951,
+            "loh": 0.15103155452875827,
+            "tai": 0.8338662354441657
+          },
+          "interpretation": {
+            "code": "high",
+            "display": "Hoch",
+            "system": "dnpm-dip/mtb/ngs/hrd-score/interpretation"
+          }
+        },
+        "simpleVariants": [
+          {
+            "id": "fixture-0023",
+            "patient": {
+              "id": "fixture-0000",
+              "type": "Patient"
+            },
+            "externalIds": [
+              {
+                "value": "fixture-0024",
+                "system": "https://www.ncbi.nlm.nih.gov/snp"
+              },
+              {
+                "value": "fixture-0025",
+                "system": "https://cancer.sanger.ac.uk/cosmic"
+              }
+            ],
+            "chromosome": "chr4",
+            "gene": {
+              "code": "HGNC:76",
+              "display": "ABL1",
+              "system": "https://www.genenames.org/"
+            },
+            "localization": [
+              {
+                "code": "intronic",
+                "display": "Intronic",
+                "system": "dnpm-dip/variant/localization"
+              }
+            ],
+            "transcriptId": {
+              "value": "fixture-0026",
+              "system": "https://www.ncbi.nlm.nih.gov/refseq"
+            },
+            "exonId": "11",
+            "position": {
+              "start": 578
+            },
+            "altAllele": "T",
+            "refAllele": "C",
+            "dnaChange": "c.578C>T",
+            "proteinChange": "p.(His321Leufs*3)",
+            "readDepth": 15,
+            "allelicFrequency": 0.00814960349902194,
+            "interpretation": {
+              "code": "5",
+              "display": "Pathogenic",
+              "system": "https://www.ncbi.nlm.nih.gov/clinvar"
+            }
+          },
+          {
+            "id": "fixture-0027",
+            "patient": {
+              "id": "fixture-0000",
+              "type": "Patient"
+            },
+            "externalIds": [
+              {
+                "value": "fixture-0028",
+                "system": "https://www.ncbi.nlm.nih.gov/snp"
+              },
+              {
+                "value": "fixture-0029",
+                "system": "https://cancer.sanger.ac.uk/cosmic"
+              }
+            ],
+            "chromosome": "chrY",
+            "gene": {
+              "code": "HGNC:6973",
+              "display": "MDM2",
+              "system": "https://www.genenames.org/"
+            },
+            "localization": [
+              {
+                "code": "intergenic",
+                "display": "Intergenic",
+                "system": "dnpm-dip/variant/localization"
+              }
+            ],
+            "transcriptId": {
+              "value": "fixture-0030",
+              "system": "https://www.ncbi.nlm.nih.gov/refseq"
+            },
+            "exonId": "7",
+            "position": {
+              "start": 221
+            },
+            "altAllele": "A",
+            "refAllele": "C",
+            "dnaChange": "c.221C>A",
+            "proteinChange": "p.Trp24Cys",
+            "readDepth": 16,
+            "allelicFrequency": 0.251695820930804,
+            "interpretation": {
+              "code": "1",
+              "display": "Benign",
+              "system": "https://www.ncbi.nlm.nih.gov/clinvar"
+            }
+          },
+          {
+            "id": "fixture-0031",
+            "patient": {
+              "id": "fixture-0000",
+              "type": "Patient"
+            },
+            "externalIds": [
+              {
+                "value": "fixture-0032",
+                "system": "https://www.ncbi.nlm.nih.gov/snp"
+              },
+              {
+                "value": "fixture-0033",
+                "system": "https://cancer.sanger.ac.uk/cosmic"
+              }
+            ],
+            "chromosome": "chr15",
+            "gene": {
+              "code": "HGNC:9967",
+              "display": "RET",
+              "system": "https://www.genenames.org/"
+            },
+            "localization": [
+              {
+                "code": "splicing-region",
+                "display": "splicing region",
+                "system": "dnpm-dip/variant/localization"
+              }
+            ],
+            "transcriptId": {
+              "value": "fixture-0034",
+              "system": "https://www.ncbi.nlm.nih.gov/refseq"
+            },
+            "exonId": "10",
+            "position": {
+              "start": 191
+            },
+            "altAllele": "G",
+            "refAllele": "A",
+            "dnaChange": "c.191A>G",
+            "proteinChange": "p.Trp24=/Cys",
+            "readDepth": 18,
+            "allelicFrequency": 0.7807972798257957,
+            "interpretation": {
+              "code": "3",
+              "display": "Uncertain significance",
+              "system": "https://www.ncbi.nlm.nih.gov/clinvar"
+            }
+          },
+          {
+            "id": "fixture-0035",
+            "patient": {
+              "id": "fixture-0000",
+              "type": "Patient"
+            },
+            "externalIds": [
+              {
+                "value": "fixture-0036",
+                "system": "https://www.ncbi.nlm.nih.gov/snp"
+              },
+              {
+                "value": "fixture-0037",
+                "system": "https://cancer.sanger.ac.uk/cosmic"
+              }
+            ],
+            "chromosome": "chrX",
+            "gene": {
+              "code": "HGNC:3236",
+              "display": "EGFR",
+              "system": "https://www.genenames.org/"
+            },
+            "localization": [
+              {
+                "code": "regulatory-region",
+                "display": "Regulatory region",
+                "system": "dnpm-dip/variant/localization"
+              }
+            ],
+            "transcriptId": {
+              "value": "fixture-0038",
+              "system": "https://www.ensembl.org"
+            },
+            "exonId": "7",
+            "position": {
+              "start": 423
+            },
+            "altAllele": "T",
+            "refAllele": "A",
+            "dnaChange": "c.423A>T",
+            "proteinChange": "p.(Gly56Ala^Ser^Cys)",
+            "readDepth": 6,
+            "allelicFrequency": 0.6705582594347673,
+            "interpretation": {
+              "code": "4",
+              "display": "Likely pathogenic",
+              "system": "https://www.ncbi.nlm.nih.gov/clinvar"
+            }
+          },
+          {
+            "id": "fixture-0039",
+            "patient": {
+              "id": "fixture-0000",
+              "type": "Patient"
+            },
+            "externalIds": [
+              {
+                "value": "fixture-0040",
+                "system": "https://www.ncbi.nlm.nih.gov/snp"
+              },
+              {
+                "value": "fixture-0041",
+                "system": "https://cancer.sanger.ac.uk/cosmic"
+              }
+            ],
+            "chromosome": "chr19",
+            "gene": {
+              "code": "HGNC:3690",
+              "display": "FGFR3",
+              "system": "https://www.genenames.org/"
+            },
+            "localization": [
+              {
+                "code": "regulatory-region",
+                "display": "Regulatory region",
+                "system": "dnpm-dip/variant/localization"
+              }
+            ],
+            "transcriptId": {
+              "value": "fixture-0042",
+              "system": "https://www.ncbi.nlm.nih.gov/refseq"
+            },
+            "exonId": "2",
+            "position": {
+              "start": 295
+            },
+            "altAllele": "G",
+            "refAllele": "A",
+            "dnaChange": "c.295A>G",
+            "proteinChange": "p.Cys28delinsTrpVal",
+            "readDepth": 5,
+            "allelicFrequency": 0.9775818999181036,
+            "interpretation": {
+              "code": "2",
+              "display": "Likely benign",
+              "system": "https://www.ncbi.nlm.nih.gov/clinvar"
+            }
+          }
+        ],
+        "copyNumberVariants": [
+          {
+            "id": "fixture-0043",
+            "patient": {
+              "id": "fixture-0000",
+              "type": "Patient"
+            },
+            "chromosome": "chr13",
+            "localization": [
+              {
+                "code": "coding-region",
+                "display": "Coding region",
+                "system": "dnpm-dip/variant/localization"
+              }
+            ],
+            "startRange": {
+              "start": 14226,
+              "end": 14268
+            },
+            "endRange": {
+              "start": 14857,
+              "end": 14907
+            },
+            "totalCopyNumber": 1,
+            "relativeCopyNumber": 0.7751206959271756,
+            "cnA": 0.2788223024987677,
+            "cnB": 0.8992053297295577,
+            "reportedAffectedGenes": [
+              {
+                "code": "HGNC:33",
+                "display": "ABCA3",
+                "system": "https://www.genenames.org/"
+              },
+              {
+                "code": "HGNC:5173",
+                "display": "HRAS",
+                "system": "https://www.genenames.org/"
+              },
+              {
+                "code": "HGNC:6973",
+                "display": "MDM2",
+                "system": "https://www.genenames.org/"
+              },
+              {
+                "code": "HGNC:25662",
+                "display": "AAGAB",
+                "system": "https://www.genenames.org/"
+              },
+              {
+                "code": "HGNC:21597",
+                "display": "ACAD10",
+                "system": "https://www.genenames.org/"
+              },
+              {
+                "code": "HGNC:9967",
+                "display": "RET",
+                "system": "https://www.genenames.org/"
+              },
+              {
+                "code": "HGNC:3689",
+                "display": "FGFR2",
+                "system": "https://www.genenames.org/"
+              }
+            ],
+            "reportedFocality": "partial q-arm",
+            "type": {
+              "code": "loss",
+              "display": "Loss",
+              "system": "dnpm-dip/mtb/ngs-report/cnv/type"
+            },
+            "copyNumberNeutralLoH": [
+              {
+                "code": "HGNC:5173",
+                "display": "HRAS",
+                "system": "https://www.genenames.org/"
+              },
+              {
+                "code": "HGNC:3690",
+                "display": "FGFR3",
+                "system": "https://www.genenames.org/"
+              },
+              {
+                "code": "HGNC:76",
+                "display": "ABL1",
+                "system": "https://www.genenames.org/"
+              },
+              {
+                "code": "HGNC:886",
+                "display": "ATRX",
+                "system": "https://www.genenames.org/"
+              },
+              {
+                "code": "HGNC:1777",
+                "display": "CDK6",
+                "system": "https://www.genenames.org/"
+              },
+              {
+                "code": "HGNC:21597",
+                "display": "ACAD10",
+                "system": "https://www.genenames.org/"
+              }
+            ]
+          },
+          {
+            "id": "fixture-0044",
+            "patient": {
+              "id": "fixture-0000",
+              "type": "Patient"
+            },
+            "chromosome": "chr7",
+            "localization": [
+              {
+                "code": "intergenic",
+                "display": "Intergenic",
+                "system": "dnpm-dip/variant/localization"
+              }
+            ],
+            "startRange": {
+              "start": 1392,
+              "end": 1434
+            },
+            "endRange": {
+              "start": 1959,
+              "end": 2009
+            },
+            "totalCopyNumber": 2,
+            "relativeCopyNumber": 0.40497475814067296,
+            "cnA": 0.9853053823784154,
+            "cnB": 0.8985690674773177,
+            "reportedAffectedGenes": [
+              {
+                "code": "HGNC:33",
+                "display": "ABCA3",
+                "system": "https://www.genenames.org/"
+              },
+              {
+                "code": "HGNC:5173",
+                "display": "HRAS",
+                "system": "https://www.genenames.org/"
+              },
+              {
+                "code": "HGNC:3690",
+                "display": "FGFR3",
+                "system": "https://www.genenames.org/"
+              },
+              {
+                "code": "HGNC:21298",
+                "display": "AACS",
+                "system": "https://www.genenames.org/"
+              },
+              {
+                "code": "HGNC:25662",
+                "display": "AAGAB",
+                "system": "https://www.genenames.org/"
+              },
+              {
+                "code": "HGNC:1100",
+                "display": "BRCA1",
+                "system": "https://www.genenames.org/"
+              },
+              {
+                "code": "HGNC:34",
+                "display": "ABCA4",
+                "system": "https://www.genenames.org/"
+              },
+              {
+                "code": "HGNC:3942",
+                "display": "MTOR",
+                "system": "https://www.genenames.org/"
+              },
+              {
+                "code": "HGNC:3236",
+                "display": "EGFR",
+                "system": "https://www.genenames.org/"
+              },
+              {
+                "code": "HGNC:21597",
+                "display": "ACAD10",
+                "system": "https://www.genenames.org/"
+              },
+              {
+                "code": "HGNC:18615",
+                "display": "BRAFP1",
+                "system": "https://www.genenames.org/"
+              },
+              {
+                "code": "HGNC:6407",
+                "display": "KRAS",
+                "system": "https://www.genenames.org/"
+              }
+            ],
+            "reportedFocality": "partial q-arm",
+            "type": {
+              "code": "low-level-gain",
+              "display": "Low-level-gain",
+              "system": "dnpm-dip/mtb/ngs-report/cnv/type"
+            },
+            "copyNumberNeutralLoH": [
+              {
+                "code": "HGNC:33",
+                "display": "ABCA3",
+                "system": "https://www.genenames.org/"
+              },
+              {
+                "code": "HGNC:5173",
+                "display": "HRAS",
+                "system": "https://www.genenames.org/"
+              },
+              {
+                "code": "HGNC:6973",
+                "display": "MDM2",
+                "system": "https://www.genenames.org/"
+              },
+              {
+                "code": "HGNC:1777",
+                "display": "CDK6",
+                "system": "https://www.genenames.org/"
+              },
+              {
+                "code": "HGNC:1753",
+                "display": "CDH13",
+                "system": "https://www.genenames.org/"
+              },
+              {
+                "code": "HGNC:3690",
+                "display": "FGFR3",
+                "system": "https://www.genenames.org/"
+              },
+              {
+                "code": "HGNC:1097",
+                "display": "BRAF",
+                "system": "https://www.genenames.org/"
+              },
+              {
+                "code": "HGNC:25662",
+                "display": "AAGAB",
+                "system": "https://www.genenames.org/"
+              },
+              {
+                "code": "HGNC:1100",
+                "display": "BRCA1",
+                "system": "https://www.genenames.org/"
+              },
+              {
+                "code": "HGNC:9967",
+                "display": "RET",
+                "system": "https://www.genenames.org/"
+              },
+              {
+                "code": "HGNC:21298",
+                "display": "AACS",
+                "system": "https://www.genenames.org/"
+              }
+            ]
+          },
+          {
+            "id": "fixture-0045",
+            "patient": {
+              "id": "fixture-0000",
+              "type": "Patient"
+            },
+            "chromosome": "chr18",
+            "localization": [
+              {
+                "code": "coding-region",
+                "display": "Coding region",
+                "system": "dnpm-dip/variant/localization"
+              }
+            ],
+            "startRange": {
+              "start": 19902,
+              "end": 19944
+            },
+            "endRange": {
+              "start": 20493,
+              "end": 20543
+            },
+            "totalCopyNumber": 7,
+            "relativeCopyNumber": 0.9442972663305037,
+            "cnA": 0.8913175710914056,
+            "cnB": 0.12913378498117245,
+            "reportedAffectedGenes": [
+              {
+                "code": "HGNC:25829",
+                "display": "ABRAXAS1",
+                "system": "https://www.genenames.org/"
+              },
+              {
+                "code": "HGNC:1100",
+                "display": "BRCA1",
+                "system": "https://www.genenames.org/"
+              },
+              {
+                "code": "HGNC:76",
+                "display": "ABL1",
+                "system": "https://www.genenames.org/"
+              },
+              {
+                "code": "HGNC:886",
+                "display": "ATRX",
+                "system": "https://www.genenames.org/"
+              },
+              {
+                "code": "HGNC:1777",
+                "display": "CDK6",
+                "system": "https://www.genenames.org/"
+              },
+              {
+                "code": "HGNC:1753",
+                "display": "CDH13",
+                "system": "https://www.genenames.org/"
+              },
+              {
+                "code": "HGNC:3690",
+                "display": "FGFR3",
+                "system": "https://www.genenames.org/"
+              },
+              {
+                "code": "HGNC:3236",
+                "display": "EGFR",
+                "system": "https://www.genenames.org/"
+              },
+              {
+                "code": "HGNC:21597",
+                "display": "ACAD10",
+                "system": "https://www.genenames.org/"
+              },
+              {
+                "code": "HGNC:18615",
+                "display": "BRAFP1",
+                "system": "https://www.genenames.org/"
+              },
+              {
+                "code": "HGNC:6407",
+                "display": "KRAS",
+                "system": "https://www.genenames.org/"
+              }
+            ],
+            "reportedFocality": "partial q-arm",
+            "type": {
+              "code": "high-level-gain",
+              "display": "High-level-gain",
+              "system": "dnpm-dip/mtb/ngs-report/cnv/type"
+            },
+            "copyNumberNeutralLoH": [
+              {
+                "code": "HGNC:33",
+                "display": "ABCA3",
+                "system": "https://www.genenames.org/"
+              },
+              {
+                "code": "HGNC:11998",
+                "display": "TP53",
+                "system": "https://www.genenames.org/"
+              },
+              {
+                "code": "HGNC:25829",
+                "display": "ABRAXAS1",
+                "system": "https://www.genenames.org/"
+              },
+              {
+                "code": "HGNC:1753",
+                "display": "CDH13",
+                "system": "https://www.genenames.org/"
+              },
+              {
+                "code": "HGNC:391",
+                "display": "AKT1",
+                "system": "https://www.genenames.org/"
+              },
+              {
+                "code": "HGNC:886",
+                "display": "ATRX",
+                "system": "https://www.genenames.org/"
+              },
+              {
+                "code": "HGNC:3942",
+                "display": "MTOR",
+                "system": "https://www.genenames.org/"
+              },
+              {
+                "code": "HGNC:6407",
+                "display": "KRAS",
+                "system": "https://www.genenames.org/"
+              },
+              {
+                "code": "HGNC:1097",
+                "display": "BRAF",
+                "system": "https://www.genenames.org/"
+              },
+              {
+                "code": "HGNC:1100",
+                "display": "BRCA1",
+                "system": "https://www.genenames.org/"
+              },
+              {
+                "code": "HGNC:9967",
+                "display": "RET",
+                "system": "https://www.genenames.org/"
+              },
+              {
+                "code": "HGNC:3689",
+                "display": "FGFR2",
+                "system": "https://www.genenames.org/"
+              }
+            ]
+          },
+          {
+            "id": "fixture-0046",
+            "patient": {
+              "id": "fixture-0000",
+              "type": "Patient"
+            },
+            "chromosome": "chr13",
+            "localization": [
+              {
+                "code": "regulatory-region",
+                "display": "Regulatory region",
+                "system": "dnpm-dip/variant/localization"
+              }
+            ],
+            "startRange": {
+              "start": 41169,
+              "end": 41211
+            },
+            "endRange": {
+              "start": 42025,
+              "end": 42075
+            },
+            "totalCopyNumber": 4,
+            "relativeCopyNumber": 0.5344276149440808,
+            "cnA": 0.24340629002593206,
+            "cnB": 0.0402693978380364,
+            "reportedAffectedGenes": [
+              {
+                "code": "HGNC:33",
+                "display": "ABCA3",
+                "system": "https://www.genenames.org/"
+              },
+              {
+                "code": "HGNC:11998",
+                "display": "TP53",
+                "system": "https://www.genenames.org/"
+              },
+              {
+                "code": "HGNC:886",
+                "display": "ATRX",
+                "system": "https://www.genenames.org/"
+              },
+              {
+                "code": "HGNC:34",
+                "display": "ABCA4",
+                "system": "https://www.genenames.org/"
+              },
+              {
+                "code": "HGNC:21597",
+                "display": "ACAD10",
+                "system": "https://www.genenames.org/"
+              }
+            ],
+            "reportedFocality": "partial q-arm",
+            "type": {
+              "code": "high-level-gain",
+              "display": "High-level-gain",
+              "system": "dnpm-dip/mtb/ngs-report/cnv/type"
+            },
+            "copyNumberNeutralLoH": [
+              {
+                "code": "HGNC:33",
+                "display": "ABCA3",
+                "system": "https://www.genenames.org/"
+              },
+              {
+                "code": "HGNC:11998",
+                "display": "TP53",
+                "system": "https://www.genenames.org/"
+              },
+              {
+                "code": "HGNC:3690",
+                "display": "FGFR3",
+                "system": "https://www.genenames.org/"
+              },
+              {
+                "code": "HGNC:1097",
+                "display": "BRAF",
+                "system": "https://www.genenames.org/"
+              },
+              {
+                "code": "HGNC:391",
+                "display": "AKT1",
+                "system": "https://www.genenames.org/"
+              },
+              {
+                "code": "HGNC:76",
+                "display": "ABL1",
+                "system": "https://www.genenames.org/"
+              },
+              {
+                "code": "HGNC:886",
+                "display": "ATRX",
+                "system": "https://www.genenames.org/"
+              },
+              {
+                "code": "HGNC:6407",
+                "display": "KRAS",
+                "system": "https://www.genenames.org/"
+              }
+            ]
+          },
+          {
+            "id": "fixture-0047",
+            "patient": {
+              "id": "fixture-0000",
+              "type": "Patient"
+            },
+            "chromosome": "chr17",
+            "localization": [
+              {
+                "code": "intergenic",
+                "display": "Intergenic",
+                "system": "dnpm-dip/variant/localization"
+              }
+            ],
+            "startRange": {
+              "start": 8696,
+              "end": 8738
+            },
+            "endRange": {
+              "start": 9597,
+              "end": 9647
+            },
+            "totalCopyNumber": 6,
+            "relativeCopyNumber": 0.6857685871043724,
+            "cnA": 0.44170068705842425,
+            "cnB": 0.45879161988499284,
+            "reportedAffectedGenes": [
+              {
+                "code": "HGNC:33",
+                "display": "ABCA3",
+                "system": "https://www.genenames.org/"
+              },
+              {
+                "code": "HGNC:1753",
+                "display": "CDH13",
+                "system": "https://www.genenames.org/"
+              },
+              {
+                "code": "HGNC:886",
+                "display": "ATRX",
+                "system": "https://www.genenames.org/"
+              },
+              {
+                "code": "HGNC:21597",
+                "display": "ACAD10",
+                "system": "https://www.genenames.org/"
+              },
+              {
+                "code": "HGNC:9967",
+                "display": "RET",
+                "system": "https://www.genenames.org/"
+              },
+              {
+                "code": "HGNC:3689",
+                "display": "FGFR2",
+                "system": "https://www.genenames.org/"
+              }
+            ],
+            "reportedFocality": "partial q-arm",
+            "type": {
+              "code": "high-level-gain",
+              "display": "High-level-gain",
+              "system": "dnpm-dip/mtb/ngs-report/cnv/type"
+            },
+            "copyNumberNeutralLoH": [
+              {
+                "code": "HGNC:33",
+                "display": "ABCA3",
+                "system": "https://www.genenames.org/"
+              },
+              {
+                "code": "HGNC:3690",
+                "display": "FGFR3",
+                "system": "https://www.genenames.org/"
+              },
+              {
+                "code": "HGNC:25662",
+                "display": "AAGAB",
+                "system": "https://www.genenames.org/"
+              },
+              {
+                "code": "HGNC:391",
+                "display": "AKT1",
+                "system": "https://www.genenames.org/"
+              },
+              {
+                "code": "HGNC:1777",
+                "display": "CDK6",
+                "system": "https://www.genenames.org/"
+              },
+              {
+                "code": "HGNC:9967",
+                "display": "RET",
+                "system": "https://www.genenames.org/"
+              },
+              {
+                "code": "HGNC:6407",
+                "display": "KRAS",
+                "system": "https://www.genenames.org/"
+              }
+            ]
+          },
+          {
+            "id": "fixture-0048",
+            "patient": {
+              "id": "fixture-0000",
+              "type": "Patient"
+            },
+            "chromosome": "chr19",
+            "localization": [
+              {
+                "code": "regulatory-region",
+                "display": "Regulatory region",
+                "system": "dnpm-dip/variant/localization"
+              }
+            ],
+            "startRange": {
+              "start": 13352,
+              "end": 13394
+            },
+            "endRange": {
+              "start": 13719,
+              "end": 13769
+            },
+            "totalCopyNumber": 5,
+            "relativeCopyNumber": 0.3694863803587539,
+            "cnA": 0.5053441079707084,
+            "cnB": 0.28442275960610364,
+            "reportedAffectedGenes": [
+              {
+                "code": "HGNC:5173",
+                "display": "HRAS",
+                "system": "https://www.genenames.org/"
+              },
+              {
+                "code": "HGNC:25829",
+                "display": "ABRAXAS1",
+                "system": "https://www.genenames.org/"
+              },
+              {
+                "code": "HGNC:6973",
+                "display": "MDM2",
+                "system": "https://www.genenames.org/"
+              },
+              {
+                "code": "HGNC:76",
+                "display": "ABL1",
+                "system": "https://www.genenames.org/"
+              },
+              {
+                "code": "HGNC:886",
+                "display": "ATRX",
+                "system": "https://www.genenames.org/"
+              },
+              {
+                "code": "HGNC:1777",
+                "display": "CDK6",
+                "system": "https://www.genenames.org/"
+              },
+              {
+                "code": "HGNC:9967",
+                "display": "RET",
+                "system": "https://www.genenames.org/"
+              },
+              {
+                "code": "HGNC:6407",
+                "display": "KRAS",
+                "system": "https://www.genenames.org/"
+              },
+              {
+                "code": "HGNC:1097",
+                "display": "BRAF",
+                "system": "https://www.genenames.org/"
+              },
+              {
+                "code": "HGNC:1100",
+                "display": "BRCA1",
+                "system": "https://www.genenames.org/"
+              },
+              {
+                "code": "HGNC:3942",
+                "display": "MTOR",
+                "system": "https://www.genenames.org/"
+              },
+              {
+                "code": "HGNC:3236",
+                "display": "EGFR",
+                "system": "https://www.genenames.org/"
+              },
+              {
+                "code": "HGNC:21597",
+                "display": "ACAD10",
+                "system": "https://www.genenames.org/"
+              }
+            ],
+            "reportedFocality": "partial q-arm",
+            "type": {
+              "code": "high-level-gain",
+              "display": "High-level-gain",
+              "system": "dnpm-dip/mtb/ngs-report/cnv/type"
+            },
+            "copyNumberNeutralLoH": [
+              {
+                "code": "HGNC:11998",
+                "display": "TP53",
+                "system": "https://www.genenames.org/"
+              },
+              {
+                "code": "HGNC:391",
+                "display": "AKT1",
+                "system": "https://www.genenames.org/"
+              },
+              {
+                "code": "HGNC:886",
+                "display": "ATRX",
+                "system": "https://www.genenames.org/"
+              },
+              {
+                "code": "HGNC:1777",
+                "display": "CDK6",
+                "system": "https://www.genenames.org/"
+              },
+              {
+                "code": "HGNC:3236",
+                "display": "EGFR",
+                "system": "https://www.genenames.org/"
+              },
+              {
+                "code": "HGNC:21298",
+                "display": "AACS",
+                "system": "https://www.genenames.org/"
+              },
+              {
+                "code": "HGNC:3689",
+                "display": "FGFR2",
+                "system": "https://www.genenames.org/"
+              }
+            ]
+          },
+          {
+            "id": "fixture-0049",
+            "patient": {
+              "id": "fixture-0000",
+              "type": "Patient"
+            },
+            "chromosome": "chr9",
+            "localization": [
+              {
+                "code": "coding-region",
+                "display": "Coding region",
+                "system": "dnpm-dip/variant/localization"
+              }
+            ],
+            "startRange": {
+              "start": 8088,
+              "end": 8130
+            },
+            "endRange": {
+              "start": 9087,
+              "end": 9137
+            },
+            "totalCopyNumber": 3,
+            "relativeCopyNumber": 0.6329273101568623,
+            "cnA": 0.43295457240163493,
+            "cnB": 0.6113688211845457,
+            "reportedAffectedGenes": [
+              {
+                "code": "HGNC:5173",
+                "display": "HRAS",
+                "system": "https://www.genenames.org/"
+              },
+              {
+                "code": "HGNC:6973",
+                "display": "MDM2",
+                "system": "https://www.genenames.org/"
+              },
+              {
+                "code": "HGNC:391",
+                "display": "AKT1",
+                "system": "https://www.genenames.org/"
+              },
+              {
+                "code": "HGNC:76",
+                "display": "ABL1",
+                "system": "https://www.genenames.org/"
+              },
+              {
+                "code": "HGNC:886",
+                "display": "ATRX",
+                "system": "https://www.genenames.org/"
+              },
+              {
+                "code": "HGNC:1777",
+                "display": "CDK6",
+                "system": "https://www.genenames.org/"
+              },
+              {
+                "code": "HGNC:3689",
+                "display": "FGFR2",
+                "system": "https://www.genenames.org/"
+              },
+              {
+                "code": "HGNC:3942",
+                "display": "MTOR",
+                "system": "https://www.genenames.org/"
+              },
+              {
+                "code": "HGNC:1753",
+                "display": "CDH13",
+                "system": "https://www.genenames.org/"
+              },
+              {
+                "code": "HGNC:3690",
+                "display": "FGFR3",
+                "system": "https://www.genenames.org/"
+              }
+            ],
+            "reportedFocality": "partial q-arm",
+            "type": {
+              "code": "low-level-gain",
+              "display": "Low-level-gain",
+              "system": "dnpm-dip/mtb/ngs-report/cnv/type"
+            },
+            "copyNumberNeutralLoH": [
+              {
+                "code": "HGNC:1777",
+                "display": "CDK6",
+                "system": "https://www.genenames.org/"
+              },
+              {
+                "code": "HGNC:21298",
+                "display": "AACS",
+                "system": "https://www.genenames.org/"
+              },
+              {
+                "code": "HGNC:76",
+                "display": "ABL1",
+                "system": "https://www.genenames.org/"
+              }
+            ]
+          },
+          {
+            "id": "fixture-0050",
+            "patient": {
+              "id": "fixture-0000",
+              "type": "Patient"
+            },
+            "chromosome": "chr12",
+            "localization": [
+              {
+                "code": "intronic",
+                "display": "Intronic",
+                "system": "dnpm-dip/variant/localization"
+              }
+            ],
+            "startRange": {
+              "start": 931,
+              "end": 973
+            },
+            "endRange": {
+              "start": 1409,
+              "end": 1459
+            },
+            "totalCopyNumber": 5,
+            "relativeCopyNumber": 0.4605078047844824,
+            "cnA": 0.33896250975681763,
+            "cnB": 0.04099640693903672,
+            "reportedAffectedGenes": [
+              {
+                "code": "HGNC:33",
+                "display": "ABCA3",
+                "system": "https://www.genenames.org/"
+              },
+              {
+                "code": "HGNC:5173",
+                "display": "HRAS",
+                "system": "https://www.genenames.org/"
+              },
+              {
+                "code": "HGNC:25829",
+                "display": "ABRAXAS1",
+                "system": "https://www.genenames.org/"
+              },
+              {
+                "code": "HGNC:3690",
+                "display": "FGFR3",
+                "system": "https://www.genenames.org/"
+              },
+              {
+                "code": "HGNC:391",
+                "display": "AKT1",
+                "system": "https://www.genenames.org/"
+              },
+              {
+                "code": "HGNC:76",
+                "display": "ABL1",
+                "system": "https://www.genenames.org/"
+              },
+              {
+                "code": "HGNC:1777",
+                "display": "CDK6",
+                "system": "https://www.genenames.org/"
+              },
+              {
+                "code": "HGNC:9967",
+                "display": "RET",
+                "system": "https://www.genenames.org/"
+              },
+              {
+                "code": "HGNC:21597",
+                "display": "ACAD10",
+                "system": "https://www.genenames.org/"
+              },
+              {
+                "code": "HGNC:1097",
+                "display": "BRAF",
+                "system": "https://www.genenames.org/"
+              },
+              {
+                "code": "HGNC:25662",
+                "display": "AAGAB",
+                "system": "https://www.genenames.org/"
+              },
+              {
+                "code": "HGNC:1100",
+                "display": "BRCA1",
+                "system": "https://www.genenames.org/"
+              }
+            ],
+            "reportedFocality": "partial q-arm",
+            "type": {
+              "code": "high-level-gain",
+              "display": "High-level-gain",
+              "system": "dnpm-dip/mtb/ngs-report/cnv/type"
+            },
+            "copyNumberNeutralLoH": [
+              {
+                "code": "HGNC:6407",
+                "display": "KRAS",
+                "system": "https://www.genenames.org/"
+              },
+              {
+                "code": "HGNC:3690",
+                "display": "FGFR3",
+                "system": "https://www.genenames.org/"
+              },
+              {
+                "code": "HGNC:886",
+                "display": "ATRX",
+                "system": "https://www.genenames.org/"
+              }
+            ]
+          }
+        ],
+        "dnaFusions": [
+          {
+            "id": "fixture-0051",
+            "patient": {
+              "id": "fixture-0000",
+              "type": "Patient"
+            },
+            "localization": [
+              {
+                "code": "intronic",
+                "display": "Intronic",
+                "system": "dnpm-dip/variant/localization"
+              }
+            ],
+            "fusionPartner5prime": {
+              "chromosome": "chr18",
+              "gene": {
+                "code": "HGNC:76",
+                "display": "ABL1",
+                "system": "https://www.genenames.org/"
+              },
+              "position": 504
+            },
+            "fusionPartner3prime": {
+              "chromosome": "chrX",
+              "gene": {
+                "code": "HGNC:1777",
+                "display": "CDK6",
+                "system": "https://www.genenames.org/"
+              },
+              "position": 606
+            },
+            "reportedNumReads": 8
+          },
+          {
+            "id": "fixture-0052",
+            "patient": {
+              "id": "fixture-0000",
+              "type": "Patient"
+            },
+            "localization": [
+              {
+                "code": "intergenic",
+                "display": "Intergenic",
+                "system": "dnpm-dip/variant/localization"
+              }
+            ],
+            "fusionPartner5prime": {
+              "chromosome": "chr1",
+              "gene": {
+                "code": "HGNC:5173",
+                "display": "HRAS",
+                "system": "https://www.genenames.org/"
+              },
+              "position": 531
+            },
+            "fusionPartner3prime": {
+              "chromosome": "chr16",
+              "gene": {
+                "code": "HGNC:21597",
+                "display": "ACAD10",
+                "system": "https://www.genenames.org/"
+              },
+              "position": 647
+            },
+            "reportedNumReads": 3
+          },
+          {
+            "id": "fixture-0053",
+            "patient": {
+              "id": "fixture-0000",
+              "type": "Patient"
+            },
+            "localization": [
+              {
+                "code": "splicing-region",
+                "display": "splicing region",
+                "system": "dnpm-dip/variant/localization"
+              }
+            ],
+            "fusionPartner5prime": {
+              "chromosome": "chr15",
+              "gene": {
+                "code": "HGNC:34",
+                "display": "ABCA4",
+                "system": "https://www.genenames.org/"
+              },
+              "position": 821
+            },
+            "fusionPartner3prime": {
+              "chromosome": "chr10",
+              "gene": {
+                "code": "HGNC:25829",
+                "display": "ABRAXAS1",
+                "system": "https://www.genenames.org/"
+              },
+              "position": 529
+            },
+            "reportedNumReads": 3
+          },
+          {
+            "id": "fixture-0054",
+            "patient": {
+              "id": "fixture-0000",
+              "type": "Patient"
+            },
+            "localization": [
+              {
+                "code": "intronic",
+                "display": "Intronic",
+                "system": "dnpm-dip/variant/localization"
+              }
+            ],
+            "fusionPartner5prime": {
+              "chromosome": "chr19",
+              "gene": {
+                "code": "HGNC:3689",
+                "display": "FGFR2",
+                "system": "https://www.genenames.org/"
+              },
+              "position": 658
+            },
+            "fusionPartner3prime": {
+              "chromosome": "chr13",
+              "gene": {
+                "code": "HGNC:6973",
+                "display": "MDM2",
+                "system": "https://www.genenames.org/"
+              },
+              "position": 607
+            },
+            "reportedNumReads": 7
+          },
+          {
+            "id": "fixture-0055",
+            "patient": {
+              "id": "fixture-0000",
+              "type": "Patient"
+            },
+            "localization": [
+              {
+                "code": "intergenic",
+                "display": "Intergenic",
+                "system": "dnpm-dip/variant/localization"
+              }
+            ],
+            "fusionPartner5prime": {
+              "chromosome": "chr2",
+              "gene": {
+                "code": "HGNC:3236",
+                "display": "EGFR",
+                "system": "https://www.genenames.org/"
+              },
+              "position": 707
+            },
+            "fusionPartner3prime": {
+              "chromosome": "chr17",
+              "gene": {
+                "code": "HGNC:3942",
+                "display": "MTOR",
+                "system": "https://www.genenames.org/"
+              },
+              "position": 556
+            },
+            "reportedNumReads": 3
+          },
+          {
+            "id": "fixture-0056",
+            "patient": {
+              "id": "fixture-0000",
+              "type": "Patient"
+            },
+            "localization": [
+              {
+                "code": "intronic",
+                "display": "Intronic",
+                "system": "dnpm-dip/variant/localization"
+              }
+            ],
+            "fusionPartner5prime": {
+              "chromosome": "chr15",
+              "gene": {
+                "code": "HGNC:886",
+                "display": "ATRX",
+                "system": "https://www.genenames.org/"
+              },
+              "position": 689
+            },
+            "fusionPartner3prime": {
+              "chromosome": "chr9",
+              "gene": {
+                "code": "HGNC:3690",
+                "display": "FGFR3",
+                "system": "https://www.genenames.org/"
+              },
+              "position": 502
+            },
+            "reportedNumReads": 7
+          },
+          {
+            "id": "fixture-0057",
+            "patient": {
+              "id": "fixture-0000",
+              "type": "Patient"
+            },
+            "localization": [
+              {
+                "code": "intergenic",
+                "display": "Intergenic",
+                "system": "dnpm-dip/variant/localization"
+              }
+            ],
+            "fusionPartner5prime": {
+              "chromosome": "chr2",
+              "gene": {
+                "code": "HGNC:3942",
+                "display": "MTOR",
+                "system": "https://www.genenames.org/"
+              },
+              "position": 795
+            },
+            "fusionPartner3prime": {
+              "chromosome": "chr1",
+              "gene": {
+                "code": "HGNC:21597",
+                "display": "ACAD10",
+                "system": "https://www.genenames.org/"
+              },
+              "position": 547
+            },
+            "reportedNumReads": 8
+          },
+          {
+            "id": "fixture-0058",
+            "patient": {
+              "id": "fixture-0000",
+              "type": "Patient"
+            },
+            "localization": [
+              {
+                "code": "splicing-region",
+                "display": "splicing region",
+                "system": "dnpm-dip/variant/localization"
+              }
+            ],
+            "fusionPartner5prime": {
+              "chromosome": "chr4",
+              "gene": {
+                "code": "HGNC:3690",
+                "display": "FGFR3",
+                "system": "https://www.genenames.org/"
+              },
+              "position": 946
+            },
+            "fusionPartner3prime": {
+              "chromosome": "chr19",
+              "gene": {
+                "code": "HGNC:391",
+                "display": "AKT1",
+                "system": "https://www.genenames.org/"
+              },
+              "position": 828
+            },
+            "reportedNumReads": 6
+          }
+        ],
+        "rnaFusions": [
+          {
+            "id": "fixture-0059",
+            "patient": {
+              "id": "fixture-0000",
+              "type": "Patient"
+            },
+            "externalIds": [
+              {
+                "value": "fixture-0060",
+                "system": "https://cancer.sanger.ac.uk/cosmic"
+              }
+            ],
+            "localization": [
+              {
+                "code": "splicing-region",
+                "display": "splicing region",
+                "system": "dnpm-dip/variant/localization"
+              }
+            ],
+            "fusionPartner5prime": {
+              "transcriptId": {
+                "value": "fixture-0061",
+                "system": "https://www.ncbi.nlm.nih.gov/refseq"
+              },
+              "exonId": "7",
+              "gene": {
+                "code": "HGNC:3236",
+                "display": "EGFR",
+                "system": "https://www.genenames.org/"
+              },
+              "position": 444,
+              "strand": "-"
+            },
+            "fusionPartner3prime": {
+              "transcriptId": {
+                "value": "fixture-0062",
+                "system": "https://www.ensembl.org"
+              },
+              "exonId": "6",
+              "gene": {
+                "code": "HGNC:21298",
+                "display": "AACS",
+                "system": "https://www.genenames.org/"
+              },
+              "position": 967,
+              "strand": "-"
+            },
+            "effect": "Effect",
+            "reportedNumReads": 5
+          },
+          {
+            "id": "fixture-0063",
+            "patient": {
+              "id": "fixture-0000",
+              "type": "Patient"
+            },
+            "externalIds": [
+              {
+                "value": "fixture-0064",
+                "system": "https://cancer.sanger.ac.uk/cosmic"
+              }
+            ],
+            "localization": [
+              {
+                "code": "intronic",
+                "display": "Intronic",
+                "system": "dnpm-dip/variant/localization"
+              }
+            ],
+            "fusionPartner5prime": {
+              "transcriptId": {
+                "value": "fixture-0065",
+                "system": "https://www.ensembl.org"
+              },
+              "exonId": "2",
+              "gene": {
+                "code": "HGNC:21597",
+                "display": "ACAD10",
+                "system": "https://www.genenames.org/"
+              },
+              "position": 98,
+              "strand": "+"
+            },
+            "fusionPartner3prime": {
+              "transcriptId": {
+                "value": "fixture-0066",
+                "system": "https://www.ensembl.org"
+              },
+              "exonId": "9",
+              "gene": {
+                "code": "HGNC:3690",
+                "display": "FGFR3",
+                "system": "https://www.genenames.org/"
+              },
+              "position": 138,
+              "strand": "-"
+            },
+            "effect": "Effect",
+            "reportedNumReads": 8
+          },
+          {
+            "id": "fixture-0067",
+            "patient": {
+              "id": "fixture-0000",
+              "type": "Patient"
+            },
+            "externalIds": [
+              {
+                "value": "fixture-0068",
+                "system": "https://cancer.sanger.ac.uk/cosmic"
+              }
+            ],
+            "localization": [
+              {
+                "code": "splicing-region",
+                "display": "splicing region",
+                "system": "dnpm-dip/variant/localization"
+              }
+            ],
+            "fusionPartner5prime": {
+              "transcriptId": {
+                "value": "fixture-0069",
+                "system": "https://www.ncbi.nlm.nih.gov/refseq"
+              },
+              "exonId": "5",
+              "gene": {
+                "code": "HGNC:9967",
+                "display": "RET",
+                "system": "https://www.genenames.org/"
+              },
+              "position": 580,
+              "strand": "+"
+            },
+            "fusionPartner3prime": {
+              "transcriptId": {
+                "value": "fixture-0070",
+                "system": "https://www.ncbi.nlm.nih.gov/refseq"
+              },
+              "exonId": "4",
+              "gene": {
+                "code": "HGNC:886",
+                "display": "ATRX",
+                "system": "https://www.genenames.org/"
+              },
+              "position": 578,
+              "strand": "+"
+            },
+            "effect": "Effect",
+            "reportedNumReads": 5
+          },
+          {
+            "id": "fixture-0071",
+            "patient": {
+              "id": "fixture-0000",
+              "type": "Patient"
+            },
+            "externalIds": [
+              {
+                "value": "fixture-0072",
+                "system": "https://cancer.sanger.ac.uk/cosmic"
+              }
+            ],
+            "localization": [
+              {
+                "code": "intergenic",
+                "display": "Intergenic",
+                "system": "dnpm-dip/variant/localization"
+              }
+            ],
+            "fusionPartner5prime": {
+              "transcriptId": {
+                "value": "fixture-0073",
+                "system": "https://www.ensembl.org"
+              },
+              "exonId": "6",
+              "gene": {
+                "code": "HGNC:25829",
+                "display": "ABRAXAS1",
+                "system": "https://www.genenames.org/"
+              },
+              "position": 74,
+              "strand": "+"
+            },
+            "fusionPartner3prime": {
+              "transcriptId": {
+                "value": "fixture-0074",
+                "system": "https://www.ensembl.org"
+              },
+              "exonId": "6",
+              "gene": {
+                "code": "HGNC:1097",
+                "display": "BRAF",
+                "system": "https://www.genenames.org/"
+              },
+              "position": 752,
+              "strand": "+"
+            },
+            "effect": "Effect",
+            "reportedNumReads": 7
+          },
+          {
+            "id": "fixture-0075",
+            "patient": {
+              "id": "fixture-0000",
+              "type": "Patient"
+            },
+            "externalIds": [
+              {
+                "value": "fixture-0076",
+                "system": "https://cancer.sanger.ac.uk/cosmic"
+              }
+            ],
+            "localization": [
+              {
+                "code": "regulatory-region",
+                "display": "Regulatory region",
+                "system": "dnpm-dip/variant/localization"
+              }
+            ],
+            "fusionPartner5prime": {
+              "transcriptId": {
+                "value": "fixture-0077",
+                "system": "https://www.ensembl.org"
+              },
+              "exonId": "5",
+              "gene": {
+                "code": "HGNC:25662",
+                "display": "AAGAB",
+                "system": "https://www.genenames.org/"
+              },
+              "position": 739,
+              "strand": "+"
+            },
+            "fusionPartner3prime": {
+              "transcriptId": {
+                "value": "fixture-0078",
+                "system": "https://www.ncbi.nlm.nih.gov/refseq"
+              },
+              "exonId": "11",
+              "gene": {
+                "code": "HGNC:3236",
+                "display": "EGFR",
+                "system": "https://www.genenames.org/"
+              },
+              "position": 410,
+              "strand": "-"
+            },
+            "effect": "Effect",
+            "reportedNumReads": 3
+          },
+          {
+            "id": "fixture-0079",
+            "patient": {
+              "id": "fixture-0000",
+              "type": "Patient"
+            },
+            "externalIds": [
+              {
+                "value": "fixture-0080",
+                "system": "https://cancer.sanger.ac.uk/cosmic"
+              }
+            ],
+            "localization": [
+              {
+                "code": "coding-region",
+                "display": "Coding region",
+                "system": "dnpm-dip/variant/localization"
+              }
+            ],
+            "fusionPartner5prime": {
+              "transcriptId": {
+                "value": "fixture-0081",
+                "system": "https://www.ncbi.nlm.nih.gov/refseq"
+              },
+              "exonId": "10",
+              "gene": {
+                "code": "HGNC:21597",
+                "display": "ACAD10",
+                "system": "https://www.genenames.org/"
+              },
+              "position": 989,
+              "strand": "-"
+            },
+            "fusionPartner3prime": {
+              "transcriptId": {
+                "value": "fixture-0082",
+                "system": "https://www.ncbi.nlm.nih.gov/refseq"
+              },
+              "exonId": "11",
+              "gene": {
+                "code": "HGNC:21298",
+                "display": "AACS",
+                "system": "https://www.genenames.org/"
+              },
+              "position": 190,
+              "strand": "+"
+            },
+            "effect": "Effect",
+            "reportedNumReads": 5
+          },
+          {
+            "id": "fixture-0083",
+            "patient": {
+              "id": "fixture-0000",
+              "type": "Patient"
+            },
+            "externalIds": [
+              {
+                "value": "fixture-0084",
+                "system": "https://cancer.sanger.ac.uk/cosmic"
+              }
+            ],
+            "localization": [
+              {
+                "code": "intronic",
+                "display": "Intronic",
+                "system": "dnpm-dip/variant/localization"
+              }
+            ],
+            "fusionPartner5prime": {
+              "transcriptId": {
+                "value": "fixture-0085",
+                "system": "https://www.ensembl.org"
+              },
+              "exonId": "10",
+              "gene": {
+                "code": "HGNC:9967",
+                "display": "RET",
+                "system": "https://www.genenames.org/"
+              },
+              "position": 923,
+              "strand": "+"
+            },
+            "fusionPartner3prime": {
+              "transcriptId": {
+                "value": "fixture-0086",
+                "system": "https://www.ncbi.nlm.nih.gov/refseq"
+              },
+              "exonId": "2",
+              "gene": {
+                "code": "HGNC:1753",
+                "display": "CDH13",
+                "system": "https://www.genenames.org/"
+              },
+              "position": 935,
+              "strand": "+"
+            },
+            "effect": "Effect",
+            "reportedNumReads": 3
+          },
+          {
+            "id": "fixture-0087",
+            "patient": {
+              "id": "fixture-0000",
+              "type": "Patient"
+            },
+            "externalIds": [
+              {
+                "value": "fixture-0088",
+                "system": "https://cancer.sanger.ac.uk/cosmic"
+              }
+            ],
+            "localization": [
+              {
+                "code": "intergenic",
+                "display": "Intergenic",
+                "system": "dnpm-dip/variant/localization"
+              }
+            ],
+            "fusionPartner5prime": {
+              "transcriptId": {
+                "value": "fixture-0089",
+                "system": "https://www.ncbi.nlm.nih.gov/refseq"
+              },
+              "exonId": "5",
+              "gene": {
+                "code": "HGNC:11998",
+                "display": "TP53",
+                "system": "https://www.genenames.org/"
+              },
+              "position": 748,
+              "strand": "+"
+            },
+            "fusionPartner3prime": {
+              "transcriptId": {
+                "value": "fixture-0090",
+                "system": "https://www.ensembl.org"
+              },
+              "exonId": "11",
+              "gene": {
+                "code": "HGNC:391",
+                "display": "AKT1",
+                "system": "https://www.genenames.org/"
+              },
+              "position": 884,
+              "strand": "-"
+            },
+            "effect": "Effect",
+            "reportedNumReads": 3
+          }
+        ],
+        "rnaSeqs": []
+      }
+    }
+  ],
+  "carePlans": [
+    {
+      "id": "fixture-0091",
+      "patient": {
+        "id": "fixture-0000",
+        "type": "Patient"
+      },
+      "reason": {
+        "id": "fixture-0002",
+        "type": "MTBDiagnosis"
+      },
+      "issuedOn": "2026-11-20",
+      "boardType": {
+        "code": "indication-board",
+        "display": "Indikations-Board",
+        "system": "dnpm-dip/careplan/board-type"
+      }
+    },
+    {
+      "id": "fixture-0092",
+      "patient": {
+        "id": "fixture-0000",
+        "type": "Patient"
+      },
+      "reason": {
+        "id": "fixture-0002",
+        "display": "Bösartige Neubildung: Harnblase, nicht näher bezeichnet",
+        "type": "MTBDiagnosis"
+      },
+      "issuedOn": "2026-12-04",
+      "boardType": {
+        "code": "therapy-board",
+        "display": "Befund-Board",
+        "system": "dnpm-dip/careplan/board-type"
+      },
+      "geneticCounselingRecommendation": {
+        "id": "fixture-0093",
+        "patient": {
+          "id": "fixture-0000",
+          "type": "Patient"
+        },
+        "issuedOn": "2026-12-04",
+        "reason": {
+          "code": "self-anamnesis",
+          "display": "Eigenanamnese",
+          "system": "dnpm-dip/mtb/recommendation/genetic-counseling/reason"
+        }
+      },
+      "medicationRecommendations": [
+        {
+          "id": "fixture-0094",
+          "patient": {
+            "id": "fixture-0000",
+            "type": "Patient"
+          },
+          "reason": {
+            "id": "fixture-0002",
+            "display": "Bösartige Neubildung: Harnblase, nicht näher bezeichnet",
+            "type": "MTBDiagnosis"
+          },
+          "issuedOn": "2026-12-04",
+          "priority": {
+            "code": "4",
+            "display": "4",
+            "system": "dnpm-dip/mtb/recommendation/priority"
+          },
+          "levelOfEvidence": {
+            "grading": {
+              "code": "m3",
+              "display": "m3",
+              "system": "dnpm-dip/mtb/level-of-evidence/grading"
+            },
+            "addendums": [
+              {
+                "code": "Z",
+                "display": "Z",
+                "system": "dnpm-dip/mtb/level-of-evidence/addendum"
+              }
+            ],
+            "publications": [
+              {
+                "id": "1963358744",
+                "system": "https://pubmed.ncbi.nlm.nih.gov",
+                "type": "Publication"
+              }
+            ]
+          },
+          "category": [
+            {
+              "code": "IM",
+              "display": "Immun-/Antikörpertherapie",
+              "system": "dnpm-dip/mtb/recommendation/systemic-therapy/category"
+            }
+          ],
+          "medication": [
+            {
+              "code": "L01EG01",
+              "display": "Temsirolimus",
+              "system": "http://fhir.de/CodeSystem/bfarm/atc",
+              "version": "2026"
+            }
+          ],
+          "useType": {
+            "code": "off-label",
+            "display": "Off-label Use",
+            "system": "dnpm-dip/mtb/recommendation/systemic-therapy/use-type"
+          },
+          "supportingVariants": [
+            {
+              "variant": {
+                "id": "fixture-0052",
+                "type": "Variant"
+              },
+              "gene": {
+                "code": "HGNC:5173",
+                "display": "HRAS",
+                "system": "https://www.genenames.org/"
+              }
+            }
+          ],
+          "supportingFindings": [
+            {
+              "id": "fixture-0017",
+              "type": "BRCAness|HRDScore|MSI|ProteinExpression|TMB"
+            }
+          ]
+        },
+        {
+          "id": "fixture-0095",
+          "patient": {
+            "id": "fixture-0000",
+            "type": "Patient"
+          },
+          "reason": {
+            "id": "fixture-0002",
+            "display": "Bösartige Neubildung: Harnblase, nicht näher bezeichnet",
+            "type": "MTBDiagnosis"
+          },
+          "issuedOn": "2026-12-04",
+          "priority": {
+            "code": "1",
+            "display": "1",
+            "system": "dnpm-dip/mtb/recommendation/priority"
+          },
+          "levelOfEvidence": {
+            "grading": {
+              "code": "m2B",
+              "display": "m2B",
+              "system": "dnpm-dip/mtb/level-of-evidence/grading"
+            },
+            "addendums": [
+              {
+                "code": "iv",
+                "display": "iv",
+                "system": "dnpm-dip/mtb/level-of-evidence/addendum"
+              }
+            ],
+            "publications": [
+              {
+                "id": "319123225",
+                "system": "https://pubmed.ncbi.nlm.nih.gov",
+                "type": "Publication"
+              }
+            ]
+          },
+          "category": [
+            {
+              "code": "SZ",
+              "display": "Stammzelltransplantation (inklusive Knochenmarktransplantation)",
+              "system": "dnpm-dip/mtb/recommendation/systemic-therapy/category"
+            }
+          ],
+          "medication": [
+            {
+              "code": "L01XX09",
+              "display": "Miltefosin",
+              "system": "http://fhir.de/CodeSystem/bfarm/atc",
+              "version": "2026"
+            }
+          ],
+          "useType": {
+            "code": "in-label",
+            "display": "In-label Use",
+            "system": "dnpm-dip/mtb/recommendation/systemic-therapy/use-type"
+          },
+          "supportingVariants": [
+            {
+              "variant": {
+                "id": "fixture-0075",
+                "type": "Variant"
+              },
+              "gene": {
+                "code": "HGNC:25662",
+                "display": "AAGAB",
+                "system": "https://www.genenames.org/"
+              }
+            }
+          ],
+          "supportingFindings": [
+            {
+              "id": "fixture-0020",
+              "type": "BRCAness|HRDScore|MSI|ProteinExpression|TMB"
+            }
+          ]
+        }
+      ],
+      "procedureRecommendations": [
+        {
+          "id": "fixture-0096",
+          "patient": {
+            "id": "fixture-0000",
+            "type": "Patient"
+          },
+          "reason": {
+            "id": "fixture-0002",
+            "display": "Bösartige Neubildung: Harnblase, nicht näher bezeichnet",
+            "type": "MTBDiagnosis"
+          },
+          "issuedOn": "2026-12-04",
+          "priority": {
+            "code": "12",
+            "display": "12",
+            "system": "dnpm-dip/mtb/recommendation/priority"
+          },
+          "levelOfEvidence": {
+            "grading": {
+              "code": "m2A",
+              "display": "m2A",
+              "system": "dnpm-dip/mtb/level-of-evidence/grading"
+            },
+            "addendums": [
+              {
+                "code": "iv",
+                "display": "iv",
+                "system": "dnpm-dip/mtb/level-of-evidence/addendum"
+              }
+            ],
+            "publications": [
+              {
+                "id": "1265062921",
+                "system": "https://pubmed.ncbi.nlm.nih.gov",
+                "type": "Publication"
+              }
+            ]
+          },
+          "code": {
+            "code": "ST",
+            "display": "Strahlentherapie",
+            "system": "dnpm-dip/mtb/recommendation/procedure/category"
+          },
+          "supportingVariants": [
+            {
+              "variant": {
+                "id": "fixture-0045",
+                "type": "Variant"
+              },
+              "gene": {
+                "code": "HGNC:25829",
+                "display": "ABRAXAS1",
+                "system": "https://www.genenames.org/"
+              }
+            }
+          ]
+        }
+      ],
+      "studyEnrollmentRecommendations": [
+        {
+          "id": "fixture-0097",
+          "patient": {
+            "id": "fixture-0000",
+            "type": "Patient"
+          },
+          "reason": {
+            "id": "fixture-0002",
+            "display": "Bösartige Neubildung: Harnblase, nicht näher bezeichnet",
+            "type": "MTBDiagnosis"
+          },
+          "issuedOn": "2026-12-04",
+          "levelOfEvidence": {
+            "grading": {
+              "code": "m3",
+              "display": "m3",
+              "system": "dnpm-dip/mtb/level-of-evidence/grading"
+            },
+            "addendums": [
+              {
+                "code": "Z",
+                "display": "Z",
+                "system": "dnpm-dip/mtb/level-of-evidence/addendum"
+              }
+            ],
+            "publications": [
+              {
+                "id": "1963358744",
+                "system": "https://pubmed.ncbi.nlm.nih.gov",
+                "type": "Publication"
+              }
+            ]
+          },
+          "priority": {
+            "code": "3",
+            "display": "3",
+            "system": "dnpm-dip/mtb/recommendation/priority"
+          },
+          "study": [
+            {
+              "id": "1288-318199-61-20",
+              "system": "Eudra-CT",
+              "type": "Study"
+            }
+          ],
+          "supportingVariants": [
+            {
+              "variant": {
+                "id": "fixture-0052",
+                "type": "Variant"
+              },
+              "gene": {
+                "code": "HGNC:5173",
+                "display": "HRAS",
+                "system": "https://www.genenames.org/"
+              }
+            }
+          ]
+        }
+      ],
+      "histologyReevaluationRequests": [
+        {
+          "id": "fixture-0098",
+          "patient": {
+            "id": "fixture-0000",
+            "type": "Patient"
+          },
+          "specimen": {
+            "id": "fixture-0009",
+            "type": "TumorSpecimen"
+          },
+          "issuedOn": "2026-12-04"
+        }
+      ],
+      "rebiopsyRequests": [
+        {
+          "id": "fixture-0099",
+          "patient": {
+            "id": "fixture-0000",
+            "type": "Patient"
+          },
+          "tumorEntity": {
+            "id": "fixture-0002",
+            "type": "MTBDiagnosis"
+          },
+          "issuedOn": "2026-12-04"
+        }
+      ],
+      "notes": [
+        "Protocol of the MTB conference..."
+      ]
+    }
+  ],
+  "followUps": [
+    {
+      "date": "2010-02-12",
+      "patient": {
+        "id": "fixture-0000",
+        "type": "Patient"
+      },
+      "lastContactDate": "2010-02-12"
+    }
+  ],
+  "claims": [
+    {
+      "id": "fixture-0100",
+      "patient": {
+        "id": "fixture-0000",
+        "type": "Patient"
+      },
+      "recommendation": {
+        "id": "fixture-0094",
+        "type": "MTBMedicationRecommendation"
+      },
+      "issuedOn": "2026-12-04",
+      "stage": {
+        "code": "initial-claim",
+        "display": "Erstantrag",
+        "system": "dnpm-dip/mtb/claim/stage"
+      }
+    },
+    {
+      "id": "fixture-0101",
+      "patient": {
+        "id": "fixture-0000",
+        "type": "Patient"
+      },
+      "recommendation": {
+        "id": "fixture-0095",
+        "type": "MTBMedicationRecommendation"
+      },
+      "issuedOn": "2026-12-04",
+      "stage": {
+        "code": "initial-claim",
+        "display": "Erstantrag",
+        "system": "dnpm-dip/mtb/claim/stage"
+      }
+    }
+  ],
+  "claimResponses": [
+    {
+      "id": "fixture-0102",
+      "patient": {
+        "id": "fixture-0000",
+        "type": "Patient"
+      },
+      "claim": {
+        "id": "fixture-0100",
+        "type": "Claim"
+      },
+      "issuedOn": "2026-12-04",
+      "status": {
+        "code": "accepted",
+        "display": "Angenommen",
+        "system": "dnpm-dip/mtb/claim-response/status"
+      }
+    },
+    {
+      "id": "fixture-0103",
+      "patient": {
+        "id": "fixture-0000",
+        "type": "Patient"
+      },
+      "claim": {
+        "id": "fixture-0101",
+        "type": "Claim"
+      },
+      "issuedOn": "2026-12-04",
+      "status": {
+        "code": "accepted",
+        "display": "Angenommen",
+        "system": "dnpm-dip/mtb/claim-response/status"
+      }
+    }
+  ],
+  "systemicTherapies": [
+    {
+      "history": [
+        {
+          "id": "fixture-0104",
+          "patient": {
+            "id": "fixture-0000",
+            "type": "Patient"
+          },
+          "reason": {
+            "id": "fixture-0002",
+            "display": "Bösartige Neubildung: Harnblase, nicht näher bezeichnet",
+            "type": "MTBDiagnosis"
+          },
+          "intent": {
+            "code": "X",
+            "display": "Keine Angabe",
+            "system": "dnpm-dip/therapy/intent"
+          },
+          "category": {
+            "code": "O",
+            "display": "Ohne Bezug zur operativen Therapie",
+            "system": "dnpm-dip/therapy/category"
+          },
+          "basedOn": {
+            "id": "fixture-0094",
+            "type": "MTBMedicationRecommendation"
+          },
+          "recordedOn": "2026-12-04",
+          "status": {
+            "code": "stopped",
+            "display": "Abgebrochen",
+            "system": "dnpm-dip/therapy/status"
+          },
+          "statusReason": {
+            "code": "progression",
+            "display": "Progression",
+            "system": "dnpm-dip/therapy/status-reason"
+          },
+          "recommendationFulfillmentStatus": {
+            "code": "partial",
+            "display": "Partiell",
+            "system": "dnpm-dip/therapy/recommendation-fulfillment-status"
+          },
+          "dosage": {
+            "code": "under-50%",
+            "display": "< 50 %",
+            "system": "dnpm-dip/therapy/dosage-density"
+          },
+          "period": {
+            "start": "2009-12-11",
+            "end": "2010-04-02"
+          },
+          "medication": [
+            {
+              "code": "L01EG01",
+              "display": "Temsirolimus",
+              "system": "http://fhir.de/CodeSystem/bfarm/atc",
+              "version": "2026"
+            }
+          ],
+          "notes": [
+            "Notes on the therapy..."
+          ]
+        }
+      ]
+    },
+    {
+      "history": [
+        {
+          "id": "fixture-0105",
+          "patient": {
+            "id": "fixture-0000",
+            "type": "Patient"
+          },
+          "reason": {
+            "id": "fixture-0002",
+            "display": "Bösartige Neubildung: Harnblase, nicht näher bezeichnet",
+            "type": "MTBDiagnosis"
+          },
+          "intent": {
+            "code": "X",
+            "display": "Keine Angabe",
+            "system": "dnpm-dip/therapy/intent"
+          },
+          "category": {
+            "code": "O",
+            "display": "Ohne Bezug zur operativen Therapie",
+            "system": "dnpm-dip/therapy/category"
+          },
+          "basedOn": {
+            "id": "fixture-0095",
+            "type": "MTBMedicationRecommendation"
+          },
+          "recordedOn": "2026-12-04",
+          "status": {
+            "code": "stopped",
+            "display": "Abgebrochen",
+            "system": "dnpm-dip/therapy/status"
+          },
+          "statusReason": {
+            "code": "progression",
+            "display": "Progression",
+            "system": "dnpm-dip/therapy/status-reason"
+          },
+          "recommendationFulfillmentStatus": {
+            "code": "partial",
+            "display": "Partiell",
+            "system": "dnpm-dip/therapy/recommendation-fulfillment-status"
+          },
+          "dosage": {
+            "code": "under-50%",
+            "display": "< 50 %",
+            "system": "dnpm-dip/therapy/dosage-density"
+          },
+          "period": {
+            "start": "2009-12-11",
+            "end": "2010-04-02"
+          },
+          "medication": [
+            {
+              "code": "L01XX09",
+              "display": "Miltefosin",
+              "system": "http://fhir.de/CodeSystem/bfarm/atc",
+              "version": "2026"
+            }
+          ],
+          "notes": [
+            "Notes on the therapy..."
+          ]
+        }
+      ]
+    }
+  ],
+  "studyInclusions": [
+    {
+      "history": [
+        {
+          "id": "fixture-0106",
+          "patient": {
+            "id": "fixture-0000",
+            "type": "Patient"
+          },
+          "reason": {
+            "id": "fixture-0002",
+            "display": "Bösartige Neubildung: Harnblase, nicht näher bezeichnet",
+            "type": "MTBDiagnosis"
+          },
+          "basedOn": {
+            "id": "fixture-0097",
+            "type": "MTBStudyEnrollmentRecommendation"
+          },
+          "recordedOn": "2026-12-04",
+          "study": [
+            {
+              "id": "1288-318199-61-20",
+              "system": "Eudra-CT",
+              "type": "Study"
+            }
+          ],
+          "status": {
+            "code": "on-going",
+            "display": "Laufend",
+            "system": "dnpm-dip/therapy/status"
+          },
+          "period": {
+            "start": "2026-12-04"
+          }
+        }
+      ]
+    }
+  ],
+  "responses": [
+    {
+      "id": "fixture-0107",
+      "patient": {
+        "id": "fixture-0000",
+        "type": "Patient"
+      },
+      "therapy": {
+        "id": "fixture-0104",
+        "type": "MTBSystemicTherapy"
+      },
+      "effectiveDate": "2010-02-12",
+      "method": {
+        "code": "RANO",
+        "display": "Nach RANO-Kriterien",
+        "system": "dnpm-dip/mtb/response/method"
+      },
+      "value": {
+        "code": "SD",
+        "display": "Stable Disease",
+        "system": "RECIST"
+      }
+    },
+    {
+      "id": "fixture-0108",
+      "patient": {
+        "id": "fixture-0000",
+        "type": "Patient"
+      },
+      "therapy": {
+        "id": "fixture-0105",
+        "type": "MTBSystemicTherapy"
+      },
+      "effectiveDate": "2010-02-12",
+      "method": {
+        "code": "RECIST",
+        "display": "Nach RECIST-Kriterien",
+        "system": "dnpm-dip/mtb/response/method"
+      },
+      "value": {
+        "code": "CR",
+        "display": "Complete Response",
+        "system": "RECIST"
+      }
+    }
+  ]
+}

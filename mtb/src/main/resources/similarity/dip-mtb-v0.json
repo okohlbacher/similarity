@@ -1,0 +1,561 @@
+{
+  "id": "dip-mtb-v0",
+  "version": "0.2.0",
+  "label": "DIP-Standard MTB",
+  "description": "Vergleicht Entität, Molekularbefund, Biomarker, Therapie und Klinik nach festen Regeln.",
+  "exhaustive": true,
+  "modalities": [
+    {
+      "id": "entity",
+      "label": "Entität",
+      "icon": "diagnosis"
+    },
+    {
+      "id": "molecular",
+      "label": "Molekular",
+      "icon": "dna"
+    },
+    {
+      "id": "biomarker",
+      "label": "Biomarker",
+      "icon": "biomarker"
+    },
+    {
+      "id": "therapy",
+      "label": "Therapie",
+      "icon": "therapy"
+    },
+    {
+      "id": "clinical",
+      "label": "Klinik",
+      "icon": "clinical"
+    }
+  ],
+  "modalityScale": {
+    "kind": "UNIT_INTERVAL",
+    "text": null
+  },
+  "parameters": [
+    {
+      "id": "weight.entity",
+      "kind": "WEIGHT_STEP",
+      "modality": "entity",
+      "label": "Entität",
+      "description": null,
+      "unit": null,
+      "options": [
+        {
+          "value": 0,
+          "label": "aus"
+        },
+        {
+          "value": 1,
+          "label": "schwach"
+        },
+        {
+          "value": 2,
+          "label": "mittel"
+        },
+        {
+          "value": 3,
+          "label": "stark"
+        }
+      ],
+      "ordered": true,
+      "min": null,
+      "max": null,
+      "step": null,
+      "default": 2,
+      "visibility": "USER",
+      "enabledWhen": null
+    },
+    {
+      "id": "entity.granularity",
+      "kind": "ENUM",
+      "modality": "entity",
+      "label": "Entität gilt als gleich bei",
+      "description": null,
+      "unit": null,
+      "options": [
+        {
+          "value": "CODE",
+          "label": "gleichem ICD-10-Code"
+        },
+        {
+          "value": "CATEGORY",
+          "label": "gleichem Dreisteller"
+        },
+        {
+          "value": "BLOCK",
+          "label": "gleichem ICD-10-Block"
+        }
+      ],
+      "ordered": true,
+      "min": null,
+      "max": null,
+      "step": null,
+      "default": "BLOCK",
+      "visibility": "USER",
+      "enabledWhen": null
+    },
+    {
+      "id": "weight.molecular",
+      "kind": "WEIGHT_STEP",
+      "modality": "molecular",
+      "label": "Molekular",
+      "description": null,
+      "unit": null,
+      "options": [
+        {
+          "value": 0,
+          "label": "aus"
+        },
+        {
+          "value": 1,
+          "label": "schwach"
+        },
+        {
+          "value": 2,
+          "label": "mittel"
+        },
+        {
+          "value": 3,
+          "label": "stark"
+        }
+      ],
+      "ordered": true,
+      "min": null,
+      "max": null,
+      "step": null,
+      "default": 3,
+      "visibility": "USER",
+      "enabledWhen": null
+    },
+    {
+      "id": "molecular.maxRung",
+      "kind": "ENUM",
+      "modality": "molecular",
+      "label": "Molekularbefund zählt bis einschließlich",
+      "description": null,
+      "unit": null,
+      "options": [
+        {
+          "value": 1,
+          "label": "gleiche Variante"
+        },
+        {
+          "value": 2,
+          "label": "gleiche Allelgruppe"
+        },
+        {
+          "value": 3,
+          "label": "gleiches Gen"
+        },
+        {
+          "value": 4,
+          "label": "gleicher Signalweg"
+        }
+      ],
+      "ordered": true,
+      "min": null,
+      "max": null,
+      "step": null,
+      "default": 4,
+      "visibility": "USER",
+      "enabledWhen": null
+    },
+    {
+      "id": "weight.biomarker",
+      "kind": "WEIGHT_STEP",
+      "modality": "biomarker",
+      "label": "Biomarker",
+      "description": null,
+      "unit": null,
+      "options": [
+        {
+          "value": 0,
+          "label": "aus"
+        },
+        {
+          "value": 1,
+          "label": "schwach"
+        },
+        {
+          "value": 2,
+          "label": "mittel"
+        },
+        {
+          "value": 3,
+          "label": "stark"
+        }
+      ],
+      "ordered": true,
+      "min": null,
+      "max": null,
+      "step": null,
+      "default": 2,
+      "visibility": "USER",
+      "enabledWhen": null
+    },
+    {
+      "id": "biomarker.tmb",
+      "kind": "BOOLEAN",
+      "modality": "biomarker",
+      "label": "TMB",
+      "description": null,
+      "unit": null,
+      "options": null,
+      "ordered": false,
+      "min": null,
+      "max": null,
+      "step": null,
+      "default": true,
+      "visibility": "USER",
+      "enabledWhen": null
+    },
+    {
+      "id": "biomarker.msi",
+      "kind": "BOOLEAN",
+      "modality": "biomarker",
+      "label": "MSI",
+      "description": null,
+      "unit": null,
+      "options": null,
+      "ordered": false,
+      "min": null,
+      "max": null,
+      "step": null,
+      "default": true,
+      "visibility": "USER",
+      "enabledWhen": null
+    },
+    {
+      "id": "biomarker.hrd",
+      "kind": "BOOLEAN",
+      "modality": "biomarker",
+      "label": "HRD",
+      "description": null,
+      "unit": null,
+      "options": null,
+      "ordered": false,
+      "min": null,
+      "max": null,
+      "step": null,
+      "default": true,
+      "visibility": "USER",
+      "enabledWhen": null
+    },
+    {
+      "id": "weight.therapy",
+      "kind": "WEIGHT_STEP",
+      "modality": "therapy",
+      "label": "Therapie",
+      "description": null,
+      "unit": null,
+      "options": [
+        {
+          "value": 0,
+          "label": "aus"
+        },
+        {
+          "value": 1,
+          "label": "schwach"
+        },
+        {
+          "value": 2,
+          "label": "mittel"
+        },
+        {
+          "value": 3,
+          "label": "stark"
+        }
+      ],
+      "ordered": true,
+      "min": null,
+      "max": null,
+      "step": null,
+      "default": 0,
+      "visibility": "USER",
+      "enabledWhen": null
+    },
+    {
+      "id": "therapy.granularity",
+      "kind": "ENUM",
+      "modality": "therapy",
+      "label": "Therapie gilt als gleich bei",
+      "description": null,
+      "unit": null,
+      "options": [
+        {
+          "value": "EXACT",
+          "label": "gleichem Wirkstoff"
+        },
+        {
+          "value": "ATC4",
+          "label": "gleicher ATC-Gruppe"
+        }
+      ],
+      "ordered": true,
+      "min": null,
+      "max": null,
+      "step": null,
+      "default": "ATC4",
+      "visibility": "USER",
+      "enabledWhen": null
+    },
+    {
+      "id": "weight.clinical",
+      "kind": "WEIGHT_STEP",
+      "modality": "clinical",
+      "label": "Klinik",
+      "description": null,
+      "unit": null,
+      "options": [
+        {
+          "value": 0,
+          "label": "aus"
+        },
+        {
+          "value": 1,
+          "label": "schwach"
+        },
+        {
+          "value": 2,
+          "label": "mittel"
+        },
+        {
+          "value": 3,
+          "label": "stark"
+        }
+      ],
+      "ordered": true,
+      "min": null,
+      "max": null,
+      "step": null,
+      "default": 1,
+      "visibility": "USER",
+      "enabledWhen": null
+    },
+    {
+      "id": "clinical.age",
+      "kind": "BOOLEAN",
+      "modality": "clinical",
+      "label": "Alter",
+      "description": null,
+      "unit": null,
+      "options": null,
+      "ordered": false,
+      "min": null,
+      "max": null,
+      "step": null,
+      "default": true,
+      "visibility": "USER",
+      "enabledWhen": null
+    },
+    {
+      "id": "clinical.sex",
+      "kind": "BOOLEAN",
+      "modality": "clinical",
+      "label": "Geschlecht",
+      "description": null,
+      "unit": null,
+      "options": null,
+      "ordered": false,
+      "min": null,
+      "max": null,
+      "step": null,
+      "default": true,
+      "visibility": "USER",
+      "enabledWhen": null
+    },
+    {
+      "id": "clinical.ecog",
+      "kind": "BOOLEAN",
+      "modality": "clinical",
+      "label": "ECOG",
+      "description": null,
+      "unit": null,
+      "options": null,
+      "ordered": false,
+      "min": null,
+      "max": null,
+      "step": null,
+      "default": false,
+      "visibility": "USER",
+      "enabledWhen": null
+    },
+    {
+      "id": "tumourAgnostic",
+      "kind": "BOOLEAN",
+      "modality": null,
+      "label": "Tumorübergreifend",
+      "description": "Gleiche Variante oder Allelgruppe ergibt die Einstufung hoch auch ohne konkordante Entität.",
+      "unit": null,
+      "options": null,
+      "ordered": false,
+      "min": null,
+      "max": null,
+      "step": null,
+      "default": false,
+      "visibility": "HIDDEN",
+      "enabledWhen": null
+    },
+    {
+      "id": "allModalitiesMustMatch",
+      "kind": "BOOLEAN",
+      "modality": null,
+      "label": "Nur Fälle, die in jedem gewichteten Bereich übereinstimmen",
+      "description": "Jeder Bereich mit Gewicht „mittel“ oder „stark“ muss mindestens teilweise übereinstimmen (Teilwert ab 0,3).",
+      "unit": null,
+      "options": null,
+      "ordered": false,
+      "min": null,
+      "max": null,
+      "step": null,
+      "default": false,
+      "visibility": "ADVANCED",
+      "enabledWhen": null
+    }
+  ],
+  "constraints": [],
+  "presets": [
+    {
+      "id": "GENE_PATHWAY",
+      "label": "Gen und Signalweg",
+      "sortMode": "LABEL",
+      "values": {
+        "weight.entity": 2,
+        "entity.granularity": "BLOCK",
+        "weight.molecular": 3,
+        "molecular.maxRung": 4,
+        "weight.biomarker": 2,
+        "weight.therapy": 0,
+        "therapy.granularity": "ATC4",
+        "weight.clinical": 1,
+        "tumourAgnostic": false
+      },
+      "hasDefaultFeatureStates": false
+    },
+    {
+      "id": "MUTATION_EXACT",
+      "label": "Mutation exakt",
+      "sortMode": "LABEL",
+      "values": {
+        "weight.entity": 2,
+        "entity.granularity": "CATEGORY",
+        "weight.molecular": 3,
+        "molecular.maxRung": 2,
+        "weight.biomarker": 1,
+        "weight.therapy": 0,
+        "therapy.granularity": "EXACT",
+        "weight.clinical": 1,
+        "tumourAgnostic": false
+      },
+      "hasDefaultFeatureStates": false
+    },
+    {
+      "id": "TUMOUR_AGNOSTIC",
+      "label": "Tumorübergreifend",
+      "sortMode": "LABEL",
+      "values": {
+        "weight.entity": 0,
+        "entity.granularity": "BLOCK",
+        "weight.molecular": 3,
+        "molecular.maxRung": 3,
+        "weight.biomarker": 3,
+        "weight.therapy": 0,
+        "therapy.granularity": "ATC4",
+        "weight.clinical": 1,
+        "tumourAgnostic": true
+      },
+      "hasDefaultFeatureStates": false
+    },
+    {
+      "id": "THERAPY_COURSE",
+      "label": "Therapieverlauf",
+      "sortMode": "SCORE",
+      "values": {
+        "weight.entity": 2,
+        "entity.granularity": "CATEGORY",
+        "weight.molecular": 2,
+        "molecular.maxRung": 3,
+        "weight.biomarker": 1,
+        "weight.therapy": 3,
+        "therapy.granularity": "ATC4",
+        "weight.clinical": 1,
+        "tumourAgnostic": false
+      },
+      "hasDefaultFeatureStates": false
+    },
+    {
+      "id": "BALANCED",
+      "label": "Ausgewogen",
+      "sortMode": "SCORE",
+      "values": {
+        "weight.entity": 2,
+        "entity.granularity": "CATEGORY",
+        "weight.molecular": 2,
+        "molecular.maxRung": 3,
+        "weight.biomarker": 2,
+        "weight.therapy": 2,
+        "therapy.granularity": "ATC4",
+        "weight.clinical": 1,
+        "tumourAgnostic": false
+      },
+      "hasDefaultFeatureStates": false
+    }
+  ],
+  "labels": [
+    {
+      "id": "HIGH",
+      "rank": 3,
+      "text": "hoch",
+      "symbol": "●●●",
+      "tone": "HIGH"
+    },
+    {
+      "id": "MEDIUM",
+      "rank": 2,
+      "text": "mittel",
+      "symbol": "●●○",
+      "tone": "MEDIUM"
+    },
+    {
+      "id": "LOW",
+      "rank": 1,
+      "text": "gering",
+      "symbol": "●○○",
+      "tone": "LOW"
+    },
+    {
+      "id": "NONE",
+      "rank": 0,
+      "text": "keine",
+      "symbol": "○○○",
+      "tone": "NONE"
+    }
+  ],
+  "hitMinRank": 2,
+  "defaultMinLabel": "LOW",
+  "aggregation": {
+    "kind": "WEIGHTED_SUM",
+    "stepWeights": [
+      0,
+      1,
+      3,
+      5
+    ],
+    "poolListSize": 200,
+    "localRerankBlockedBy": [
+      "allModalitiesMustMatch"
+    ]
+  },
+  "featureStates": {
+    "states": [
+      "MUST",
+      "IGNORE"
+    ],
+    "maxMust": 3
+  },
+  "resources": {}
+}

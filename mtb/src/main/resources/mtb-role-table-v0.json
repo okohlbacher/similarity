@@ -1,0 +1,96 @@
+{
+  "contract": "v0",
+  "tableVersion": "0.1.0-initial",
+  "status": "INITIAL - to be curated by the molecular working group. Not clinically validated.",
+  "notation": "Protein changes are matched in normalised one-letter HGVS form without 'p.' and without parentheses (Spec section 1.4). Within a gene, allele groups are tested in list order; the first matching group wins.",
+  "lofRule": {
+    "comment": "Generic loss-of-function test used by groups with \"lof\": true.",
+    "proteinRegex": "^[A-Z]\\d+\\*$|fs",
+    "cdnaRegex": "^c\\.-?\\d+[+-][12]([^0-9]|$)",
+    "cnvTypes": ["loss"]
+  },
+  "genes": {
+    "KRAS": {
+      "role": "hotspot_oncogene",
+      "alleleGroups": [
+        { "id": "KRAS_G12C", "label": "KRAS G12C", "kinds": ["SNV"], "proteinRegex": "^G12C$" },
+        { "id": "KRAS_G12_G13_OTHER", "label": "KRAS G12/G13 (non-G12C)", "kinds": ["SNV"], "proteinRegex": "^G1[23][A-Z]$" },
+        { "id": "KRAS_Q61", "label": "KRAS Q61", "kinds": ["SNV"], "proteinRegex": "^Q61[A-Z]$" }
+      ]
+    },
+    "NRAS": {
+      "role": "hotspot_oncogene",
+      "alleleGroups": [
+        { "id": "NRAS_G12_G13", "label": "NRAS G12/G13", "kinds": ["SNV"], "proteinRegex": "^G1[23][A-Z]$" },
+        { "id": "NRAS_Q61", "label": "NRAS Q61", "kinds": ["SNV"], "proteinRegex": "^Q61[A-Z]$" }
+      ]
+    },
+    "BRAF": {
+      "role": "hotspot_oncogene",
+      "alleleGroups": [
+        { "id": "BRAF_CLASS_I", "label": "BRAF class I (V600)", "kinds": ["SNV"], "proteinRegex": "^V600[A-Z]$" },
+        { "id": "BRAF_CLASS_II", "label": "BRAF class II", "kinds": ["SNV"], "proteinRegex": "^(K601[ENT]|L597[QRSV]|G469[AVRS]|G464[VER])$" },
+        { "id": "BRAF_CLASS_III", "label": "BRAF class III", "kinds": ["SNV"], "proteinRegex": "^(D594[AEGHNV]|G466[AERV]|G469E|N581[ISY]|G596[DR])$" }
+      ]
+    },
+    "EGFR": {
+      "role": "hotspot_oncogene",
+      "alleleGroups": [
+        { "id": "EGFR_CLASSICAL", "label": "EGFR classical (exon-19 deletion, L858R, A763_Y764insFQEA)", "kinds": ["SNV"],
+          "proteinRegex": "^L858R$|^A763_Y764insFQEA$|^[A-Z]7(29|[3-5]\\d|6[01])_[A-Z]7(29|[3-5]\\d|6[01])(del|delins[A-Z]+)$|^[A-Z]7(29|[3-5]\\d|6[01])(del|delins[A-Z]+)$" },
+        { "id": "EGFR_PACC", "label": "EGFR PACC (G719X, L861Q, S768I)", "kinds": ["SNV"], "proteinRegex": "^(G719[A-Z]|L861[QR]|S768I)$" },
+        { "id": "EGFR_EX20INS", "label": "EGFR exon-20 insertion", "kinds": ["SNV"],
+          "proteinRegex": "^[A-Z]7(6[2-9]|7[0-5])_[A-Z]7(6[2-9]|7[0-5])(ins|delins|dup)[A-Z]*$|^[A-Z]7(6[2-9]|7[0-5])dup$" },
+        { "id": "EGFR_AMP", "label": "EGFR amplification", "kinds": ["CNV_AMP"] }
+      ],
+      "resistance": ["T790M", "C797S", "C797G"]
+    },
+    "ERBB2": {
+      "role": "hotspot_oncogene",
+      "alleleGroups": [
+        { "id": "ERBB2_EX20INS", "label": "ERBB2 exon-20 insertion (YVMA and others)", "kinds": ["SNV"],
+          "proteinRegex": "^[A-Z]7(7\\d|8[0-3])_[A-Z]7(7\\d|8[0-3])(ins|delins|dup)[A-Z]*$|^[A-Z]7(7\\d|8[0-3])dup$" },
+        { "id": "ERBB2_ECD", "label": "ERBB2 extracellular S310", "kinds": ["SNV"], "proteinRegex": "^S310[FY]$" },
+        { "id": "ERBB2_TKD", "label": "ERBB2 kinase-domain hotspot", "kinds": ["SNV"], "proteinRegex": "^(L755[PS]|V777L|V842I|D769[HY])$" },
+        { "id": "ERBB2_AMP", "label": "ERBB2 amplification", "kinds": ["CNV_AMP"] }
+      ]
+    },
+    "MET": {
+      "role": "hotspot_oncogene",
+      "alleleGroups": [
+        { "id": "MET_EX14", "label": "MET exon-14 skipping", "kinds": ["SNV"], "proteinRegex": "^D1010[A-Z]$|^X1010",
+          "cdnaRegex": "^c\\.3028\\+\\d|^c\\.2888-\\d", "comment": "cDNA positions refer to NM_000245; curate per transcript." },
+        { "id": "MET_AMP", "label": "MET amplification", "kinds": ["CNV_AMP"] }
+      ]
+    },
+    "PIK3CA": {
+      "role": "hotspot_oncogene",
+      "alleleGroups": [
+        { "id": "PIK3CA_HELICAL", "label": "PIK3CA helical-domain hotspot", "kinds": ["SNV"], "proteinRegex": "^(E542K|E545[ADGKQ]|Q546[EKLPR])$" },
+        { "id": "PIK3CA_KINASE", "label": "PIK3CA kinase-domain hotspot", "kinds": ["SNV"], "proteinRegex": "^(H1047[LRY]|M1043[IV]|N1044K|G1049R)$" }
+      ]
+    },
+    "TP53":   { "role": "tumour_suppressor", "alleleGroups": [ { "id": "TP53_LOF",   "label": "TP53 loss of function",   "kinds": ["SNV", "CNV_LOSS"], "lof": true } ] },
+    "PTEN":   { "role": "tumour_suppressor", "alleleGroups": [ { "id": "PTEN_LOF",   "label": "PTEN loss of function",   "kinds": ["SNV", "CNV_LOSS"], "lof": true } ] },
+    "CDKN2A": { "role": "tumour_suppressor", "alleleGroups": [ { "id": "CDKN2A_LOF", "label": "CDKN2A loss of function", "kinds": ["SNV", "CNV_LOSS"], "lof": true } ] },
+    "RB1":    { "role": "tumour_suppressor", "alleleGroups": [ { "id": "RB1_LOF",    "label": "RB1 loss of function",    "kinds": ["SNV", "CNV_LOSS"], "lof": true } ] },
+    "STK11":  { "role": "tumour_suppressor", "alleleGroups": [ { "id": "STK11_LOF",  "label": "STK11 loss of function",  "kinds": ["SNV", "CNV_LOSS"], "lof": true } ] },
+    "BRCA1":  { "role": "tumour_suppressor", "alleleGroups": [ { "id": "BRCA1_LOF",  "label": "BRCA1 loss of function",  "kinds": ["SNV", "CNV_LOSS"], "lof": true } ] },
+    "BRCA2":  { "role": "tumour_suppressor", "alleleGroups": [ { "id": "BRCA2_LOF",  "label": "BRCA2 loss of function",  "kinds": ["SNV", "CNV_LOSS"], "lof": true } ] },
+    "ATM":    { "role": "tumour_suppressor", "alleleGroups": [ { "id": "ATM_LOF",    "label": "ATM loss of function",    "kinds": ["SNV", "CNV_LOSS"], "lof": true } ] },
+    "PALB2":  { "role": "tumour_suppressor", "alleleGroups": [ { "id": "PALB2_LOF",  "label": "PALB2 loss of function",  "kinds": ["SNV", "CNV_LOSS"], "lof": true } ] },
+    "MYC":    { "role": "amplification_driver", "alleleGroups": [ { "id": "MYC_AMP",  "label": "MYC amplification",  "kinds": ["CNV_AMP"] } ] },
+    "CDK4":   { "role": "amplification_driver", "alleleGroups": [ { "id": "CDK4_AMP", "label": "CDK4 amplification", "kinds": ["CNV_AMP"] } ] },
+    "CDK6":   { "role": "amplification_driver", "alleleGroups": [ { "id": "CDK6_AMP", "label": "CDK6 amplification", "kinds": ["CNV_AMP"] } ] },
+    "MDM2":   { "role": "amplification_driver", "alleleGroups": [ { "id": "MDM2_AMP", "label": "MDM2 amplification", "kinds": ["CNV_AMP"] } ] },
+    "FGFR1":  { "role": "amplification_driver", "alleleGroups": [ { "id": "FGFR1_AMP", "label": "FGFR1 amplification", "kinds": ["CNV_AMP"] } ] }
+  },
+  "fusionDrivers": ["ALK", "ROS1", "RET", "NTRK1", "NTRK2", "NTRK3", "FGFR1", "FGFR2", "FGFR3", "BRAF", "NRG1", "ABL1"],
+  "amplificationDrivers": ["ERBB2", "MET", "EGFR", "MYC", "CDK4", "CDK6", "MDM2", "FGFR1"],
+  "pathways": {
+    "RTK/RAS": ["EGFR", "ERBB2", "MET", "ALK", "ROS1", "RET", "NTRK1", "NTRK2", "NTRK3", "FGFR1", "FGFR2", "FGFR3", "NRG1", "ABL1", "KRAS", "NRAS", "BRAF"],
+    "PI3K/AKT": ["PIK3CA", "PTEN", "STK11"],
+    "CELL_CYCLE": ["TP53", "CDKN2A", "CDK4", "CDK6", "RB1", "MDM2", "MYC"],
+    "DNA_REPAIR": ["BRCA1", "BRCA2", "ATM", "PALB2"]
+  }
+}
