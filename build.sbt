@@ -225,6 +225,11 @@ lazy val compilerOptions = Seq(
 
 lazy val commonSettings = Seq(
   scalacOptions ++= compilerOptions,
+  // Jackson as the api-gateway resolves it; play-json alone pulls 2.14.3, which has known advisories (fixed in 2.18.11).
+  dependencyOverrides ++= Seq(
+    "com.fasterxml.jackson.core" % "jackson-core"     % "2.22.4",
+    "com.fasterxml.jackson.core" % "jackson-databind" % "2.22.4",
+  ),
   resolvers ++= Seq(
     "Local Maven Repository" at "file://" + Path.userHome.absolutePath + "/.m2/repository",
     Resolver.githubPackages("dnpm-dip"),
