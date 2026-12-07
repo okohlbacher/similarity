@@ -123,3 +123,7 @@ Run `sbt -batch clean test`. For 200 generated records instead of 50, use
 Also pass `-Ddnpm.dip.similarity.laws.rows=all` through that variable to check every visible explanation; otherwise
 the laws sample boundary and seeded interior rows. Legacy aliases remain accepted:
 `similarity.tests.deep` and `similarity.laws.rows`.
+
+## License
+
+MIT, copyright Eberhard Karls Universität Tübingen; see [LICENSE](LICENSE).
