@@ -137,12 +137,12 @@
               },
               "relation": {
                 "code": "COMMON_ANCESTOR",
-                "text": "gemeinsamer Oberbegriff: Fixture term S1.M1",
+                "text": "gemeinsamer Oberbegriff: Mid 1.1",
                 "tone": "PARTIAL",
                 "level": null
               },
               "score": 2.0,
-              "inRow": false,
+              "inRow": true,
               "group": null
             },
             {
@@ -160,12 +160,12 @@
               },
               "relation": {
                 "code": "COMMON_ANCESTOR",
-                "text": "gemeinsamer Oberbegriff: Fixture term S1.M2",
+                "text": "gemeinsamer Oberbegriff: Mid 1.2",
                 "tone": "PARTIAL",
                 "level": null
               },
               "score": 2.0,
-              "inRow": false,
+              "inRow": true,
               "group": null
             },
             {
