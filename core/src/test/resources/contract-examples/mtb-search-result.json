@@ -499,7 +499,18 @@
           "contribution": 0.25,
           "rowItems": {
             "matches": [],
-            "facts": [],
+            "facts": [
+              {
+                "label": "TMB",
+                "query": "Hoch",
+                "candidate": "Hoch"
+              },
+              {
+                "label": "MSI",
+                "query": "Stabil",
+                "candidate": "Stabil"
+              }
+            ],
             "notes": []
           }
         },

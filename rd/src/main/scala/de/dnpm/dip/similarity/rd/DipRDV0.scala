@@ -384,6 +384,8 @@ extends SimilarityMetric[RDPatientRecord]
   }
 
 
+  private val RowPhenotypeTerms = 3
+
   private def phenotypeExplanation(
     query: IndexedSeq[String],
     candidate: IndexedSeq[String],
@@ -418,6 +420,13 @@ extends SimilarityMetric[RDPatientRecord]
       only,
       Vector.empty
     )
+    // The row shows the most informative shared terms (a common ancestor with IC > 0), at most RowPhenotypeTerms.
+    val inRow = perTerm
+      .filter(t => t.bestCandidateTerm.nonEmpty && t.ic.exists(_ > 0))
+      .sortBy(t => -t.ic.get)
+      .take(RowPhenotypeTerms)
+      .map(_.queryTerm.code)
+      .toSet
     val matches =
       perTerm.map { termMatch =>
         val relation = termMatch
@@ -445,7 +454,7 @@ extends SimilarityMetric[RDPatientRecord]
           termMatch.bestCandidateTerm.map(ref(_,"ph:")),
           relation,
           termMatch.ic,
-          false,
+          inRow(termMatch.queryTerm.code),
           None
         )
       } ++ only.map(entry => Match(None,Some(ref(entry,"ph:")),None,None,false,None))

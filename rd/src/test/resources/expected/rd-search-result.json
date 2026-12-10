@@ -117,7 +117,7 @@
                 "level": null
               },
               "score": 3.0,
-              "inRow": false,
+              "inRow": true,
               "group": null
             },
             {
@@ -140,7 +140,7 @@
                 "level": null
               },
               "score": 3.0,
-              "inRow": false,
+              "inRow": true,
               "group": null
             },
             {
@@ -163,7 +163,7 @@
                 "level": null
               },
               "score": 3.0,
-              "inRow": false,
+              "inRow": true,
               "group": null
             }
           ],
@@ -563,7 +563,7 @@
                 "level": null
               },
               "score": 2.0,
-              "inRow": false,
+              "inRow": true,
               "group": null
             },
             {
@@ -586,7 +586,7 @@
                 "level": null
               },
               "score": 2.0,
-              "inRow": false,
+              "inRow": true,
               "group": null
             },
             {

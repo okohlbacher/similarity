@@ -905,7 +905,8 @@ private[mtb] object MTBScoring
                 value.candidate,
                 value.score,
                 value.used,
-                false,
+                // the row shows the biomarker values both patients have
+                value.query.nonEmpty && value.candidate.nonEmpty,
                 None
               )
             ),

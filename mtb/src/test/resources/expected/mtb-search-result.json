@@ -242,7 +242,7 @@
               },
               "score": 1.0,
               "used": true,
-              "inRow": false,
+              "inRow": true,
               "group": null
             },
             {
@@ -258,7 +258,7 @@
               },
               "score": 1.0,
               "used": true,
-              "inRow": false,
+              "inRow": true,
               "group": null
             },
             {
