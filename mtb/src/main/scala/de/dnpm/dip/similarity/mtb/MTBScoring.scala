@@ -794,7 +794,8 @@ private[mtb] object MTBScoring
             Relation(
               code,
               relationText,
-              if (value.rung == variantRung)
+              // "=" only for identical values (a fusion with the same driver but another partner is related, not equal)
+              if (value.rung == variantRung && queryMolecularRefs(value.queryFeature).display == candidateMolecularRefs(value.candidateFeature).display)
                 RelationTone.EXACT
               else
                 RelationTone.PARTIAL,
