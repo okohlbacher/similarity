@@ -312,7 +312,7 @@ class JsonTests extends AnyFlatSpec with Matchers
     val items = RowItems.of(e)
     items mustBe RowItems(
       Vector(
-        RowMatch(Some("Query"),Some("Related"),RelationTone.NONE),
+        RowMatch(Some("Candidate"),Some("Related (Index: Query)"),RelationTone.NONE),
         RowMatch(Some("Candidate"),None,RelationTone.NONE),
         RowMatch(None,None,RelationTone.NONE)
       ),

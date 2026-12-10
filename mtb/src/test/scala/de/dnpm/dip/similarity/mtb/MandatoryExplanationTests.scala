@@ -79,7 +79,7 @@ class MandatoryExplanationTests extends AnyFlatSpec
     (RowItems
       .of(molecularExplanation)
       .matches
-      .exists(_.relation.contains("gleicher Signalweg (nicht gewertet)"))) mustBe true
+      .exists(_.relation.exists(_.startsWith("gleicher Signalweg (nicht gewertet)")))) mustBe true
     (original.modalities(1).explanation.matches.find(_.query == item.query).get.candidate.isEmpty) mustBe true
     score(
       query.copy(molecular = query.molecular.reverse),
@@ -172,7 +172,7 @@ class MandatoryExplanationTests extends AnyFlatSpec
                         (RowItems
                           .of(explanation)
                           .matches
-                          .exists(_.display.contains(item.head.query.get.display))) mustBe true
+                          .exists(_.display.contains(item.head.candidate.getOrElse(item.head.query.get).display))) mustBe true
                       }
                     case "entity" =>
                       (explanation

@@ -567,13 +567,13 @@
           "rowItems": {
             "matches": [
               {
-                "display": "Fixture term S1.M1.L1",
-                "relation": "gemeinsamer Oberbegriff: Mid 1.1",
+                "display": "Fixture term S1.M1.L2",
+                "relation": "gemeinsamer Oberbegriff: Mid 1.1 (Index: Fixture term S1.M1.L1)",
                 "tone": "PARTIAL"
               },
               {
-                "display": "Fixture term S1.M2.L1",
-                "relation": "gemeinsamer Oberbegriff: Mid 1.2",
+                "display": "Fixture term S1.M2.L3",
+                "relation": "gemeinsamer Oberbegriff: Mid 1.2 (Index: Fixture term S1.M2.L1)",
                 "tone": "PARTIAL"
               }
             ],

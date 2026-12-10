@@ -289,15 +289,18 @@ object RowItems
   ): RowItems =
     RowItems(
       e.matches.filter(_.inRow)
-        .map(m =>
+        .map { m =>
+          // The row describes the matched case: its own value first, the index value only when it differs.
+          val differs = m.query.nonEmpty && m.candidate.nonEmpty && m.query.map(_.display) != m.candidate.map(_.display)
+          val tone = m.relation.map(_.tone).getOrElse(RelationTone.NONE)
           RowMatch(
-            m.query.orElse(m.candidate)
+            m.candidate.orElse(m.query)
               .map(_.display),
-            m.relation.map(_.text),
-            m.relation.map(_.tone)
-              .getOrElse(RelationTone.NONE)
+            m.relation.map(_.text + (if (differs) " (Index: " + m.query.get.display + ")" else "")),
+            // "=" (EXACT) only for identical values
+            if (differs && tone == RelationTone.EXACT) RelationTone.PARTIAL else tone
           )
-        ),
+        },
       e.facts.filter(_.inRow)
         .map(f => RowFact(f.label,f.query.map(_.display),f.candidate.map(_.display))),
       e.notes.filter(_.inRow)

@@ -21,7 +21,8 @@ private[mtb] object MTBSummaries
     val recommendation = record
       .getCarePlans
       .flatMap(_.medicationRecommendations.toList.flatten)
-      .sortBy(value => (value.issuedOn.toEpochDay,value.id.value))
+      // latest care plan date; on the same date the highest priority (1) wins
+      .sortBy(value => (value.issuedOn.toEpochDay,-value.priority.code.value.toIntOption.getOrElse(Int.MaxValue),value.id.value))
       .lastOption
       .map { value =>
         LastRecommendation(
