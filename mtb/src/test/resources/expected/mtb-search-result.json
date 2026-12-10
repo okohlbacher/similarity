@@ -353,7 +353,7 @@
           "notes": [
             {
               "code": "NO_QUERY_DATA",
-              "text": "Keine Angaben beim Indexpatienten.",
+              "text": "Beim Indexpatienten ist keine begonnene Therapie dokumentiert; verglichen werden nur begonnene Therapien, nicht Empfehlungen.",
               "tone": "INFO",
               "inRow": false,
               "group": null
@@ -781,7 +781,7 @@
           "notes": [
             {
               "code": "NO_QUERY_DATA",
-              "text": "Keine Angaben beim Indexpatienten.",
+              "text": "Beim Indexpatienten ist keine begonnene Therapie dokumentiert; verglichen werden nur begonnene Therapien, nicht Empfehlungen.",
               "tone": "INFO",
               "inRow": false,
               "group": null

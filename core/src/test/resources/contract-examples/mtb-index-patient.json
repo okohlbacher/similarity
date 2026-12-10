@@ -122,7 +122,7 @@
     "therapy": false,
     "clinical": true
   },
-  "labelLegend": "●●● hoch: gleiche Variante oder Allelgruppe bei passender Entität. ●●○ mittel: gleiches Gen oder gemeinsamer definierender Biomarker. ●○○ gering: gleicher Signalweg, passende Entität, gemeinsame Therapie oder sehr ähnliche Klinik.",
+  "labelLegend": "●●● hoch: gleiche Variante, gleiche Allelgruppe oder gleiches Fusions-Treibergen bei passender Entität. ●●○ mittel: gleiches Gen oder gemeinsamer definierender Biomarker. ●○○ gering: gleicher Signalweg, passende Entität, gemeinsame Therapie oder sehr ähnliche Klinik.",
   "warnings": [],
   "patient": {
     "ageYears": 62,

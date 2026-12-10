@@ -117,7 +117,7 @@ class PropertiesTests extends AnyFlatSpec
         warning.items.isEmpty) mustBe true
       (d.labelLegend
         .get
-        .startsWith("●●● hoch: gleiche Variante oder Allelgruppe (Entität wird nicht berücksichtigt).")) mustBe
+        .startsWith("●●● hoch: gleiche Variante, gleiche Allelgruppe oder gleiches Fusions-Treibergen (Entität wird nicht berücksichtigt).")) mustBe
         true
     }
     val zero = description(Map("weight.entity" -> JsNumber(0)),Map.empty)

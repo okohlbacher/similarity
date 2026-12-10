@@ -436,6 +436,13 @@ extends SimilarityMetric[RDPatientRecord]
             val (code,text,tone) =
               if (ic == 0)
                 ("NO_COMMON_TERM",RDDisplay.KeinGemeinsamerOberbegriff,RelationTone.NONE)
+              else if (ic < 0.5 * hpo.terms(termMatch.queryTerm.code).ic)
+                // a shared ancestor near the root of the ontology is no real evidence; say so and do not mark it as a match
+                (
+                  "DISTANT_ANCESTOR",
+                  RDDisplay.NurEntfernterOberbegriff + termMatch.commonAncestor.get.display,
+                  RelationTone.NONE
+                )
               else if (termMatch.bestCandidateTerm.exists(_.code == termMatch.queryTerm.code))
                 ("SAME_TERM",RDDisplay.GleicherTerm,RelationTone.EXACT)
               else if (termMatch.commonAncestor.exists(_.code == termMatch.queryTerm.code))

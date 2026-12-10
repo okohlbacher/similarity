@@ -39,6 +39,7 @@ private[mtb] object MTBTexts
   val noScoredVariants = "Beim Indexpatienten liegen keine bewertbaren molekularen Veränderungen vor."
   val relaxedWarning = "Die Entität wird nicht berücksichtigt: „hoch“ setzt jetzt keine passende Entität voraus."
   val noQueryData = "Keine Angaben beim Indexpatienten."
+  val noQueryTherapy = "Beim Indexpatienten ist keine begonnene Therapie dokumentiert; verglichen werden nur begonnene Therapien, nicht Empfehlungen."
   val allIgnored = "Alle Merkmale des Indexpatienten in dieser Modalität sind ignoriert oder abgeschaltet."
   val ignoredEntity = "; Entität wird nicht berücksichtigt"
   val entityPrefix = "; Entität "
@@ -68,9 +69,9 @@ private[mtb] object MTBTexts
   val sameDrugClass = "gleiche ATC-Gruppe"
   val definingShared = "Gemeinsamer definierender Biomarker: "
   val legend =
-    "●●● hoch: gleiche Variante oder Allelgruppe bei passender Entität. ●●○ mittel: gleiches Gen oder gemeinsamer definierender Biomarker. ●○○ gering: gleicher Signalweg, passende Entität, gemeinsame Therapie oder sehr ähnliche Klinik."
+    "●●● hoch: gleiche Variante, gleiche Allelgruppe oder gleiches Fusions-Treibergen bei passender Entität. ●●○ mittel: gleiches Gen oder gemeinsamer definierender Biomarker. ●○○ gering: gleicher Signalweg, passende Entität, gemeinsame Therapie oder sehr ähnliche Klinik."
   val relaxedLegend =
-    "●●● hoch: gleiche Variante oder Allelgruppe (Entität wird nicht berücksichtigt). ●●○ mittel: gleiches Gen oder gemeinsamer definierender Biomarker. ●○○ gering: gleicher Signalweg, passende Entität, gemeinsame Therapie oder sehr ähnliche Klinik."
+    "●●● hoch: gleiche Variante, gleiche Allelgruppe oder gleiches Fusions-Treibergen (Entität wird nicht berücksichtigt). ●●○ mittel: gleiches Gen oder gemeinsamer definierender Biomarker. ●○○ gering: gleicher Signalweg, passende Entität, gemeinsame Therapie oder sehr ähnliche Klinik."
   val msiDisplays = Map("stable" -> "Stabil","msi-low" -> "MSI-low","unstable" -> "Instabil")
   val recistDisplays = Map(
     "CR" -> "komplette Remission",

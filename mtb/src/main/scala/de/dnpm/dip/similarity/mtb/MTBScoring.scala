@@ -331,7 +331,7 @@ private[mtb] object MTBScoring
           val features = queryDescription.features.filter(_.modality.contains(modality))
           modality ->
             (if (features.isEmpty)
-               Some(note("NO_QUERY_DATA",MTBTexts.noQueryData))
+               Some(note("NO_QUERY_DATA",if (modality == "therapy") MTBTexts.noQueryTherapy else MTBTexts.noQueryData))
              else if (!features.exists(_.active))
                Some(note("ALL_IGNORED",MTBTexts.allIgnored))
              else

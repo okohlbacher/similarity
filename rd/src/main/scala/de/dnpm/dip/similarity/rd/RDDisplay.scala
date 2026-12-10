@@ -125,6 +125,7 @@ private[rd] object RDDisplay
 
 
   val NoQueryData = "Keine Angaben beim Indexpatienten."
+  val NurEntfernterOberbegriff = "nur entfernter Oberbegriff: "
 
 
   val NoCandidateData = "Keine vergleichbaren Angaben beim Kandidaten."
