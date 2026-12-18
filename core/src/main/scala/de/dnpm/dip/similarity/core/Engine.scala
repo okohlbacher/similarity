@@ -584,10 +584,11 @@ final class SimilarityEngine[R,E]
                     }
                   val fused =
                     if (Measure.of(profile.parameters) == Measure.SNF)
-                      fusedCache.synchronized(Option(fusedCache.get(key)))
+                      // The pool grows with the limit, which exhaustive search keys leave out.
+                      fusedCache.synchronized(Option(fusedCache.get(key.copy(limit = profile.limit))))
                         .getOrElse {
                           val value = snf(request,cohort,preparedValue,query,profile,light,patient.patientId,byId)
-                          fusedCache.synchronized(fusedCache.put(key,value))
+                          fusedCache.synchronized(fusedCache.put(key.copy(limit = profile.limit),value))
                           value
                         }
                     else
@@ -678,19 +679,17 @@ final class SimilarityEngine[R,E]
           own: Int
         ): Map[Int,IndexedSeq[Option[Double]]] = {
           val others = positions.filter(_ != own)
-          // Only the pool positions; a metric that rejects a filtered position falls back to its full scan.
-          Try(metricCall(metric.explain(cohort,preparedValue,memberQuery,memberRequest,others))).toOption
-            .flatMap(_.toOption)
-            .map(_.zip(others).map { case (candidate,position) =>
-              position -> modalities.map(m => candidate.modalities(m)).map(value => value.s.filter(_ => value.assessable))
-            }.toMap)
-            .getOrElse {
-              val table = metricCall(metric.scan(cohort,preparedValue,memberQuery,memberRequest))
-                .fold(error => throw new IllegalStateException(s"${descriptor.id}: SNF scan failed: $error"),_.table)
-              (0 until table.size).map(row =>
-                table.position(row) -> modalities.map(m => table.s(row,m).filter(_ => table.assessable(row,m)))
-              ).toMap
-            }
+          def explained(subset: IndexedSeq[Int]): Option[IndexedSeq[CandidateScore]] =
+            Try(metricCall(metric.explain(cohort,preparedValue,memberQuery,memberRequest,subset))).toOption
+              .flatMap(_.toOption)
+          // Only the pool positions; when the metric rejects one (filtered for this query), explain them singly
+          // and treat the rejected ones as not comparable.
+          val scored: IndexedSeq[(Int,CandidateScore)] =
+            explained(others).map(others.zip(_))
+              .getOrElse(others.flatMap(position => explained(Vector(position)).flatMap(_.headOption).map(position -> _)))
+          scored.map { case (position,candidate) =>
+            position -> modalities.map(m => candidate.modalities(m)).map(value => value.s.filter(_ => value.assessable))
+          }.toMap
         }
         implicit val ec: ExecutionContext = ExecutionContext.global
         // s(i)(j)(m): member i as query, member j as candidate, modality m; None when not assessable.
