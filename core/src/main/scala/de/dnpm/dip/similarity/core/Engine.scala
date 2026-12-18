@@ -16,6 +16,8 @@ import scala.collection.immutable.{
 import scala.collection.mutable
 import scala.jdk.CollectionConverters._
 import scala.util.Try
+import scala.concurrent.{Await,ExecutionContext,Future}
+import scala.concurrent.duration.Duration
 import Scoring.{
   bits,
   sameScores
@@ -580,7 +582,19 @@ final class SimilarityEngine[R,E]
                         None
                       )
                     }
-                  val all = light.map(strategy.aggregate(descriptor,profile.parameters,_))
+                  val fused =
+                    if (Measure.of(profile.parameters) == Measure.SNF)
+                      fusedCache.synchronized(Option(fusedCache.get(key)))
+                        .getOrElse {
+                          val value = snf(request,cohort,preparedValue,query,profile,light,patient.patientId,byId)
+                          fusedCache.synchronized(fusedCache.put(key,value))
+                          value
+                        }
+                    else
+                      Map.empty[String,Double]
+                  val all = light.map(candidate =>
+                    fusedTotal(strategy.aggregate(descriptor,profile.parameters,candidate),fused)
+                  )
                   val ranks = descriptor.rankOf
                   val mode =
                     descriptor.presets.find(_.id == profile.preset)
@@ -612,10 +626,104 @@ final class SimilarityEngine[R,E]
                     returnedAggregates,
                     poolAggregates,
                     mode,
-                    explainNow
+                    explainNow,
+                    fused
                   ))
               }
           }
+      }
+    }
+    // SNF totals of recent searches, so explanations and repeated searches skip the fusion.
+    private val fusedCache =
+      new java.util.LinkedHashMap[MemoKey,Map[String,Double]](16,0.75f,true) {
+        override def removeEldestEntry(eldest: java.util.Map.Entry[MemoKey,Map[String,Double]]): Boolean =
+          size > 32
+      }
+    private def fusedTotal(
+      row: AggregatedRow,
+      fused: Map[String,Double]
+    ): AggregatedRow =
+      fused.get(row.candidate.patientId)
+        .fold(row)(total => row.copy(S = total))
+    /** SNF over the index patient and the best-ranked candidates: per-modality networks from each member's own
+      * scan, fused, then the index row rescaled to [0,1]. Candidates outside the pool get total 0. */
+    private def snf(
+      request: SearchRequest,
+      cohort: Cohort[metric.Repr],
+      preparedValue: metric.Prepared,
+      query: metric.Repr,
+      profile: EffectiveProfile,
+      light: IndexedSeq[CandidateScore],
+      indexId: String,
+      byId: Map[String,EngineEntry[E]]
+    ): Map[String,Double] = {
+      val modalities = WeightedSum.weights(descriptor,profile.parameters)
+        .zipWithIndex
+        .collect { case (weight,index) if weight > 0 => index }
+      val base = light.map(strategy.aggregate(descriptor,profile.parameters,_))
+      // ponytail: one cohort scan per pool member, O(pool × cohort); cache per index patient if it gets slow.
+      val pool = Scoring.sort(descriptor,base,SortMode.SCORE)
+        .take(math.max(profile.limit,Snf.PoolSize))
+        .map(_.candidate.patientId)
+      if (pool.size < 2 || modalities.isEmpty)
+        Map.empty
+      else {
+        val members = Vector(None) ++ pool.map(Some(_))
+        val n = members.size
+        // s(i)(j)(m): member i as query, member j as candidate, modality m; None when not assessable.
+        val positions = members.map(member => cohort.ids.indexOf(member.getOrElse(indexId)))
+        def poolScores(
+          memberQuery: metric.Repr,
+          memberRequest: MetricRequest,
+          own: Int
+        ): Map[Int,IndexedSeq[Option[Double]]] = {
+          val others = positions.filter(_ != own)
+          // Only the pool positions; a metric that rejects a filtered position falls back to its full scan.
+          Try(metricCall(metric.explain(cohort,preparedValue,memberQuery,memberRequest,others))).toOption
+            .flatMap(_.toOption)
+            .map(_.zip(others).map { case (candidate,position) =>
+              position -> modalities.map(m => candidate.modalities(m)).map(value => value.s.filter(_ => value.assessable))
+            }.toMap)
+            .getOrElse {
+              val table = metricCall(metric.scan(cohort,preparedValue,memberQuery,memberRequest))
+                .fold(error => throw new IllegalStateException(s"${descriptor.id}: SNF scan failed: $error"),_.table)
+              (0 until table.size).map(row =>
+                table.position(row) -> modalities.map(m => table.s(row,m).filter(_ => table.assessable(row,m)))
+              ).toMap
+            }
+        }
+        implicit val ec: ExecutionContext = ExecutionContext.global
+        // s(i)(j)(m): member i as query, member j as candidate, modality m; None when not assessable.
+        val scores: IndexedSeq[IndexedSeq[IndexedSeq[Option[Double]]]] = Await.result(
+          Future.traverse(members.zip(positions)) { case (member,own) =>
+            Future {
+              val (memberQuery,memberRequest) = member match {
+                case None => query -> buildProfile(request,query,_ => true)._3
+                case Some(id) =>
+                  val repr = representation(byId(id)).get
+                  repr -> buildProfile(request.copy(featureStates = None),repr,_ => true)._3
+              }
+              val row = poolScores(memberQuery,memberRequest,own)
+              positions.map(position => row.getOrElse(position,modalities.map(_ => None)))
+            }
+          },
+          Duration.Inf
+        )
+        val networks = modalities.indices.map { m =>
+          val distance = Array.tabulate(n,n) { (i,j) =>
+            if (i == j) 0.0
+            else {
+              // Symmetrized like affinityMatrix; a criterion missing in both directions counts as distance 1.
+              val known = Seq(scores(i)(j)(m),scores(j)(i)(m)).flatten
+              1.0 - (if (known.isEmpty) 0.0 else known.sum / known.size)
+            }
+          }
+          Snf.affinity(distance,math.min(Snf.K,n - 1))
+        }
+        val fused = Snf.fuse(networks,math.min(Snf.K,n - 1))
+        val top = (1 until n).map(fused(0)(_)).max
+        light.map(_.patientId -> 0.0).toMap ++
+          pool.zipWithIndex.map { case (id,j) => id -> fused(0)(j + 1) / top }
       }
     }
     private def verified(
@@ -643,7 +751,7 @@ final class SimilarityEngine[R,E]
                   ),
                   "explained scores differ from table"
                 )
-                val explainedAggregate = strategy.aggregate(descriptor,parameters,candidate)
+                val explainedAggregate = fusedTotal(strategy.aggregate(descriptor,parameters,candidate),assembly.fused)
                 insist(explainedAggregate.candidate eq candidate,"explained aggregate changes its candidate")
                 val expected =
                   if (parameters == assembly.profile.parameters)
@@ -1044,7 +1152,9 @@ object SimilarityEngine
     returned: IndexedSeq[AggregatedRow],
     pool: Option[SelectedPool],
     mode: SortMode.Value,
-    explainNow: IndexedSeq[Int] => Either[SimilarityError,IndexedSeq[CandidateScore]]
+    explainNow: IndexedSeq[Int] => Either[SimilarityError,IndexedSeq[CandidateScore]],
+    // SNF totals by patient id; empty for every other measure.
+    fused: Map[String,Double]
   )
   private final case class MemoKey
   (

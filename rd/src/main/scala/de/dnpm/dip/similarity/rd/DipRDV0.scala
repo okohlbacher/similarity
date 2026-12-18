@@ -765,10 +765,12 @@ extends SimilarityMetric[RDPatientRecord]
     overlap: => Double,
     querySize: => Int,
     candidateSize: => Int,
-    request: MetricRequest
+    request: MetricRequest,
+    // The standard score already is a symmetric best-match average (Chamfer in similarity space).
+    bestMatch: Boolean = false
   ): Option[Double] = {
     val measure = Measure.of(request.parameters)
-    if (measure == Measure.STANDARD)
+    if (measure == Measure.STANDARD || (bestMatch && measure == Measure.CHAMFER))
       standard
     else
       standard.flatMap(value =>
@@ -931,7 +933,8 @@ extends SimilarityMetric[RDPatientRecord]
                   informative(closure).intersect(informative(pass.queryClosure)).size.toDouble,
                   informative(pass.queryClosure).size,
                   informative(closure).size,
-                  request
+                  request,
+                  bestMatch = true
                 )),
                 status,
                 measured(

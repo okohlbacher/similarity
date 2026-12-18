@@ -36,6 +36,9 @@ class MeasureTests extends AnyFlatSpec with Matchers
     total("JACCARD") mustBe 0.5 +- 1e-9
     total("GOWER") mustBe 0.75 +- 1e-9
     total("EUCLIDEAN") mustBe (1 - math.sqrt(1.25 / 3)) +- 1e-9
+    total("CHAMFER") mustBe 0.75 +- 1e-9
+    Measure.weightedSum(Measure.CHAMFER) mustBe false
+    Measure.weightedSum(Measure.SNF) mustBe false
     Measure.of(Map.empty) mustBe Measure.STANDARD
     Measure.weightedSum(Measure.GOWER) mustBe false
     Measure.weightedSum(Measure.COSINE) mustBe true
@@ -47,5 +50,22 @@ class MeasureTests extends AnyFlatSpec with Matchers
     Measure.overlap(Measure.COSINE,1,2,3,-1).get mustBe (1 / math.sqrt(6)) +- 1e-9
     Measure.overlap(Measure.STANDARD,1,2,3,0.4).get mustBe 0.4
     Measure.overlap(Measure.JACCARD,0,0,3,0.4) mustBe None
+    Measure.overlap(Measure.CHAMFER,1,2,3,-1).get mustBe ((0.5 + 1.0 / 3) / 2) +- 1e-9
+    Measure.overlap(Measure.SNF,1,2,3,0.4).get mustBe 0.4
+  }
+
+  // Reference values from a line-by-line numpy translation of SNFtool affinityMatrix and SNF (K = 3, t = 20).
+  "SNF" must "reproduce SNFtool affinityMatrix and SNF" in {
+    val d1 = Array(
+      Array(0,.1,.2,.9,.8),Array(.1,0,.15,.85,.9),Array(.2,.15,0,.7,.95),Array(.9,.85,.7,0,.1),Array(.8,.9,.95,.1,0)
+    ).map(_.map(_.toDouble))
+    val d2 = Array(
+      Array(0,.3,.1,.6,.9),Array(.3,0,.2,.8,.7),Array(.1,.2,0,.9,.6),Array(.6,.8,.9,0,.2),Array(.9,.7,.6,.2,0)
+    ).map(_.map(_.toDouble))
+    val w1 = Snf.affinity(d1,3)
+    w1(0).zip(Seq(3.2640732033,2.2165290754,1.1084612684,0.0158911595,0.0338009344))
+      .foreach { case (a,b) => a mustBe b +- 1e-8 }
+    Snf.fuse(Seq(w1,Snf.affinity(d2,3)),3)(0).zip(Seq(0.8434728772,0.2925821116,0.2947730841,0.0382476451,0.0369093537))
+      .foreach { case (a,b) => a mustBe b +- 1e-8 }
   }
 }

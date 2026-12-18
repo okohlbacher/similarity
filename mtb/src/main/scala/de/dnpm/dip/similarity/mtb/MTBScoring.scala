@@ -440,6 +440,12 @@ private[mtb] object MTBScoring
             None
           else if (candidateFeatures.isEmpty)
             Some(0.0)
+          else if (measure == Measure.CHAMFER) {
+            // PM4Onco Chamfer: each feature's best graded match in the other profile, mean of both directions.
+            def best(side: MolecularEdge => Int,size: Int): Double =
+              edges.groupMapReduce(side)(edge => lambda(edge.rung))(math.max).values.sum / size
+            Some((best(_.queryIndex,queryFeatures.size) + best(_.candidateIndex,candidateFeatures.size)) / 2)
+          }
           else
             Measure.overlap(
               measure,

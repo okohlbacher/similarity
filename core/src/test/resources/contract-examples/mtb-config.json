@@ -432,6 +432,14 @@
             {
               "value": "EUCLIDEAN",
               "label": "Euklidisch"
+            },
+            {
+              "value": "CHAMFER",
+              "label": "Chamfer (PM4Onco)"
+            },
+            {
+              "value": "SNF",
+              "label": "Netzwerkfusion SNF (PM4Onco)"
             }
           ],
           "ordered": false,

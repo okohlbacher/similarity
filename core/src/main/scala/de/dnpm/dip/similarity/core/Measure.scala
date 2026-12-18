@@ -17,7 +17,12 @@ object Measure extends Enumeration
   /** Gower: set criteria as Jaccard, weighted mean over criteria assessable in both patients only. */
   GOWER,
   /** Graded per-criterion scores, total 1 − weighted Euclidean distance sqrt(Σw(1−s)² / Σw). */
-  EUCLIDEAN = Value
+  EUCLIDEAN,
+  /** PM4Onco Gower–Chamfer: set criteria as symmetric nearest-neighbour mean, total as GOWER. */
+  CHAMFER,
+  /** PM4Onco similarity network fusion: graded per-criterion scores, total from fusing the per-criterion
+    * networks of the index patient and the best-ranked candidates (Wang et al. 2014). */
+  SNF = Value
 
   val parameterId = "measure"
 
@@ -45,6 +50,8 @@ object Measure extends Enumeration
         measure match {
           case JACCARD | GOWER => o / (a + b - o)
           case COSINE => o / math.sqrt(a * b)
+          // ponytail: Chamfer over exact or 1:1-matched elements; graded criteria pass their own best matches.
+          case CHAMFER => (o / a + o / b) / 2
           case _ => standard
         }
       )
@@ -53,5 +60,5 @@ object Measure extends Enumeration
   def weightedSum(
     measure: Value
   ): Boolean =
-    measure != GOWER && measure != EUCLIDEAN
+    measure == STANDARD || measure == JACCARD || measure == COSINE
 }

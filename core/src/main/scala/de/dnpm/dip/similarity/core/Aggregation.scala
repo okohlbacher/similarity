@@ -186,7 +186,7 @@ object WeightedSum extends AggregationStrategy
         0.0
     val measure = Measure.of(values)
     val totalScore = measure match {
-      case Measure.GOWER =>
+      case Measure.GOWER | Measure.CHAMFER =>
         // Gower: criteria missing in either patient leave numerator and denominator.
         val known = terms.filter { case (modality,weight) => weight > 0 && modality.assessable && modality.s.isDefined }
         val knownWeight = known.map(_._2.toDouble).sum
@@ -213,7 +213,7 @@ object WeightedSum extends AggregationStrategy
             Some(values(parameter.id)
               .as[Int]),
             Some(weight),
-            // ponytail: contribution is the linear share; for GOWER/EUCLIDEAN it is indicative only.
+            // ponytail: contribution is the linear share; for GOWER/EUCLIDEAN/CHAMFER/SNF it is indicative only.
             Some(weight.toDouble * s(modality) / totalWeight)
           )
       }
