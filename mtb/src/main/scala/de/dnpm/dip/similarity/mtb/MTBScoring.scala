@@ -313,6 +313,7 @@ private[mtb] object MTBScoring
     val molecularCap = request.parameters("molecular.maxRung").as[Int]
     val entityCap = entityCaps(request.parameters("entity.granularity").as[String])
     val granularity = TherapyGranularity.withName(request.parameters("therapy.granularity").as[String])
+    val measure = Measure.of(request.parameters)
     val queryFeatures = query
       .molecular
       .filter(value => active(value.id,request))
@@ -437,8 +438,14 @@ private[mtb] object MTBScoring
         val molecularScore =
           if (queryFeatures.isEmpty || !candidate.hasNgsReport)
             None
+          else if (candidateFeatures.isEmpty)
+            Some(0.0)
           else
-            Some(
+            Measure.overlap(
+              measure,
+              overlap,
+              queryFeatures.size.toDouble,
+              candidateFeatures.size.toDouble,
               overlap /
                 (overlap +
                   alpha *
@@ -492,7 +499,13 @@ private[mtb] object MTBScoring
           if (queryDrugs.isEmpty || candidateDrugs.isEmpty)
             None
           else
-            Some(sharedDrugs.size.toDouble / (queryDrugs.keySet ++ candidateDrugs.keySet).size.toDouble)
+            Measure.overlap(
+              measure,
+              sharedDrugs.size.toDouble,
+              queryDrugs.size.toDouble,
+              candidateDrugs.size.toDouble,
+              sharedDrugs.size.toDouble / (queryDrugs.keySet ++ candidateDrugs.keySet).size.toDouble
+            )
         val clinicalParts = clinKeys.map { key =>
           val queryValue = query.clinicalCodes(key)
           val candidateValue = candidate.clinicalCodes(key)

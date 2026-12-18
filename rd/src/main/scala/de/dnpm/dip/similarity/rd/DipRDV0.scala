@@ -759,6 +759,30 @@ extends SimilarityMetric[RDPatientRecord]
   }
 
 
+  /** Applies the selected measure to a set criterion; STANDARD and missing scores pass through. */
+  private def measured(
+    standard: Option[Double],
+    overlap: => Double,
+    querySize: => Int,
+    candidateSize: => Int,
+    request: MetricRequest
+  ): Option[Double] = {
+    val measure = Measure.of(request.parameters)
+    if (measure == Measure.STANDARD)
+      standard
+    else
+      standard.flatMap(value =>
+        Measure.overlap(measure,overlap,querySize.toDouble,candidateSize.toDouble,value)
+          .orElse(Some(value))
+      )
+  }
+
+
+  /** Ancestor-propagated HPO terms with positive information content (drops root-level terms). */
+  private def informative(closure: Set[String]): Set[String] =
+    closure.filter(id => hpo.terms.get(id).exists(_.ic > 0))
+
+
   private def clinicalScore(parts: IndexedSeq[ClinicalPart]): Option[Double] = {
     val scores = parts.flatMap(_.score)
     if (scores.isEmpty)
@@ -895,12 +919,31 @@ extends SimilarityMetric[RDPatientRecord]
                 candidateLeaves,
                 closure,
                 candidateDiagnoses,
-                genotypeScore,
-                phenotypeScore,
+                genotypeScore.copy(score = measured(
+                  genotypeScore.score,
+                  genotypeScore.passing.map(_.score).sum,
+                  genes.map(_.gene).distinct.size,
+                  candidate.genotype.map(_.gene).distinct.size,
+                  request
+                )),
+                phenotypeScore.copy(score = measured(
+                  phenotypeScore.score,
+                  informative(closure).intersect(informative(pass.queryClosure)).size.toDouble,
+                  informative(pass.queryClosure).size,
+                  informative(closure).size,
+                  request
+                )),
                 status,
-                diagnosisScore,
+                measured(
+                  diagnosisScore,
+                  pass.codes.map(_.code).toSet.intersect(candidateDiagnoses.map(_.code).toSet).size.toDouble,
+                  pass.codes.map(_.code).distinct.size,
+                  candidateDiagnoses.map(_.code).distinct.size,
+                  request
+                ),
                 parts,
                 clinicalSimilarity,
+                // Labels use the standard scores computed above, whatever the measure.
                 LabelRules.label(
                   phenotypeScore.level,
                   shared,

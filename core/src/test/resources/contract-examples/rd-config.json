@@ -267,6 +267,43 @@
           "enabledWhen": null
         },
         {
+          "id": "measure",
+          "kind": "ENUM",
+          "modality": null,
+          "label": "Ähnlichkeitsmaß",
+          "description": "Standard: abgestufte DIP-Bewertung. Jaccard, Kosinus, Gower und Euklidisch wie bei PM4Onco verglichen. Die Einstufung hoch/mittel/gering bleibt gleich, nur Wert und Reihenfolge ändern sich.",
+          "unit": null,
+          "options": [
+            {
+              "value": "STANDARD",
+              "label": "Standard (DIP)"
+            },
+            {
+              "value": "JACCARD",
+              "label": "Jaccard"
+            },
+            {
+              "value": "COSINE",
+              "label": "Kosinus"
+            },
+            {
+              "value": "GOWER",
+              "label": "Gower"
+            },
+            {
+              "value": "EUCLIDEAN",
+              "label": "Euklidisch"
+            }
+          ],
+          "ordered": false,
+          "min": null,
+          "max": null,
+          "step": null,
+          "default": "STANDARD",
+          "visibility": "USER",
+          "enabledWhen": null
+        },
+        {
           "id": "allModalitiesMustMatch",
           "kind": "BOOLEAN",
           "modality": null,

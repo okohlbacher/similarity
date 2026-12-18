@@ -179,16 +179,23 @@ object WeightedSum extends AggregationStrategy
     val modalityWeights = weights(descriptor,values)
     val totalWeight = modalityWeights.foldLeft(0.0)((sum,weight) => sum + weight.toDouble)
     val terms = candidate.modalities.zip(modalityWeights)
-    val totalScore =
-      terms.foldLeft(0.0) {
-        case (sum,(modality,weight)) =>
-          sum +
-            weight.toDouble *
-            (if (modality.assessable)
-               modality.s.getOrElse(0.0)
-             else
-               0.0)
-      } / totalWeight
+    def s(modality: ModalityScore): Double =
+      if (modality.assessable)
+        modality.s.getOrElse(0.0)
+      else
+        0.0
+    val measure = Measure.of(values)
+    val totalScore = measure match {
+      case Measure.GOWER =>
+        // Gower: criteria missing in either patient leave numerator and denominator.
+        val known = terms.filter { case (modality,weight) => weight > 0 && modality.assessable && modality.s.isDefined }
+        val knownWeight = known.map(_._2.toDouble).sum
+        if (knownWeight == 0) 0.0 else known.map { case (modality,weight) => weight * s(modality) }.sum / knownWeight
+      case Measure.EUCLIDEAN =>
+        1.0 - math.sqrt(terms.map { case (modality,weight) => weight * math.pow(1.0 - s(modality),2) }.sum / totalWeight)
+      case _ =>
+        terms.foldLeft(0.0) { case (sum,(modality,weight)) => sum + weight.toDouble * s(modality) } / totalWeight
+    }
     val coverage =
       terms.foldLeft(0.0) {
         case (sum,(modality,weight)) =>
@@ -206,13 +213,8 @@ object WeightedSum extends AggregationStrategy
             Some(values(parameter.id)
               .as[Int]),
             Some(weight),
-            Some(
-              weight.toDouble *
-                (if (modality.assessable)
-                   modality.s.getOrElse(0.0)
-                 else
-                   0.0) / totalWeight
-            )
+            // ponytail: contribution is the linear share; for GOWER/EUCLIDEAN it is indicative only.
+            Some(weight.toDouble * s(modality) / totalWeight)
           )
       }
     AggregatedRow(candidate,totalScore,Some(coverage),perModality)
@@ -223,6 +225,7 @@ object WeightedSum extends AggregationStrategy
     rows: IndexedSeq[AggregatedRow]
   ): Option[(IndexedSeq[AggregatedRow],JsObject)] = {
     if (
+      !Measure.weightedSum(Measure.of(values)) ||
       descriptor.aggregation.localRerankBlockedBy.exists(id =>
         values.get(id)
           .contains(JsBoolean(true))

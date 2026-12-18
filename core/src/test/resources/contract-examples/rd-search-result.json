@@ -19,6 +19,7 @@
       "weight.clinical": 1,
       "clinical.age": true,
       "clinical.sex": true,
+      "measure": "STANDARD",
       "allModalitiesMustMatch": false,
       "pools.solved": true,
       "pools.unsolved": false

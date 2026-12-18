@@ -27,6 +27,7 @@
       "clinical.sex": true,
       "clinical.ecog": false,
       "tumourAgnostic": false,
+      "measure": "STANDARD",
       "allModalitiesMustMatch": false
     },
     "featureStates": {},
