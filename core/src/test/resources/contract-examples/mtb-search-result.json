@@ -16,6 +16,7 @@
       "entity.granularity": "BLOCK",
       "weight.molecular": 3,
       "molecular.maxRung": 3,
+      "molecular.cosmicWeight": false,
       "weight.biomarker": 2,
       "biomarker.tmb": true,
       "biomarker.msi": true,

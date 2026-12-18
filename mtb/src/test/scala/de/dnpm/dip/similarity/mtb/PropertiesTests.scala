@@ -375,4 +375,21 @@ class PropertiesTests extends AnyFlatSpec
         .forall(xs => xs.head >= xs.last)) mustBe true
     }
   }
+
+  "The COSMIC driver weight" must "count COSMIC-listed variants 1.2-fold in the molecular score only when enabled" in {
+    val kras = feature("KRAS","G12C")
+    val q = query.copy(cosmic = Set(kras.id))
+    val c = query.copy(molecular = Vector(kras),cosmic = Set(kras.id))
+    def molecular(parameters: Map[String,JsValue]) = {
+      val result = score(q,c,parameters).get
+      result -> result.modalities.find(_.modality == "molecular").get.s.get
+    }
+    val (off,offScore) = molecular(Map.empty)
+    val (on,onScore) = molecular(Map("molecular.cosmicWeight" -> JsBoolean(true)))
+    offScore mustBe 0.5 +- 1e-9
+    onScore mustBe (1.2 / 2.2) +- 1e-9
+    on.label mustBe off.label
+    molecular(Map("molecular.cosmicWeight" -> JsBoolean(true),"measure" -> JsString("JACCARD")))._2 mustBe
+      (1.2 / (2.2 + 1.2 - 1.2)) +- 1e-9
+  }
 }

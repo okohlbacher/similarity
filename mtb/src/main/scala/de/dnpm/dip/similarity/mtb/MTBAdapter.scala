@@ -64,7 +64,9 @@ final case class MTBRepr
   hasNgsReport: Boolean,
   sexDisplay: Option[String] = None,
   ecogDisplay: Option[String] = None,
-  biomarkerDisplays: Map[String,String] = Map.empty
+  biomarkerDisplays: Map[String,String] = Map.empty,
+  // Molecular feature ids with a COSMIC identifier (PM4Onco driver evidence).
+  cosmic: Set[String] = Set.empty
 )
 {
   // Extraction always supplies entity because the model requires a main diagnosis (scoring specification 1.3).

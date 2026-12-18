@@ -68,6 +68,8 @@ private[mtb] object MTBScoring
 {
   private implicit val stringOrdering: Ordering[String] = Scoring.codePointOrdering
   val legend = MTBTexts.legend
+  /** PM4Onco driver multiplier for a COSMIC-listed variant. */
+  val CosmicWeight = 1.2
   private val relaxedLegend = MTBTexts.relaxedLegend
   private val modalities = Vector("entity","molecular","biomarker","therapy","clinical")
   private val bioKeys = BiomarkerKey.values.toVector.map(_.toString)
@@ -314,6 +316,10 @@ private[mtb] object MTBScoring
     val entityCap = entityCaps(request.parameters("entity.granularity").as[String])
     val granularity = TherapyGranularity.withName(request.parameters("therapy.granularity").as[String])
     val measure = Measure.of(request.parameters)
+    // PM4Onco driver weight (1 + λ, λ = 0.2 for COSMIC); off unless requested, so standard scores stay as specified.
+    val cosmicWeighted = request.parameters.get("molecular.cosmicWeight").flatMap(_.asOpt[Boolean]).contains(true)
+    def driver(patient: MTBRepr,feature: MolecularFeature): Double =
+      if (cosmicWeighted && patient.cosmic(feature.id)) CosmicWeight else 1.0
     val queryFeatures = query
       .molecular
       .filter(value => active(value.id,request))
@@ -430,7 +436,11 @@ private[mtb] object MTBScoring
               lambda(edge.rung)
             )
         }
-        val overlap = selected.map(_.lambda).sum
+        def weight(side: MTBRepr,feature: MolecularFeature): Double = driver(side,feature)
+        val pairWeight = selected.map(m => math.min(weight(query,m.queryFeature),weight(candidate,m.candidateFeature)))
+        val overlap = selected.zip(pairWeight).map { case (m,w) => m.lambda * w }.sum
+        val querySize = queryFeatures.map(weight(query,_)).sum
+        val candidateSize = candidateFeatures.map(weight(candidate,_)).sum
         val matching = selected.sortBy(value =>
           (value.queryFeature.gene,value.queryFeature.kind.toString,value.queryFeature.allele)
         )
@@ -442,22 +452,24 @@ private[mtb] object MTBScoring
             Some(0.0)
           else if (measure == Measure.CHAMFER) {
             // PM4Onco Chamfer: each feature's best graded match in the other profile, mean of both directions.
-            def best(side: MolecularEdge => Int,size: Int): Double =
-              edges.groupMapReduce(side)(edge => lambda(edge.rung))(math.max).values.sum / size
-            Some((best(_.queryIndex,queryFeatures.size) + best(_.candidateIndex,candidateFeatures.size)) / 2)
+            def best(side: MolecularEdge => Int,weights: IndexedSeq[Double]): Double =
+              edges.groupMapReduce(side)(edge => lambda(edge.rung))(math.max)
+                .map { case (index,value) => weights(index) * value }.sum / weights.sum
+            Some((best(_.queryIndex,queryFeatures.map(weight(query,_))) +
+              best(_.candidateIndex,candidateFeatures.map(weight(candidate,_)))) / 2)
           }
           else
             Measure.overlap(
               measure,
               overlap,
-              queryFeatures.size.toDouble,
-              candidateFeatures.size.toDouble,
+              querySize,
+              candidateSize,
               overlap /
                 (overlap +
                   alpha *
-                  (queryFeatures.size.toDouble - overlap) +
+                  (querySize - overlap) +
                   beta *
-                  (candidateFeatures.size.toDouble - overlap))
+                  (candidateSize - overlap))
             )
         // Scoring specification 3.2.5: use all non-resistance edges so exact matching gives the same label.
         val bestRung =

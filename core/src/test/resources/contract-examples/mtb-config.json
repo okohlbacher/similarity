@@ -170,6 +170,22 @@
           "enabledWhen": null
         },
         {
+          "id": "molecular.cosmicWeight",
+          "kind": "BOOLEAN",
+          "modality": "molecular",
+          "label": "COSMIC-gelistete Varianten stärker gewichten",
+          "description": "Treibergewicht nach PM4Onco: Varianten mit COSMIC-Eintrag zählen im Molekularbefund 1,2-fach. Die Einstufung hoch/mittel/gering ändert sich nicht.",
+          "unit": null,
+          "options": null,
+          "ordered": false,
+          "min": null,
+          "max": null,
+          "step": null,
+          "default": false,
+          "visibility": "ADVANCED",
+          "enabledWhen": null
+        },
+        {
           "id": "weight.biomarker",
           "kind": "WEIGHT_STEP",
           "modality": "biomarker",

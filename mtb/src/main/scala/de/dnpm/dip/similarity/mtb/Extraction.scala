@@ -134,6 +134,14 @@ private[mtb] object Extraction
           )
         }
     }
+    // PM4Onco driver evidence: scored SNVs with a COSMIC identifier.
+    val cosmic = snvs.collect {
+      case variant if variant.externalIds.exists(_.exists(_.system == COSMIC.codingSystem.uri)) =>
+        allele(variant).value.toList.flatMap(value =>
+          // Either kind: the resistance table decides later which one the feature takes.
+          List(MolecularKind.SNV,MolecularKind.RESISTANCE).map(kind => s"mol:${symbol(variant.gene)}|$kind|$value")
+        )
+    }.flatten.toSet
     val copyNumber = cnvs.flatMap { variant =>
       val genes = variant.reportedAffectedGenes.toList.flatten.map(symbol(_)).toSet.toVector.sorted
       val kind =
@@ -278,7 +286,8 @@ private[mtb] object Extraction
         .collect { case (key,Some(value)) =>
           key -> value
         }
-        .toMap
+        .toMap,
+      cosmic
     )
   }
 }
