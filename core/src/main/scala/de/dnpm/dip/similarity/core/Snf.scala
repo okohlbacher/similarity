@@ -24,11 +24,30 @@ object Snf
     val d = Array.tabulate(n,n)((i,j) => if (i == j) 0.0 else (distance(i)(j) + distance(j)(i)) / 2)
     // Mean distance to the k nearest neighbours, excluding the point itself (R: sorted[, 1:K+1] drops rank 1).
     val means = d.map(row => row.sorted.slice(1,k + 1).sum / math.min(k,n - 1) + eps)
-    val w = Array.tabulate(n,n) { (i,j) =>
-      val s = math.max((means(i) + means(j)) / 2 * 2 / 3 + d(i)(j) / 3 + eps,eps) * sigma
-      math.exp(-d(i)(j) * d(i)(j) / (2 * s * s)) / (s * math.sqrt(2 * math.Pi))
-    }
+    val w = Array.tabulate(n,n)((i,j) => kernel(d(i)(j),means(i),means(j),sigma))
     Array.tabulate(n,n)((i,j) => (w(i)(j) + w(j)(i)) / 2)
+  }
+
+  /** Scaled exponential kernel for one pair: distance d, both patients' mean distances to their k nearest
+    * neighbours (each already + eps, as in affinityMatrix). */
+  def kernel(
+    d: Double,
+    meanI: Double,
+    meanJ: Double,
+    sigma: Double = Sigma
+  ): Double = {
+    val s = math.max((meanI + meanJ) / 2 * 2 / 3 + d / 3 + eps,eps) * sigma
+    math.exp(-d * d / (2 * s * s)) / (s * math.sqrt(2 * math.Pi))
+  }
+
+  /** Mean of the k smallest distances, + eps (affinityMatrix's per-patient scale). */
+  def neighbourMean(
+    distances: Array[Double],
+    k: Int
+  ): Double = {
+    val sorted = distances.sorted
+    val m = math.min(k,sorted.length)
+    (if (m == 0) 1.0 else sorted.take(m).sum / m) + eps
   }
 
   private def normalize(x: M): M =
@@ -64,6 +83,26 @@ object Snf
       w(0).map(v => if (top > 0) v / top else 0.0)
     }
     Array.tabulate(n)(j => rows.zip(weights).map { case (r,wt) => r(j) * wt }.sum / weights.sum)
+  }
+
+  /** Index row from cohort scales, without a pool: per criterion c, distances(c)(j) from the index patient to
+    * candidate j, the index patient's scale own(c) and the candidates' scales(c)(j). Kernel values are scaled to their
+    * maximum per criterion, averaged with the weights and scaled to the best candidate. */
+  def scaledTotals(
+    distances: Seq[Array[Double]],
+    own: Seq[Double],
+    scales: Seq[Array[Double]],
+    weights: Seq[Double]
+  ): Array[Double] = {
+    val n = distances.head.length
+    val rows = distances.indices.map { c =>
+      val w = Array.tabulate(n)(j => kernel(distances(c)(j),own(c),scales(c)(j)))
+      val max = w.max
+      w.map(v => if (max > 0) v / max else 0.0)
+    }
+    val totals = Array.tabulate(n)(j => rows.indices.map(c => rows(c)(j) * weights(c)).sum / weights.sum)
+    val best = totals.max
+    totals.map(v => if (best > 0) v / best else 0.0)
   }
 
   /** Fuses affinity networks over the same patients into one similarity network (SNFtool SNF). */

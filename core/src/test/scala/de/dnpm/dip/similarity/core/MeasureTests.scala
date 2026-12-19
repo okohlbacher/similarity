@@ -77,4 +77,24 @@ class MeasureTests extends AnyFlatSpec with Matchers
     Snf.scaledRow(Seq(w1,w2),Seq(3.0,1.0)).toSeq.tail.zip(Seq((3 + 1.0 / 3) / 4,(1.5 + 1) / 4)).foreach { case (a,b) => a mustBe b +- 1e-9 }
     Measure.weightedSum(Measure.SCALED) mustBe false
   }
+
+  "SCALED with cohort scales" must "equal the pool computation when the pool is the whole cohort" in {
+    val d1 = Array(
+      Array(0,.1,.2,.9,.8),Array(.1,0,.15,.85,.9),Array(.2,.15,0,.7,.95),Array(.9,.85,.7,0,.1),Array(.8,.9,.95,.1,0)
+    ).map(_.map(_.toDouble))
+    val d2 = Array(
+      Array(0,.3,.1,.6,.9),Array(.3,0,.2,.8,.7),Array(.1,.2,0,.9,.6),Array(.6,.8,.9,0,.2),Array(.9,.7,.6,.2,0)
+    ).map(_.map(_.toDouble))
+    val weights = Seq(3.0,1.0)
+    val pool = Snf.scaledRow(Seq(Snf.affinity(d1,3),Snf.affinity(d2,3)),weights).drop(1)
+    val expected = pool.map(_ / pool.max)
+    def scale(d: Array[Array[Double]],i: Int) = Snf.neighbourMean(d(i).indices.filter(_ != i).map(d(i)(_)).toArray,3)
+    val cohort = Snf.scaledTotals(
+      Seq(d1(0).drop(1),d2(0).drop(1)),
+      Seq(scale(d1,0),scale(d2,0)),
+      Seq((1 to 4).map(scale(d1,_)).toArray,(1 to 4).map(scale(d2,_)).toArray),
+      weights
+    )
+    cohort.zip(expected).foreach { case (a,b) => a mustBe b +- 1e-12 }
+  }
 }

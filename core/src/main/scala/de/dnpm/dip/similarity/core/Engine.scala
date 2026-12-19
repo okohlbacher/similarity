@@ -582,8 +582,16 @@ final class SimilarityEngine[R,E]
                         None
                       )
                     }
+                  val scaled =
+                    if (Measure.of(profile.parameters) == Measure.SCALED)
+                      cohortScales(request,version,cohort,preparedValue,profile,byId)
+                        .map(scaledTotals(light,_,profile,patient.patientId))
+                    else
+                      None
                   val fused =
-                    if (Set(Measure.SNF,Measure.SCALED)(Measure.of(profile.parameters)))
+                    if (scaled.isDefined)
+                      scaled.get
+                    else if (Set(Measure.SNF,Measure.SCALED)(Measure.of(profile.parameters)))
                       // The pool grows with the limit, which exhaustive search keys leave out.
                       fusedCache.synchronized(Option(fusedCache.get(key.copy(limit = profile.limit))))
                         .getOrElse {
@@ -640,6 +648,80 @@ final class SimilarityEngine[R,E]
         override def removeEldestEntry(eldest: java.util.Map.Entry[MemoKey,Map[String,Double]]): Boolean =
           size > 32
       }
+    // SCALED: per-criterion neighbourhood scales over the whole cohort (mean distance of each patient to its K
+    // nearest neighbours), one computation per cohort version and score-relevant parameters.
+    private val scaleCache =
+      new java.util.concurrent.ConcurrentHashMap[(Long,Map[String,JsValue]),Future[Map[String,Array[Double]]]]()
+    /** The cohort scales, computed once per key (None only if the computation failed; the caller then uses the pool). */
+    private def cohortScales(
+      request: SearchRequest,
+      version: Long,
+      cohort: Cohort[metric.Repr],
+      preparedValue: metric.Prepared,
+      profile: EffectiveProfile,
+      byId: Map[String,EngineEntry[E]]
+    ): Option[Map[String,Array[Double]]] = {
+      val weightSpecs = WeightedSum.weightParameters(descriptor)
+      // Weights, the measure and eligibility filters do not change the per-criterion scores.
+      val ignored = weightSpecs.map(_.id).toSet ++ adapter.filters.map(_.id) + Measure.parameterId
+      val key = version -> profile.parameters.filter { case (id,_) => !ignored(id) }
+      scaleCache.keySet.removeIf(_._1 != version)
+      val future = scaleCache.computeIfAbsent(key,_ => {
+        implicit val ec: ExecutionContext = ExecutionContext.global
+        // Every criterion on, so that each one is scored; the scales do not depend on the weights.
+        val top = JsNumber(descriptor.aggregation.stepWeights.fold(1)(_.size - 1))
+        val memberRequest = request.copy(
+          preset = Some(profile.preset),
+          parameters = request.parameters ++ weightSpecs.map(_.id -> top),
+          featureStates = None
+        )
+        val k = math.min(Snf.K,math.max(cohort.ids.size - 1,1))
+        Future.traverse(cohort.ids)(id => Future {
+          Try {
+            val repr = representation(byId(id)).get
+            val (_,_,metricRequest) = buildProfile(memberRequest,repr,_ != id)
+            metricCall(metric.scan(cohort,preparedValue,repr,metricRequest)).toOption.map { scan =>
+              val table = scan.table
+              id -> descriptor.modalities.indices.map { m =>
+                Snf.neighbourMean(
+                  Array.tabulate(table.size)(row => table.s(row,m).filter(_ => table.assessable(row,m)).fold(1.0)(1.0 - _)),
+                  k
+                )
+              }.toArray
+            }
+          }.toOption.flatten
+        }).map(_.flatten.toMap)
+      })
+      // Blocking keeps a search independent of cache state; the first SCALED search per key pays N scans.
+      Try(Await.result(future,Duration.Inf)).toOption
+    }
+    /** SCALED with cohort scales: kernel of the index row per weighted criterion, each scaled to its maximum,
+      * weighted mean, then scaled to the best candidate. A patient without a scale uses the index patient's. */
+    private def scaledTotals(
+      light: IndexedSeq[CandidateScore],
+      scales: Map[String,Array[Double]],
+      profile: EffectiveProfile,
+      indexId: String
+    ): Map[String,Double] = {
+      val weights = WeightedSum.weights(descriptor,profile.parameters)
+      val modalities = weights.indices.filter(weights(_) > 0)
+      if (light.isEmpty || modalities.isEmpty)
+        Map.empty
+      else {
+        def distance(candidate: CandidateScore,m: Int): Double =
+          candidate.modalities(m).s.filter(_ => candidate.modalities(m).assessable).fold(1.0)(1.0 - _)
+        val k = math.min(Snf.K,light.size)
+        val distances = modalities.map(m => light.map(distance(_,m)).toArray)
+        val own = scales.getOrElse(indexId,descriptor.modalities.indices.map(m => Snf.neighbourMean(light.map(distance(_,m)).toArray,k)).toArray)
+        val totals = Snf.scaledTotals(
+          distances,
+          modalities.map(own(_)),
+          modalities.map(m => light.map(c => scales.get(c.patientId).fold(own(m))(_(m))).toArray),
+          modalities.map(weights(_).toDouble)
+        )
+        light.indices.map(j => light(j).patientId -> totals(j)).toMap
+      }
+    }
     private def fusedTotal(
       row: AggregatedRow,
       fused: Map[String,Double]
