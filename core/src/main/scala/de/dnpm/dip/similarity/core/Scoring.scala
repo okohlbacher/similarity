@@ -81,6 +81,8 @@ object Scoring
     rows.sortWith { (left,right) =>
       if (mode == SortMode.LABEL && ranks(left.candidate.label) != ranks(right.candidate.label))
         ranks(left.candidate.label) > ranks(right.candidate.label)
+      else if (scoreKey(left.S) == scoreKey(right.S) && scoreKey(left.tie) != scoreKey(right.tie))
+        scoreKey(left.tie) > scoreKey(right.tie)
       else
         precedes(left.S,left.candidate.patientId,right.S,right.candidate.patientId)
     }

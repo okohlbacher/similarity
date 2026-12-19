@@ -509,6 +509,13 @@ class EngineTests extends AnyFlatSpec with Matchers
       Vector("\uE000","\uD800\uDC00","z")
     Scoring.scoreKey(0.0000000005) mustBe 1L
   }
+  "Scoring.sort" must "order equal S by the tie key (standard total) before the patient id" in {
+    val d = descriptor("x",true)
+    def row(id: String, s: Double, tie: Double) =
+      AggregatedRow(CandidateScore(id,"no",Vector.empty,None,None),s,None,Vector.empty,tie)
+    val rows = Vector(row("a",1.0,0.2),row("b",1.0,0.9),row("c",0.5,1.0),row("d",1.0,0.9))
+    Scoring.sort(d,rows,SortMode.SCORE).map(_.candidate.patientId) mustBe Vector("b","d","a","c")
+  }
   "Engine" must "preserve counts, thresholds, views, resources, query flags and warnings" in {
     val r = run(request()
       .copy(minLabel = Some("yes"),limit = Some(1)))

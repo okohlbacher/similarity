@@ -737,7 +737,7 @@ final class SimilarityEngine[R,E]
       fused: Map[String,Double]
     ): AggregatedRow =
       fused.get(row.candidate.patientId)
-        .fold(row)(total => row.copy(S = total))
+        .fold(row)(total => row.copy(S = total,tie = row.S))   // ties under SNF/SCALED keep the standard order
     /** SNF over the index patient and the best-ranked candidates: per-modality networks from each member's own
       * scan, fused, then the index row rescaled to [0,1]. Candidates outside the pool get total 0. */
     private def snf(

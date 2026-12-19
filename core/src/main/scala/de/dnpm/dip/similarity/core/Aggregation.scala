@@ -45,7 +45,9 @@ final case class AggregatedRow
   candidate: CandidateScore,
   S: Double,
   C: Option[Double],
-  perModality: IndexedSeq[ModalityAggregate]
+  perModality: IndexedSeq[ModalityAggregate],
+  /** Second sort key at equal S: the standard total when SNF or SCALED replaced S, else 0. */
+  tie: Double = 0.0
 )
 /** Loads built-in and build-time SPI strategies once. */
 object AggregationStrategy
