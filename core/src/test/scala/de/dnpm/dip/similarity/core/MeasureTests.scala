@@ -97,4 +97,18 @@ class MeasureTests extends AnyFlatSpec with Matchers
     )
     cohort.zip(expected).foreach { case (a,b) => a mustBe b +- 1e-12 }
   }
+
+  "ScaleStore" must "round-trip scales and stay off without its directory" in {
+    val dir = java.nio.file.Files.createTempDirectory("scales")
+    val scales = Map("a" -> Array(0.25,1.0),"b" -> Array(0.125,0.5))
+    System.clearProperty(ScaleStore.property): Unit
+    ScaleStore.save("x",scales)
+    ScaleStore.load("x") mustBe None
+    System.setProperty(ScaleStore.property,dir.toString)
+    try {
+      ScaleStore.load("x") mustBe None
+      ScaleStore.save("x",scales)
+      ScaleStore.load("x").get.view.mapValues(_.toSeq).toMap mustBe scales.view.mapValues(_.toSeq).toMap
+    } finally { System.clearProperty(ScaleStore.property); () }
+  }
 }

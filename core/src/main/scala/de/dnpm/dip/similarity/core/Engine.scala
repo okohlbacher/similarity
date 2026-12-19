@@ -676,6 +676,15 @@ final class SimilarityEngine[R,E]
           featureStates = None
         )
         val k = math.min(Snf.K,math.max(cohort.ids.size - 1,1))
+        // Content key for the disk copy: any change of patients, representations or score parameters changes it.
+        val digest = {
+          val sha = java.security.MessageDigest.getInstance("SHA-256")
+          def add(text: String): Unit = sha.update((text + "\n").getBytes(java.nio.charset.StandardCharsets.UTF_8))
+          add(s"${descriptor.id} K=$k ${Json.stringify(JsObject(key._2.toSeq.sortBy(_._1)))}")
+          cohort.ids.foreach(id => { add(id); add(representation(byId(id)).fold("")(_.toString)) })
+          sha.digest().map("%02x".format(_)).mkString
+        }
+        ScaleStore.load(digest).map(Future.successful).getOrElse(
         Future.traverse(cohort.ids)(id => Future {
           Try {
             val repr = representation(byId(id)).get
@@ -691,6 +700,7 @@ final class SimilarityEngine[R,E]
             }
           }.toOption.flatten
         }).map(_.flatten.toMap)
+          .map { scales => ScaleStore.save(digest,scales); scales })
       })
       // Blocking keeps a search independent of cache state; the first SCALED search per key pays N scans.
       Try(Await.result(future,Duration.Inf)).toOption
