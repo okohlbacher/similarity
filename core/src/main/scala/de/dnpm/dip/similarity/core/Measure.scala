@@ -22,7 +22,10 @@ object Measure extends Enumeration
   CHAMFER,
   /** PM4Onco similarity network fusion: graded per-criterion scores, total from fusing the per-criterion
     * networks of the index patient and the best-ranked candidates (Wang et al. 2014). */
-  SNF = Value
+  SNF,
+  /** SNF's affinity kernel without fusion: each criterion's distance scaled by both patients' mean distance to
+    * their nearest neighbours (hubness correction), criteria combined by their weights. */
+  SCALED = Value
 
   val parameterId = "measure"
 

@@ -68,4 +68,13 @@ class MeasureTests extends AnyFlatSpec with Matchers
     Snf.fuse(Seq(w1,Snf.affinity(d2,3)),3)(0).zip(Seq(0.8434728772,0.2925821116,0.2947730841,0.0382476451,0.0369093537))
       .foreach { case (a,b) => a mustBe b +- 1e-8 }
   }
+
+  "SCALED" must "keep the single kernel and weight the criteria" in {
+    val w1 = Array(Array(4.0,2.0,1.0),Array(2.0,4.0,1.0),Array(1.0,1.0,4.0))
+    val w2 = Array(Array(4.0,1.0,3.0),Array(1.0,4.0,1.0),Array(3.0,1.0,4.0))
+    Snf.scaledRow(Seq(w1),Seq(1.0)).toSeq.tail mustBe Seq(1.0,0.5)
+    Snf.scaledRow(Seq(w1,w2),Seq(1.0,1.0)).toSeq.tail.zip(Seq(2.0 / 3,0.75)).foreach { case (a,b) => a mustBe b +- 1e-9 }
+    Snf.scaledRow(Seq(w1,w2),Seq(3.0,1.0)).toSeq.tail.zip(Seq((3 + 1.0 / 3) / 4,(1.5 + 1) / 4)).foreach { case (a,b) => a mustBe b +- 1e-9 }
+    Measure.weightedSum(Measure.SCALED) mustBe false
+  }
 }

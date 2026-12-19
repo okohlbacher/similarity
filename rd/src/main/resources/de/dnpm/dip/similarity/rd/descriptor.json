@@ -266,7 +266,7 @@
       "kind": "ENUM",
       "modality": null,
       "label": "Ähnlichkeitsmaß",
-      "description": "Standard: abgestufte DIP-Bewertung. Jaccard, Kosinus, Gower und Euklidisch wie bei PM4Onco verglichen; Chamfer und Netzwerkfusion (SNF) aus den PM4Onco-Skripten. Die Einstufung hoch/mittel/gering bleibt gleich, nur Wert und Reihenfolge ändern sich.",
+      "description": "Standard: abgestufte DIP-Bewertung. Jaccard, Kosinus, Gower und Euklidisch wie bei PM4Onco verglichen; Chamfer und Netzwerkfusion (SNF) aus den PM4Onco-Skripten; lokale Skalierung ist der SNF-Kern ohne Fusion, mit Gewichten. Die Einstufung hoch/mittel/gering bleibt gleich, nur Wert und Reihenfolge ändern sich.",
       "unit": null,
       "options": [
         {
@@ -296,6 +296,10 @@
         {
           "value": "SNF",
           "label": "Netzwerkfusion SNF (PM4Onco)"
+        },
+        {
+          "value": "SCALED",
+          "label": "Lokale Skalierung (SNF-Kern)"
         }
       ],
       "ordered": false,

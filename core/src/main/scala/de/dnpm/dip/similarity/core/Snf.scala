@@ -52,6 +52,20 @@ object Snf
     Array.tabulate(n,n)((i,j) => { var s = 0.0; var l = 0; while (l < n) { s += a(i)(l) * bt(j)(l); l += 1 }; s })
   }
 
+  /** Index row (member 0) without fusion: each network's row scaled to its largest off-diagonal entry, then the
+    * weighted mean over networks. */
+  def scaledRow(
+    networks: Seq[M],
+    weights: Seq[Double]
+  ): Array[Double] = {
+    val n = networks.head.length
+    val rows = networks.map { w =>
+      val top = (1 until n).map(w(0)(_)).max
+      w(0).map(v => if (top > 0) v / top else 0.0)
+    }
+    Array.tabulate(n)(j => rows.zip(weights).map { case (r,wt) => r(j) * wt }.sum / weights.sum)
+  }
+
   /** Fuses affinity networks over the same patients into one similarity network (SNFtool SNF). */
   def fuse(
     networks: Seq[M],

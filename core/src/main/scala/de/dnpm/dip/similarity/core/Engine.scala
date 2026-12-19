@@ -583,7 +583,7 @@ final class SimilarityEngine[R,E]
                       )
                     }
                   val fused =
-                    if (Measure.of(profile.parameters) == Measure.SNF)
+                    if (Set(Measure.SNF,Measure.SCALED)(Measure.of(profile.parameters)))
                       // The pool grows with the limit, which exhaustive search keys leave out.
                       fusedCache.synchronized(Option(fusedCache.get(key.copy(limit = profile.limit))))
                         .getOrElse {
@@ -658,7 +658,8 @@ final class SimilarityEngine[R,E]
       indexId: String,
       byId: Map[String,EngineEntry[E]]
     ): Map[String,Double] = {
-      val modalities = WeightedSum.weights(descriptor,profile.parameters)
+      val weights = WeightedSum.weights(descriptor,profile.parameters)
+      val modalities = weights
         .zipWithIndex
         .collect { case (weight,index) if weight > 0 => index }
       val base = light.map(strategy.aggregate(descriptor,profile.parameters,_))
@@ -719,7 +720,11 @@ final class SimilarityEngine[R,E]
           }
           Snf.affinity(distance,math.min(Snf.K,n - 1))
         }
-        val fused = Snf.fuse(networks,math.min(Snf.K,n - 1))
+        val fused =
+          if (Measure.of(profile.parameters) == Measure.SCALED)
+            Array(Snf.scaledRow(networks,modalities.map(weights(_).toDouble)))
+          else
+            Snf.fuse(networks,math.min(Snf.K,n - 1))
         val top = (1 until n).map(fused(0)(_)).max
         light.map(_.patientId -> 0.0).toMap ++
           pool.zipWithIndex.map { case (id,j) => id -> fused(0)(j + 1) / top }
